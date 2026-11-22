@@ -203,7 +203,14 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
             {
                 if (blockType.has(metalType.getLikeMetal()))
                 {
-                    this.dropSelf(CoreBlocks.METALS.get(metalType).get(blockType).get());
+                    if (CoreMetals.isSlab(blockType))
+                    {
+                        this.add(CoreBlocks.METALS.get(metalType).get(blockType).get(), LootTableBuilders.createSlabBlockTable(CoreBlocks.METALS.get(metalType).get(blockType).get()));
+                    }
+                    else
+                    {
+                        this.dropSelf(CoreBlocks.METALS.get(metalType).get(blockType).get());
+                    }
                 }
             }
         }
@@ -245,7 +252,7 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
                 }
                 if ((blockType.hasVariants() || blockType == Rock.BlockType.MOSSY_COBBLE || blockType == Rock.BlockType.MOSSY_BRICKS) && rockType.hasVariant(blockType))
                 {
-                    this.dropSelf(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).slab().get());
+                    this.add(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).slab().get(), LootTableBuilders.createSlabBlockTable(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).slab().get()));
                     this.dropSelf(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).stair().get());
                     this.dropSelf(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).wall().get());
                 }
@@ -370,7 +377,7 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
                 if (blockType.getType() == CoreClay.BlockPartType.BLOCK_SET)
                 {
                     this.dropSelf(CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(blockType).stair().get());
-                    this.dropSelf(CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(blockType).slab().get());
+                    this.add(CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(blockType).slab().get(), LootTableBuilders.createSlabBlockTable(CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(blockType).slab().get()));
                     this.dropSelf(CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(blockType).wall().get());
                 }
             }

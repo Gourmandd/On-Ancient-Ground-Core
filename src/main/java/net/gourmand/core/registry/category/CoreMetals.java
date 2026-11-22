@@ -247,6 +247,7 @@ public class CoreMetals
 
     public enum BlockType implements StringRepresentable
     {
+        //There are unused
         CUT_BLOCK(PartType.BASE, block(IWeatheringBlock.Age.NONE)),
         EXPOSED_CUT_BLOCK(PartType.BASE_OXIDIZED, block(IWeatheringBlock.Age.EXPOSED)),
         WEATHERED_CUT_BLOCK(PartType.BASE_OXIDIZED, block(IWeatheringBlock.Age.WEATHERED)),
@@ -417,5 +418,13 @@ public class CoreMetals
             default -> throw new AssertionError("No config value for type: " + type.name());
         }
         return supplier;
+    }
+
+    public static boolean isSlab(Metal.BlockType blockType)
+    {
+        return blockType == Metal.BlockType.BLOCK_SLAB
+                || blockType == Metal.BlockType.EXPOSED_BLOCK_SLAB
+                || blockType == Metal.BlockType.OXIDIZED_BLOCK_SLAB
+                || blockType == Metal.BlockType.WEATHERED_BLOCK_SLAB;
     }
 }

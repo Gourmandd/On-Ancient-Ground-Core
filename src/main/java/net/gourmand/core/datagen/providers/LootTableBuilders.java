@@ -2,7 +2,10 @@ package net.gourmand.core.datagen.providers;
 
 import com.google.common.collect.ImmutableMap;
 import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blocks.*;
+import net.dries007.tfc.common.blocks.GroundcoverBlockType;
+import net.dries007.tfc.common.blocks.OreDeposit;
+import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.crop.DeadCropBlock;
 import net.dries007.tfc.common.blocks.crop.DeadDoubleCropBlock;
 import net.dries007.tfc.common.blocks.crop.WildCropBlock;
@@ -30,10 +33,13 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.*;
@@ -44,21 +50,8 @@ import java.util.Map;
 import java.util.Objects;
 
 import static net.dries007.tfc.common.blocks.rock.Ore.*;
-import static net.dries007.tfc.common.blocks.rock.Ore.AMETHYST;
-import static net.dries007.tfc.common.blocks.rock.Ore.BISMUTHINITE;
-import static net.dries007.tfc.common.blocks.rock.Ore.BORAX;
-import static net.dries007.tfc.common.blocks.rock.Ore.DIAMOND;
-import static net.dries007.tfc.common.blocks.rock.Ore.GYPSUM;
-import static net.dries007.tfc.common.blocks.rock.Ore.HEMATITE;
-import static net.dries007.tfc.common.blocks.rock.Ore.LAPIS_LAZULI;
-import static net.dries007.tfc.common.blocks.rock.Ore.PYRITE;
-import static net.dries007.tfc.common.blocks.rock.Ore.SPHALERITE;
-import static net.dries007.tfc.common.blocks.rock.Ore.SULFUR;
-import static net.dries007.tfc.common.blocks.rock.Ore.SYLVITE;
-import static net.dries007.tfc.common.blocks.rock.Ore.TOPAZ;
 import static net.gourmand.core.registry.category.CoreOres.BAUXITE;
 import static net.gourmand.core.registry.category.CoreRocks.*;
-import static net.gourmand.core.registry.category.CoreRocks.BRECCIA;
 
 public class LootTableBuilders
 {
@@ -407,6 +400,20 @@ public class LootTableBuilders
                                         ).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(TFCComponents.CONTENTS.get())),
                                 LootItem.lootTableItem(block.asItem())
                         ))
+                );
+    }
+
+    protected static LootTable.Builder createSlabBlockTable(Block block)
+    {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(block.asItem()))
+                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0f), false)
+                                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE))
+                                    )
+                            )
+                            .apply(ApplyExplosionDecay.explosionDecay())
                 );
     }
 
