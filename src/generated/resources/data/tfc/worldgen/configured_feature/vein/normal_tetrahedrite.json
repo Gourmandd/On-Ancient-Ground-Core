@@ -4,7 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "create:scorchia"
+          "minecraft:calcite"
         ],
         "with": [
           {
@@ -17,6 +17,44 @@
           },
           {
             "block": "minecraft:dirt",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gneiss"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/gneiss",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/gneiss",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/gneiss",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/marble",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/marble",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/marble",
             "weight": 40.0
           }
         ]
@@ -42,6 +80,25 @@
       },
       {
         "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "minecraft:dirt",
+            "weight": 25.0
+          },
+          {
+            "block": "minecraft:dirt",
+            "weight": 35.0
+          },
+          {
+            "block": "minecraft:dirt",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
           "modpack:rock/raw/blueschist"
         ],
         "with": [
@@ -55,25 +112,6 @@
           },
           {
             "block": "modpack:ore/normal_tetrahedrite/blueschist",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt",
-            "weight": 25.0
-          },
-          {
-            "block": "minecraft:dirt",
-            "weight": 35.0
-          },
-          {
-            "block": "minecraft:dirt",
             "weight": 40.0
           }
         ]
@@ -118,63 +156,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/quartzite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/quartzite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/quartzite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/marble",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/marble",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/marble",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/gneiss",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/gneiss",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/gneiss",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/schist"
         ],
         "with": [
@@ -188,6 +169,25 @@
           },
           {
             "block": "tfc:ore/normal_tetrahedrite/schist",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/quartzite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/quartzite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/quartzite",
             "weight": 40.0
           }
         ]

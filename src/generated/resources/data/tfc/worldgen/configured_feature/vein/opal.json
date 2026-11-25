@@ -4,17 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/opal/tuff"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:limestone"
+          "minecraft:smooth_basalt"
         ],
         "with": [
           {
@@ -24,21 +14,41 @@
       },
       {
         "replace": [
-          "quark:jasper"
+          "create:ochrum"
         ],
         "with": [
           {
-            "block": "modpack:ore/opal/red_sandstone"
+            "block": "modpack:ore/opal/sandstone"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/shale"
+          "tfc:rock/raw/conglomerate"
         ],
         "with": [
           {
-            "block": "tfc:ore/opal/shale"
+            "block": "tfc:ore/opal/conglomerate"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:shale"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/opal/phonolite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/rhyolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/opal/rhyolite"
           }
         ]
       },
@@ -54,11 +64,71 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/opal/tuff"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/opal/breccia"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/opal/dacite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chalk"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/opal/chalk"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/claystone"
         ],
         "with": [
           {
             "block": "tfc:ore/opal/claystone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:jasper"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/opal/red_sandstone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/andesite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/opal/andesite"
           }
         ]
       },
@@ -84,41 +154,31 @@
       },
       {
         "replace": [
-          "create:ochrum"
+          "tfc:rock/raw/chert"
         ],
         "with": [
           {
-            "block": "modpack:ore/opal/sandstone"
+            "block": "tfc:ore/opal/chert"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "create:limestone"
         ],
         "with": [
           {
-            "block": "tfc:ore/opal/dacite"
+            "block": "minecraft:dirt"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/andesite"
+          "minecraft:stone"
         ],
         "with": [
           {
-            "block": "tfc:ore/opal/andesite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:limestone"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/opal/arkose"
+            "block": "modpack:ore/opal/argillite"
           }
         ]
       },
@@ -129,36 +189,6 @@
         "with": [
           {
             "block": "tfc:ore/opal/dolomite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/opal/rhyolite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:smooth_basalt"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "caupona:felsic_tuff"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/opal/breccia"
           }
         ]
       },
@@ -184,41 +214,21 @@
       },
       {
         "replace": [
-          "minecraft:stone"
+          "tfc:rock/raw/basalt"
         ],
         "with": [
           {
-            "block": "modpack:ore/opal/argillite"
+            "block": "tfc:ore/opal/basalt"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/chert"
+          "tfc:rock/raw/shale"
         ],
         "with": [
           {
-            "block": "tfc:ore/opal/chert"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chalk"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/opal/chalk"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:shale"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/opal/phonolite"
+            "block": "tfc:ore/opal/shale"
           }
         ]
       },
@@ -234,21 +244,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/basalt"
+          "quark:limestone"
         ],
         "with": [
           {
-            "block": "tfc:ore/opal/basalt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/conglomerate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/opal/conglomerate"
+            "block": "modpack:ore/opal/arkose"
           }
         ]
       }

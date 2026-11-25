@@ -216,7 +216,13 @@ public class CreativeTabs
                 out.accept(CoreBlocks.MAGMA_BLOCKS.get(rock).get());
             }
 
+            out.accept(CoreBlocks.INFESTED_ROCK.get(rock).get());
             accept(out, CoreItems.BRICKS, rock);
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            out.accept(CoreBlocks.INFESTED_TFC_ROCK.get(rockType).get());
         }
     }
 

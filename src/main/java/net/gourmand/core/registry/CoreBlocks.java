@@ -15,6 +15,7 @@ import net.dries007.tfc.util.Metal;
 import net.dries007.tfc.util.registry.RegistrationHelpers;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.blocks.CoreDecorationBlockHolder;
+import net.gourmand.core.registry.blocks.CoreInfestedBlock;
 import net.gourmand.core.registry.blocks.MeltableBlock;
 import net.gourmand.core.registry.category.*;
 import net.minecraft.core.BlockPos;
@@ -265,6 +266,16 @@ public class CoreBlocks
 
     public static final Map<AFCWood, DeferredHolder<Block, Block>> AFC_WOOD_SHUTTERS = Helpers.mapOf(AFCWood.class, wood ->
             register("wood/shutter/" + wood.getSerializedName(), SpectrumWood.createShutter(wood), Wood.BlockType.PLANKS.createBlockItem(wood, new Item.Properties()))
+    );
+
+    public static final Map<CoreRocks, DeferredHolder<Block, Block>> INFESTED_ROCK = Helpers.mapOf(
+            CoreRocks.class,
+            rock -> register("rock/infested/" + rock.name(), () -> new CoreInfestedBlock(rock.getBlock(Rock.BlockType.RAW).get(), BlockBehaviour.Properties.ofFullCopy(rock.getBlock(Rock.BlockType.RAW).get()), rock))
+    );
+
+    public static final Map<Rock, DeferredHolder<Block, Block>> INFESTED_TFC_ROCK = Helpers.mapOf(
+            Rock.class,
+            rock -> register("rock/infested/" + rock.name(), () -> new CoreInfestedBlock(rock.getBlock(Rock.BlockType.RAW).get(), BlockBehaviour.Properties.ofFullCopy(rock.getBlock(Rock.BlockType.RAW).get()), rock))
     );
 
     public static boolean always(BlockState state, BlockGetter level, BlockPos pos)

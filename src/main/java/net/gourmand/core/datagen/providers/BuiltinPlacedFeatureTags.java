@@ -77,7 +77,8 @@ public class BuiltinPlacedFeatureTags extends TagsProvider<PlacedFeature>
                 .add(BuiltinPlacedFeatures.MARLSTONE)
                 .add(BuiltinPlacedFeatures.METEORIC_IRON)
                 .add(BuiltinPlacedFeatures.QUARTZ)
-                .add(BuiltinPlacedFeatures.QUARTZ_SEDIMENTARY);
+                .add(BuiltinPlacedFeatures.QUARTZ_SEDIMENTARY)
+                .add(BuiltinPlacedFeatures.INFESTED_STONE);
 
         tag(FEATURE_CROPS)
                 .add(BuiltinPlacedFeatures.COFFEE_PATCH)

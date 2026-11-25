@@ -260,14 +260,18 @@ public class BuiltinBlockTags extends TagsProvider<Block>
                     }
                 }
             }
+            this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CoreBlocks.INFESTED_ROCK.get(rockType).getKey());
+            this.tag(SpectrumBlockTags.C_INFESTED_BLOCKS).add(CoreBlocks.INFESTED_ROCK.get(rockType).getKey());
 
             this.tag(TFCTags.Blocks.CAN_COLLAPSE)
                     .add(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.SPIKE).getKey())
                     .add(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).getKey())
+                    .add(CoreBlocks.INFESTED_ROCK.get(rockType).getKey())
                     .add(CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).key());
 
             this.tag(Tags.Blocks.STONES)
                     .add(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).getKey())
+                    .add(CoreBlocks.INFESTED_ROCK.get(rockType).getKey())
                     .add(CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).key());
 
             this.tag(TFCTags.Blocks.STONES_RAW)
@@ -361,6 +365,14 @@ public class BuiltinBlockTags extends TagsProvider<Block>
             {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CoreBlocks.MAGMA_BLOCKS.get(rockType).getKey());
             }
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            this.tag(SpectrumBlockTags.C_INFESTED_BLOCKS).add(CoreBlocks.INFESTED_TFC_ROCK.get(rockType).getKey());
+            this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CoreBlocks.INFESTED_TFC_ROCK.get(rockType).getKey());
+            this.tag(TFCTags.Blocks.CAN_COLLAPSE).add(CoreBlocks.INFESTED_TFC_ROCK.get(rockType).getKey());
+            this.tag(Tags.Blocks.STONES).add(CoreBlocks.INFESTED_TFC_ROCK.get(rockType).getKey());
         }
     }
 

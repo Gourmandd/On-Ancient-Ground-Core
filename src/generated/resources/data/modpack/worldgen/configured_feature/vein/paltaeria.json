@@ -4,21 +4,31 @@
     "blocks": [
       {
         "replace": [
-          "minecraft:deepslate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/paltaeria/nephelinite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "quark:shale"
         ],
         "with": [
           {
             "block": "modpack:ore/paltaeria/phonolite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/diorite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/paltaeria/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:blackslag"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/paltaeria/blackslag"
           }
         ]
       },
@@ -34,21 +44,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/granite"
+          "tfc:rock/raw/dacite"
         ],
         "with": [
           {
-            "block": "modpack:ore/paltaeria/granite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/diorite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/paltaeria/diorite"
+            "block": "modpack:ore/paltaeria/dacite"
           }
         ]
       },
@@ -74,11 +74,21 @@
       },
       {
         "replace": [
-          "spectrum:blackslag"
+          "tfc:rock/raw/granite"
         ],
         "with": [
           {
-            "block": "modpack:ore/paltaeria/blackslag"
+            "block": "modpack:ore/paltaeria/granite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:deepslate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/paltaeria/nephelinite"
           }
         ]
       },
@@ -89,16 +99,6 @@
         "with": [
           {
             "block": "modpack:ore/paltaeria/andesite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/basalt"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/paltaeria/basalt"
           }
         ]
       },
@@ -124,11 +124,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "tfc:rock/raw/basalt"
         ],
         "with": [
           {
-            "block": "modpack:ore/paltaeria/dacite"
+            "block": "modpack:ore/paltaeria/basalt"
           }
         ]
       }

@@ -4,29 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "tfc:deposit/cassiterite/granite",
-            "weight": 10.0
-          },
-          {
-            "block": "tfc:ore/rich_cassiterite/granite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_cassiterite/granite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_cassiterite/granite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/gabbro"
         ],
         "with": [
@@ -50,29 +27,6 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/peridotite"
-        ],
-        "with": [
-          {
-            "block": "modpack:deposit/cassiterite/peridotite",
-            "weight": 10.0
-          },
-          {
-            "block": "modpack:ore/rich_cassiterite/peridotite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_cassiterite/peridotite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_cassiterite/peridotite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/diorite"
         ],
         "with": [
@@ -90,6 +44,52 @@
           },
           {
             "block": "tfc:ore/normal_cassiterite/diorite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:deposit/cassiterite/granite",
+            "weight": 10.0
+          },
+          {
+            "block": "tfc:ore/rich_cassiterite/granite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_cassiterite/granite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_cassiterite/granite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/peridotite"
+        ],
+        "with": [
+          {
+            "block": "modpack:deposit/cassiterite/peridotite",
+            "weight": 10.0
+          },
+          {
+            "block": "modpack:ore/rich_cassiterite/peridotite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_cassiterite/peridotite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_cassiterite/peridotite",
             "weight": 40.0
           }
         ]

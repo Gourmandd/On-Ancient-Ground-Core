@@ -4,44 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/andesite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_hematite/andesite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_hematite/andesite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_hematite/andesite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:basal_marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_hematite/picrite_basalt",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_hematite/picrite_basalt",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_hematite/picrite_basalt",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "spectrum:blackslag"
         ],
         "with": [
@@ -80,19 +42,38 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "tfc:rock/raw/andesite"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_hematite/dacite",
+            "block": "tfc:ore/rich_hematite/andesite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_hematite/dacite",
+            "block": "tfc:ore/poor_hematite/andesite",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_hematite/dacite",
+            "block": "tfc:ore/normal_hematite/andesite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:deepslate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_hematite/nephelinite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_hematite/nephelinite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_hematite/nephelinite",
             "weight": 40.0
           }
         ]
@@ -112,6 +93,44 @@
           },
           {
             "block": "tfc:ore/normal_hematite/basalt",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_hematite/dacite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_hematite/dacite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_hematite/dacite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:basal_marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_hematite/picrite_basalt",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_hematite/picrite_basalt",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_hematite/picrite_basalt",
             "weight": 40.0
           }
         ]
@@ -150,25 +169,6 @@
           },
           {
             "block": "modpack:ore/normal_hematite/phonolite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:deepslate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_hematite/nephelinite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_hematite/nephelinite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_hematite/nephelinite",
             "weight": 40.0
           }
         ]

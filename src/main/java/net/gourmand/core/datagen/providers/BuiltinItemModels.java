@@ -231,6 +231,13 @@ public class BuiltinItemModels extends ItemModelProvider
             {
                 simpleBlock(CoreBlocks.MAGMA_BLOCKS.get(rockType));
             }
+
+            simpleBlock(CoreBlocks.INFESTED_ROCK.get(rockType));
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            simpleBlock(CoreBlocks.INFESTED_TFC_ROCK.get(rockType));
         }
     }
 

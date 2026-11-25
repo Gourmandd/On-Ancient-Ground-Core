@@ -4,26 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/blueschist"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/gneiss"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/serpentine"
         ],
         "with": [
@@ -34,11 +14,11 @@
       },
       {
         "replace": [
-          "create:scorchia"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "modpack:ore/stratine/blueschist"
           }
         ]
       },
@@ -64,6 +44,16 @@
       },
       {
         "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "minecraft:dirt"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/slate"
         ],
         "with": [
@@ -74,11 +64,11 @@
       },
       {
         "replace": [
-          "minecraft:calcite"
+          "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "modpack:ore/stratine/gneiss"
           }
         ]
       },
@@ -99,6 +89,16 @@
         "with": [
           {
             "block": "modpack:ore/stratine/quartzite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:calcite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:dirt"
           }
         ]
       }

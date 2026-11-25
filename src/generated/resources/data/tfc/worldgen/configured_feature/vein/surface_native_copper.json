@@ -4,46 +4,46 @@
     "blocks": [
       {
         "replace": [
-          "create:scoria"
+          "quark:shale"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_native_copper/komatiite",
+            "block": "modpack:ore/rich_native_copper/phonolite",
             "weight": 5.0
           },
           {
-            "block": "modpack:deposit/native_copper/komatiite",
+            "block": "modpack:deposit/native_copper/phonolite",
             "weight": 10.0
           },
           {
-            "block": "modpack:ore/normal_native_copper/komatiite",
+            "block": "modpack:ore/normal_native_copper/phonolite",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_native_copper/komatiite",
+            "block": "modpack:ore/poor_native_copper/phonolite",
             "weight": 70.0
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/basalt"
+          "tfc:rock/raw/andesite"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_native_copper/basalt",
+            "block": "tfc:ore/rich_native_copper/andesite",
             "weight": 5.0
           },
           {
-            "block": "tfc:deposit/native_copper/basalt",
+            "block": "tfc:deposit/native_copper/andesite",
             "weight": 10.0
           },
           {
-            "block": "tfc:ore/normal_native_copper/basalt",
+            "block": "tfc:ore/normal_native_copper/andesite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_native_copper/basalt",
+            "block": "tfc:ore/poor_native_copper/andesite",
             "weight": 70.0
           }
         ]
@@ -73,46 +73,23 @@
       },
       {
         "replace": [
-          "minecraft:deepslate"
+          "tfc:rock/raw/dacite"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_native_copper/nephelinite",
+            "block": "tfc:ore/rich_native_copper/dacite",
             "weight": 5.0
           },
           {
-            "block": "modpack:deposit/native_copper/nephelinite",
+            "block": "tfc:deposit/native_copper/dacite",
             "weight": 10.0
           },
           {
-            "block": "modpack:ore/normal_native_copper/nephelinite",
+            "block": "tfc:ore/normal_native_copper/dacite",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_native_copper/nephelinite",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:shale"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_native_copper/phonolite",
-            "weight": 5.0
-          },
-          {
-            "block": "modpack:deposit/native_copper/phonolite",
-            "weight": 10.0
-          },
-          {
-            "block": "modpack:ore/normal_native_copper/phonolite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_native_copper/phonolite",
+            "block": "tfc:ore/poor_native_copper/dacite",
             "weight": 70.0
           }
         ]
@@ -142,23 +119,46 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "tfc:rock/raw/basalt"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_native_copper/dacite",
+            "block": "tfc:ore/rich_native_copper/basalt",
             "weight": 5.0
           },
           {
-            "block": "tfc:deposit/native_copper/dacite",
+            "block": "tfc:deposit/native_copper/basalt",
             "weight": 10.0
           },
           {
-            "block": "tfc:ore/normal_native_copper/dacite",
+            "block": "tfc:ore/normal_native_copper/basalt",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_native_copper/dacite",
+            "block": "tfc:ore/poor_native_copper/basalt",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:deepslate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_native_copper/nephelinite",
+            "weight": 5.0
+          },
+          {
+            "block": "modpack:deposit/native_copper/nephelinite",
+            "weight": 10.0
+          },
+          {
+            "block": "modpack:ore/normal_native_copper/nephelinite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_native_copper/nephelinite",
             "weight": 70.0
           }
         ]
@@ -188,23 +188,23 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/andesite"
+          "create:scoria"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_native_copper/andesite",
+            "block": "modpack:ore/rich_native_copper/komatiite",
             "weight": 5.0
           },
           {
-            "block": "tfc:deposit/native_copper/andesite",
+            "block": "modpack:deposit/native_copper/komatiite",
             "weight": 10.0
           },
           {
-            "block": "tfc:ore/normal_native_copper/andesite",
+            "block": "modpack:ore/normal_native_copper/komatiite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_native_copper/andesite",
+            "block": "modpack:ore/poor_native_copper/komatiite",
             "weight": 70.0
           }
         ]

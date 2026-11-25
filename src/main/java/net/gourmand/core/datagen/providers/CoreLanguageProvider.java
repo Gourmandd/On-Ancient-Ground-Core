@@ -157,6 +157,13 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
             {
                 addBlock(CoreBlocks.MAGMA_BLOCKS.get(rockType), getName(rockType) + " Magma");
             }
+
+            addBlock(CoreBlocks.INFESTED_ROCK.get(rockType), "Infested " + getName(rockType));
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            addBlock(CoreBlocks.INFESTED_TFC_ROCK.get(rockType), "Infested " + getName(rockType));
         }
 
         for (SpectrumWood woodType : SpectrumWood.values())

@@ -83,6 +83,7 @@ public class BuiltinPlacedFeatures
     public static final ResourceKey<PlacedFeature> STRATINE = createKey(AncientGroundCore.MOD_ID, "vein/stratine");
     public static final ResourceKey<PlacedFeature> SURFACE_GALENA = createKey(AncientGroundCore.MOD_ID, "vein/surface_galena");
     public static final ResourceKey<PlacedFeature> TERRACOTTA = createKey(AncientGroundCore.MOD_ID, "vein/terracotta");
+    public static final ResourceKey<PlacedFeature> INFESTED_STONE = createKey(AncientGroundCore.MOD_ID, "vein/infested_stone");
 
     public static final ResourceKey<PlacedFeature> AMARANTH = createKey(AncientGroundCore.MOD_ID, "plant/wild_crop/amaranth");
     public static final ResourceKey<PlacedFeature> AMARANTH_PATCH = createKey(AncientGroundCore.MOD_ID, "plant/wild_crop/amaranth_patch");
@@ -169,6 +170,7 @@ public class BuiltinPlacedFeatures
         createBlank(STRATINE, BuiltinConfiguredFeatures.STRATINE);
         createBlank(SURFACE_GALENA, BuiltinConfiguredFeatures.SURFACE_GALENA);
         createBlank(TERRACOTTA, BuiltinConfiguredFeatures.TERRACOTTA);
+        createBlank(INFESTED_STONE, BuiltinConfiguredFeatures.INFESTED_STONE);
 
         createWildCropPatch(
                 AMARANTH, BuiltinConfiguredFeatures.AMARANTH,

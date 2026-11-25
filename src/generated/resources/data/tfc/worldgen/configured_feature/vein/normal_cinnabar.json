@@ -4,6 +4,26 @@
     "blocks": [
       {
         "replace": [
+          "tfc:rock/raw/gneiss"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/cinnabar/gneiss"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/cinnabar/quartzite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/schist"
         ],
         "with": [
@@ -24,16 +44,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/cinnabar/gneiss"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/blueschist"
         ],
         "with": [
@@ -49,16 +59,6 @@
         "with": [
           {
             "block": "modpack:ore/cinnabar/serpentine"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/cinnabar/quartzite"
           }
         ]
       }

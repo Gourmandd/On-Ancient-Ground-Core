@@ -4,16 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/sulfur/slate"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/marble"
         ],
         "with": [
@@ -24,51 +14,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
+          "tfc:rock/raw/phyllite"
         ],
         "with": [
           {
-            "block": "tfc:ore/sulfur/gabbro"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/sulfur/quartzite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/sulfur/gneiss"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/sulfur/granite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/diorite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/sulfur/diorite"
+            "block": "tfc:ore/sulfur/phyllite"
           }
         ]
       },
@@ -94,31 +44,31 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/peridotite"
+          "tfc:rock/raw/diorite"
         ],
         "with": [
           {
-            "block": "modpack:ore/sulfur/peridotite"
+            "block": "tfc:ore/sulfur/diorite"
           }
         ]
       },
       {
         "replace": [
-          "create:scorchia"
+          "tfc:rock/raw/schist"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "tfc:ore/sulfur/schist"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/phyllite"
+          "tfc:rock/raw/granite"
         ],
         "with": [
           {
-            "block": "tfc:ore/sulfur/phyllite"
+            "block": "tfc:ore/sulfur/granite"
           }
         ]
       },
@@ -134,11 +84,61 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/schist"
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
-            "block": "tfc:ore/sulfur/schist"
+            "block": "tfc:ore/sulfur/quartzite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gneiss"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/sulfur/gneiss"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/sulfur/gabbro"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/sulfur/slate"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/peridotite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/sulfur/peridotite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "minecraft:dirt"
           }
         ]
       }

@@ -257,6 +257,19 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
                     this.dropSelf(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(blockType).wall().get());
                 }
             }
+
+            this.add(
+                    CoreBlocks.INFESTED_ROCK.get(rockType).get(),
+                    LootTableBuilders.createRawRockDropTable(CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).value(), CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.LOOSE).get())
+            );
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            this.add(
+                    CoreBlocks.INFESTED_TFC_ROCK.get(rockType).get(),
+                    LootTableBuilders.createRawRockDropTable(rockType.getBlock(Rock.BlockType.RAW).get(), rockType.getBlock(Rock.BlockType.LOOSE).get())
+            );
         }
     }
 

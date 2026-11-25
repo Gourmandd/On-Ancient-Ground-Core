@@ -4,51 +4,31 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
+          "tfc:rock/raw/andesite"
         ],
         "with": [
           {
-            "block": "minecraft:green_terracotta"
+            "block": "minecraft:light_gray_terracotta"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
+          "tfc:rock/raw/shale"
         ],
         "with": [
           {
-            "block": "minecraft:gray_terracotta"
+            "block": "minecraft:light_gray_terracotta"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
+          "tfc:rock/raw/claystone"
         ],
         "with": [
           {
-            "block": "minecraft:pink_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:pink_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:basal_marble"
-        ],
-        "with": [
-          {
-            "block": "minecraft:purple_terracotta"
+            "block": "minecraft:terracotta"
           }
         ]
       },
@@ -74,71 +54,21 @@
       },
       {
         "replace": [
-          "create:limestone"
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
-            "block": "minecraft:white_terracotta"
+            "block": "minecraft:pink_terracotta"
           }
         ]
       },
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "minecraft:blue_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "minecraft:light_gray_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:limestone"
-        ],
-        "with": [
-          {
-            "block": "minecraft:brown_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/peridotite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:lime_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gabbro"
+          "tfc:rock/raw/rhyolite"
         ],
         "with": [
           {
             "block": "minecraft:gray_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "minecraft:yellow_terracotta"
           }
         ]
       },
@@ -154,16 +84,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/claystone"
-        ],
-        "with": [
-          {
-            "block": "minecraft:terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/chalk"
         ],
         "with": [
@@ -174,51 +94,21 @@
       },
       {
         "replace": [
-          "minecraft:deepslate"
+          "quark:jasper"
         ],
         "with": [
           {
-            "block": "minecraft:black_terracotta"
+            "block": "minecraft:red_terracotta"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/andesite"
+          "minecraft:dripstone_block"
         ],
         "with": [
           {
-            "block": "minecraft:light_gray_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:magenta_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "minecraft:white_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "minecraft:orange_terracotta"
+            "block": "minecraft:brown_terracotta"
           }
         ]
       },
@@ -234,6 +124,26 @@
       },
       {
         "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "minecraft:green_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "minecraft:gray_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
           "quark:shale"
         ],
         "with": [
@@ -244,7 +154,117 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:light_gray_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/blueschist"
+        ],
+        "with": [
+          {
+            "block": "minecraft:blue_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/peridotite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:lime_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:pink_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "minecraft:black_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "minecraft:white_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
           "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "minecraft:yellow_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chert"
+        ],
+        "with": [
+          {
+            "block": "minecraft:orange_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:limestone"
+        ],
+        "with": [
+          {
+            "block": "minecraft:brown_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/conglomerate"
+        ],
+        "with": [
+          {
+            "block": "minecraft:brown_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gneiss"
+        ],
+        "with": [
+          {
+            "block": "minecraft:brown_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/tuff"
         ],
         "with": [
           {
@@ -264,81 +284,11 @@
       },
       {
         "replace": [
-          "create:scoria"
-        ],
-        "with": [
-          {
-            "block": "minecraft:orange_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scorchia"
-        ],
-        "with": [
-          {
-            "block": "minecraft:black_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/basalt"
         ],
         "with": [
           {
             "block": "minecraft:black_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/conglomerate"
-        ],
-        "with": [
-          {
-            "block": "minecraft:brown_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:jasper"
-        ],
-        "with": [
-          {
-            "block": "minecraft:red_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "minecraft:light_gray_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "minecraft:brown_terracotta"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dacite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:light_gray_terracotta"
           }
         ]
       },
@@ -354,6 +304,26 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "minecraft:light_gray_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scoria"
+        ],
+        "with": [
+          {
+            "block": "minecraft:orange_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
           "caupona:felsic_tuff"
         ],
         "with": [
@@ -364,11 +334,41 @@
       },
       {
         "replace": [
-          "minecraft:dripstone_block"
+          "tfc:rock/raw/dolomite"
         ],
         "with": [
           {
-            "block": "minecraft:brown_terracotta"
+            "block": "minecraft:magenta_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:basal_marble"
+        ],
+        "with": [
+          {
+            "block": "minecraft:purple_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:deepslate"
+        ],
+        "with": [
+          {
+            "block": "minecraft:black_terracotta"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:limestone"
+        ],
+        "with": [
+          {
+            "block": "minecraft:white_terracotta"
           }
         ]
       }

@@ -4,19 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "create:ochrum"
+          "minecraft:dripstone_block"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_malachite/sandstone",
+            "block": "modpack:ore/rich_malachite/travertine",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_malachite/sandstone",
+            "block": "modpack:ore/poor_malachite/travertine",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_malachite/sandstone",
+            "block": "modpack:ore/normal_malachite/travertine",
             "weight": 40.0
           }
         ]
@@ -42,19 +42,57 @@
       },
       {
         "replace": [
-          "minecraft:dripstone_block"
+          "minecraft:stone"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_malachite/travertine",
+            "block": "modpack:ore/rich_malachite/argillite",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_malachite/travertine",
+            "block": "modpack:ore/poor_malachite/argillite",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_malachite/travertine",
+            "block": "modpack:ore/normal_malachite/argillite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chalk"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_malachite/chalk",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_malachite/chalk",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_malachite/chalk",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_malachite/breccia",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_malachite/breccia",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_malachite/breccia",
             "weight": 40.0
           }
         ]
@@ -99,25 +137,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/chalk"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_malachite/chalk",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_malachite/chalk",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_malachite/chalk",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "quark:limestone"
         ],
         "with": [
@@ -137,44 +156,6 @@
       },
       {
         "replace": [
-          "minecraft:stone"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_malachite/argillite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_malachite/argillite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_malachite/argillite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "caupona:felsic_tuff"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_malachite/breccia",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_malachite/breccia",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_malachite/breccia",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "quark:jasper"
         ],
         "with": [
@@ -188,6 +169,25 @@
           },
           {
             "block": "modpack:ore/normal_malachite/red_sandstone",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_malachite/sandstone",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_malachite/sandstone",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_malachite/sandstone",
             "weight": 40.0
           }
         ]

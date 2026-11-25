@@ -4,17 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/schist"
-        ],
-        "with": [
-          {
-            "block": "modpack:quartz"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
+          "tfc:rock/raw/rhyolite"
         ],
         "with": [
           {
@@ -34,6 +24,16 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "modpack:quartz"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/granite"
         ],
         "with": [
@@ -44,7 +44,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
+          "tfc:rock/raw/schist"
         ],
         "with": [
           {

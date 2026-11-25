@@ -4,6 +4,16 @@
     "blocks": [
       {
         "replace": [
+          "modpack:rock/raw/blueschist"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/phyllite"
         ],
         "with": [
@@ -15,16 +25,6 @@
       {
         "replace": [
           "modpack:rock/raw/serpentine"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
@@ -54,7 +54,7 @@
       },
       {
         "replace": [
-          "minecraft:calcite"
+          "tfc:rock/raw/schist"
         ],
         "with": [
           {
@@ -64,7 +64,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/schist"
+          "minecraft:calcite"
         ],
         "with": [
           {
@@ -94,7 +94,7 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {

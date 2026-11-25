@@ -192,6 +192,7 @@ public class BuiltinConfiguredFeatures  {
     public static final ResourceKey<ConfiguredFeature<?, ?>> STRATINE = createKey(AncientGroundCore.MOD_ID, "vein/stratine");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SURFACE_GALENA = createKey(AncientGroundCore.MOD_ID, "vein/surface_galena");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TERRACOTTA = createKey(AncientGroundCore.MOD_ID, "vein/terracotta");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> INFESTED_STONE = createKey(AncientGroundCore.MOD_ID, "vein/infested_stone");
     //endregion
 
     //region Wild Crops
@@ -595,6 +596,19 @@ public class BuiltinConfiguredFeatures  {
                 false,
                 false,
                 hash("soapstone_ore"),
+                false
+        ));
+
+        createClusterVein(INFESTED_STONE, 7, new VeinConfig(
+                createInfestedStoneVeinMap(),
+                Optional.empty(),
+                60,
+                0.9f,
+                -64,
+                0,
+                false,
+                false,
+                hash("infested_stone"),
                 false
         ));
         //endregion
@@ -2095,11 +2109,42 @@ public class BuiltinConfiguredFeatures  {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
+        for (Rock rock : Rock.values())
+        {
+            if (rock.displayCategory().category() == RockCategory.METAMORPHIC)
+            {
+                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
+                        List.of(
+                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                        )
+                ));
+            }
+        }
+
+        for (CoreRocks rock : CoreRocks.values())
+        {
+            if (rock.displayCategory().category() == RockCategory.METAMORPHIC)
+            {
+                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
+                        List.of(
+                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                        )
+                ));
+            }
+        }
+
+        return map;
+    }
+
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createInfestedStoneVeinMap(){
+
+        LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
+
         for (Rock rock : Rock.values()){
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC){
                 map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
                         List.of(
-                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                                Pair.of(CoreBlocks.INFESTED_TFC_ROCK.get(rock).get().defaultBlockState(), 1d)
                         )
                 ));
             }
@@ -2109,7 +2154,7 @@ public class BuiltinConfiguredFeatures  {
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC){
                 map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
                         List.of(
-                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                                Pair.of(CoreBlocks.INFESTED_ROCK.get(rock).get().defaultBlockState(), 1d)
                         )
                 ));
             }

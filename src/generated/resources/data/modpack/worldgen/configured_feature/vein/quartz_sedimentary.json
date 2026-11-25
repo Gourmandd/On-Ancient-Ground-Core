@@ -4,26 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "modpack:quartz"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:smooth_basalt"
-        ],
-        "with": [
-          {
-            "block": "modpack:quartz"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/claystone"
         ],
         "with": [
@@ -34,27 +14,7 @@
       },
       {
         "replace": [
-          "minecraft:dripstone_block"
-        ],
-        "with": [
-          {
-            "block": "modpack:quartz"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "modpack:quartz"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:limestone"
+          "minecraft:stone"
         ],
         "with": [
           {
@@ -84,7 +44,7 @@
       },
       {
         "replace": [
-          "minecraft:stone"
+          "tfc:rock/raw/dolomite"
         ],
         "with": [
           {
@@ -94,7 +54,7 @@
       },
       {
         "replace": [
-          "quark:jasper"
+          "caupona:felsic_tuff"
         ],
         "with": [
           {
@@ -114,6 +74,26 @@
       },
       {
         "replace": [
+          "quark:limestone"
+        ],
+        "with": [
+          {
+            "block": "modpack:quartz"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:dripstone_block"
+        ],
+        "with": [
+          {
+            "block": "modpack:quartz"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/conglomerate"
         ],
         "with": [
@@ -124,7 +104,17 @@
       },
       {
         "replace": [
-          "create:ochrum"
+          "tfc:rock/raw/shale"
+        ],
+        "with": [
+          {
+            "block": "modpack:quartz"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:smooth_basalt"
         ],
         "with": [
           {
@@ -154,7 +144,17 @@
       },
       {
         "replace": [
-          "caupona:felsic_tuff"
+          "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "modpack:quartz"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:jasper"
         ],
         "with": [
           {

@@ -4,38 +4,38 @@
     "blocks": [
       {
         "replace": [
-          "create:scoria"
+          "tfc:rock/raw/rhyolite"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_native_gold/komatiite",
+            "block": "tfc:ore/rich_native_gold/rhyolite",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_native_gold/komatiite",
+            "block": "tfc:ore/poor_native_gold/rhyolite",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_native_gold/komatiite",
+            "block": "tfc:ore/normal_native_gold/rhyolite",
             "weight": 40.0
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "tfc:rock/raw/diorite"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_native_gold/dacite",
+            "block": "tfc:ore/rich_native_gold/diorite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_native_gold/dacite",
+            "block": "tfc:ore/poor_native_gold/diorite",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_native_gold/dacite",
+            "block": "tfc:ore/normal_native_gold/diorite",
             "weight": 40.0
           }
         ]
@@ -80,95 +80,19 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/basalt"
+          "tfc:rock/raw/dacite"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_native_gold/basalt",
+            "block": "tfc:ore/rich_native_gold/dacite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_native_gold/basalt",
+            "block": "tfc:ore/poor_native_gold/dacite",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_native_gold/basalt",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/diorite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_native_gold/diorite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_native_gold/diorite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_native_gold/diorite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gabbro"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_native_gold/gabbro",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_native_gold/gabbro",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_native_gold/gabbro",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/peridotite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_native_gold/peridotite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_native_gold/peridotite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_native_gold/peridotite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:deepslate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_native_gold/nephelinite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_native_gold/nephelinite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_native_gold/nephelinite",
+            "block": "tfc:ore/normal_native_gold/dacite",
             "weight": 40.0
           }
         ]
@@ -213,25 +137,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_native_gold/rhyolite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_native_gold/rhyolite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_native_gold/rhyolite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "spectrum:basal_marble"
         ],
         "with": [
@@ -245,6 +150,101 @@
           },
           {
             "block": "modpack:ore/normal_native_gold/picrite_basalt",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/basalt"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_native_gold/basalt",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_native_gold/basalt",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_native_gold/basalt",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_native_gold/gabbro",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_native_gold/gabbro",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_native_gold/gabbro",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/peridotite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_native_gold/peridotite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_native_gold/peridotite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_native_gold/peridotite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scoria"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_native_gold/komatiite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_native_gold/komatiite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_native_gold/komatiite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:deepslate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_native_gold/nephelinite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_native_gold/nephelinite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_native_gold/nephelinite",
             "weight": 40.0
           }
         ]

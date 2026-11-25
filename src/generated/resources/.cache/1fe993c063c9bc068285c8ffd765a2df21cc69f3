@@ -1,11 +1,12 @@
-// 1.21.1	2026-10-24T15:14:47.430272455	Tags for minecraft:block mod id modpack
+// 1.21.1	2026-11-24T09:56:06.302244399	Tags for minecraft:block mod id modpack
 e79d1dc58f086360026a90f8a98e3bdcd171aebd data/architects_palette/tags/block/boards.json
 ff9b997efca1803dd84c8edf5041c872552abec4 data/c/tags/block/cobblestones.json
 8ab0167fc08d0663346e6a1b8aa95ba1787c8da5 data/c/tags/block/cobblestones/mossy.json
 6db0751f3bf323424462292e08507bbbc4c4fe21 data/c/tags/block/cobblestones/normal.json
 728bc458552c1dfbd4cadf81a1b32c6102149bde data/c/tags/block/gravels.json
+6f87866efcedaa70deff29eeff07f38e4cc48f8f data/c/tags/block/infested_blocks.json
 6bae25d2aaa860af78ecc329f41ad7adc1dca303 data/c/tags/block/ores.json
-03a31de9971a475132dd9d62a007b8d1c2a210e6 data/c/tags/block/stones.json
+fedb1207b766447ce00e960dc69554d53947c76e data/c/tags/block/stones.json
 1baf7773d3ac159f9cf0db4b80a5ca45e6c2c715 data/c/tags/block/stones/hardened.json
 6cc5954d58a9fe60b2117557b3594a5d2c66bb12 data/c/tags/block/stones/loose.json
 d4318b7c1669f905ef550da9c7648625f0433977 data/c/tags/block/stones/pressure_plate.json
@@ -16,7 +17,7 @@ cd61a20ef02541d9d2d3257324508326d4407777 data/c/tags/block/stones/spike.json
 2c0bffeb3adcd01c6502d13834905252e7876bba data/minecraft/tags/block/leaves.json
 2d1be4212c379f76065f95046f6e86f952af29ff data/minecraft/tags/block/mineable/axe.json
 8b7eeba5d1dd69a38cd7f66f9b0476b79b689442 data/minecraft/tags/block/mineable/hoe.json
-6b731b13402d3041fb0923d3ae163c70e1d4c824 data/minecraft/tags/block/mineable/pickaxe.json
+9a3ccc62c5845b3f7308234471d3d33fd9ff6638 data/minecraft/tags/block/mineable/pickaxe.json
 f1543dfff764c601275b79ed10d7e5d212620e44 data/minecraft/tags/block/mineable/shovel.json
 92867addd56383211cd747394eb7ae481129ba2d data/minecraft/tags/block/needs_stone_tool.json
 d4318b7c1669f905ef550da9c7648625f0433977 data/minecraft/tags/block/pressure_plates.json
@@ -33,7 +34,7 @@ d4318b7c1669f905ef550da9c7648625f0433977 data/minecraft/tags/block/stone_pressur
 2860e2b2596b19e1464dfcf80309f988a742c446 data/tfc/tags/block/aqueducts.json
 00ac5a4758ee1dc7183ae3bec2d543b378d26247 data/tfc/tags/block/breaks_when_isolated.json
 a89b6ca3c6e9ead47b27388f16f972911474533b data/tfc/tags/block/can_be_snow_piled.json
-4d7e53413a38aca62c3c3f40e26955030ab544b3 data/tfc/tags/block/can_collapse.json
+aa0ec4680521178ca3d78bce27d4526444f938c8 data/tfc/tags/block/can_collapse.json
 b61139b3e4dcc1ae2180a8c959b492b1b1a18bf0 data/tfc/tags/block/can_landslide.json
 9dcb0aa486a2faf1af471538d12748761c002f0c data/tfc/tags/block/can_start_collapse.json
 a354c91e3803b089e77ce224fbde5a94b535d579 data/tfc/tags/block/can_trigger_collapse.json

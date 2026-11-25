@@ -4,6 +4,46 @@
     "blocks": [
       {
         "replace": [
+          "tfc:rock/raw/claystone"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/shimmerstone/claystone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:limestone"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/shimmerstone/arkose"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/tuff"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/shimmerstone/tuff"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:jasper"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/shimmerstone/red_sandstone"
+          }
+        ]
+      },
+      {
+        "replace": [
           "minecraft:dripstone_block"
         ],
         "with": [
@@ -34,41 +74,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/shale"
+          "minecraft:stone"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/shale"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:limestone"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chalk"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/shimmerstone/chalk"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/shimmerstone/chert"
+            "block": "modpack:ore/shimmerstone/argillite"
           }
         ]
       },
@@ -84,11 +94,11 @@
       },
       {
         "replace": [
-          "create:ochrum"
+          "tfc:rock/raw/chalk"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/sandstone"
+            "block": "modpack:ore/shimmerstone/chalk"
           }
         ]
       },
@@ -114,51 +124,41 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/claystone"
+          "create:limestone"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/claystone"
+            "block": "minecraft:dirt"
           }
         ]
       },
       {
         "replace": [
-          "quark:limestone"
+          "create:ochrum"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/arkose"
+            "block": "modpack:ore/shimmerstone/sandstone"
           }
         ]
       },
       {
         "replace": [
-          "minecraft:stone"
+          "tfc:rock/raw/chert"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/argillite"
+            "block": "modpack:ore/shimmerstone/chert"
           }
         ]
       },
       {
         "replace": [
-          "quark:jasper"
+          "tfc:rock/raw/shale"
         ],
         "with": [
           {
-            "block": "modpack:ore/shimmerstone/red_sandstone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/shimmerstone/tuff"
+            "block": "modpack:ore/shimmerstone/shale"
           }
         ]
       }

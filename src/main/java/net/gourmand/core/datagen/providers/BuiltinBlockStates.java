@@ -246,6 +246,13 @@ public class BuiltinBlockStates extends BlockStateProvider
             {
                 cubeAll(CoreBlocks.MAGMA_BLOCKS.get(rockType), AncientGroundCore.location("block/rock/magma/" + rockType.getSerializedName()));
             }
+
+            cubeAll(CoreBlocks.INFESTED_ROCK.get(rockType), TextureUtil.getRockTexture(rockType, Rock.BlockType.HARDENED));
+        }
+
+        for (Rock rockType : Rock.values())
+        {
+            cubeAll(CoreBlocks.INFESTED_TFC_ROCK.get(rockType), TextureUtil.getRockTexture(rockType, Rock.BlockType.HARDENED));
         }
     }
 

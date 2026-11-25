@@ -4,19 +4,76 @@
     "blocks": [
       {
         "replace": [
-          "create:scorchia"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "minecraft:dirt",
+            "block": "modpack:ore/rich_tetrahedrite/blueschist",
             "weight": 5.0
           },
           {
-            "block": "minecraft:dirt",
+            "block": "modpack:ore/normal_tetrahedrite/blueschist",
             "weight": 25.0
           },
           {
-            "block": "minecraft:dirt",
+            "block": "modpack:ore/poor_tetrahedrite/blueschist",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/slate",
+            "weight": 5.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/slate",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/slate",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/phyllite",
+            "weight": 5.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/phyllite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/phyllite",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/schist"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/schist",
+            "weight": 5.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/schist",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/schist",
             "weight": 70.0
           }
         ]
@@ -61,38 +118,38 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/schist"
+          "minecraft:calcite"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_tetrahedrite/schist",
+            "block": "minecraft:dirt",
             "weight": 5.0
           },
           {
-            "block": "tfc:ore/normal_tetrahedrite/schist",
+            "block": "minecraft:dirt",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_tetrahedrite/schist",
+            "block": "minecraft:dirt",
             "weight": 70.0
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/phyllite"
+          "create:scorchia"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_tetrahedrite/phyllite",
+            "block": "minecraft:dirt",
             "weight": 5.0
           },
           {
-            "block": "tfc:ore/normal_tetrahedrite/phyllite",
+            "block": "minecraft:dirt",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_tetrahedrite/phyllite",
+            "block": "minecraft:dirt",
             "weight": 70.0
           }
         ]
@@ -131,63 +188,6 @@
           },
           {
             "block": "tfc:ore/poor_tetrahedrite/gneiss",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/slate",
-            "weight": 5.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/slate",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/slate",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_tetrahedrite/blueschist",
-            "weight": 5.0
-          },
-          {
-            "block": "modpack:ore/normal_tetrahedrite/blueschist",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_tetrahedrite/blueschist",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt",
-            "weight": 5.0
-          },
-          {
-            "block": "minecraft:dirt",
-            "weight": 25.0
-          },
-          {
-            "block": "minecraft:dirt",
             "weight": 70.0
           }
         ]
