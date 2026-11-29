@@ -1,19 +1,44 @@
 {
-  "variants": {
-    "facing=east": {
-      "model": "modpack:block/rock/rope_anchor/blackslag",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "modpack:block/rock/spike/blackslag_tip"
+      }
     },
-    "facing=north": {
-      "model": "modpack:block/rock/rope_anchor/blackslag"
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/blackslag",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
     },
-    "facing=south": {
-      "model": "modpack:block/rock/rope_anchor/blackslag",
-      "y": 180
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/blackslag"
+      },
+      "when": {
+        "facing": "north"
+      }
     },
-    "facing=west": {
-      "model": "modpack:block/rock/rope_anchor/blackslag",
-      "y": 270
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/blackslag",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/blackslag",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
     }
-  }
+  ]
 }

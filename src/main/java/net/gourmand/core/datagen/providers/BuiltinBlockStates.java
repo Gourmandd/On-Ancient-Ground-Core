@@ -233,7 +233,11 @@ public class BuiltinBlockStates extends BlockStateProvider
             looseRockBlock(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.LOOSE), TextureUtil.getRockTexture(rockType, Rock.BlockType.LOOSE), rockType);
             looseRockBlock(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_LOOSE), TextureUtil.getRockTexture(rockType, Rock.BlockType.MOSSY_LOOSE), rockType);
             rockSpikeBlock(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.SPIKE), TextureUtil.getRockTexture(rockType, Rock.BlockType.SPIKE));
-            ropeAnchorSpikeBlock(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.ROPE_ANCHOR), TextureUtil.getRockTexture(rockType, Rock.BlockType.SPIKE));
+            ropeAnchorSpikeBlock(
+                    CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.ROPE_ANCHOR),
+                    CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.SPIKE),
+                    TextureUtil.getRockTexture(rockType, Rock.BlockType.SPIKE)
+            );
 
             if (rockType.hasVariants())
             {
@@ -569,19 +573,21 @@ public class BuiltinBlockStates extends BlockStateProvider
                 .with(RockSpikeBlock.PART, RockSpikeBlock.Part.TIP).modelForState().modelFile(modelTip).addModel();
     }
 
-    private void ropeAnchorSpikeBlock(DeferredHolder<Block, Block> block, ResourceLocation texture)
+    private void ropeAnchorSpikeBlock(DeferredHolder<Block, Block> anchorBlock, DeferredHolder<Block, Block> baseBlock, ResourceLocation texture)
     {
-        ModelFile modelBase = createModel(getBlockModelString(block.getId()), "tfc:block/horizontal_rope_anchored")
+        ModelFile modelTip = this.models().getExistingFile(getBlockModelLocation(ResourceLocation.fromNamespaceAndPath(baseBlock.getId().getNamespace(), baseBlock.getId().getPath() + "_tip")));
+
+        ModelFile modelBase = createModel(getBlockModelString(anchorBlock.getId()), "tfc:block/horizontal_rope_anchored")
                 .texture("texture", texture)
                 .texture("particle", texture);
 
-        VariantBlockStateBuilder builder = getVariantBuilder(block.get());
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(anchorBlock.get());
 
-        builder.partialState()
-                .with(RockRopeAnchorBlock.FACING, Direction.EAST).modelForState().rotationY(90).modelFile(modelBase).addModel().partialState()
-                .with(RockRopeAnchorBlock.FACING, Direction.NORTH).modelForState().modelFile(modelBase).addModel().partialState()
-                .with(RockRopeAnchorBlock.FACING, Direction.SOUTH).modelForState().rotationY(180).modelFile(modelBase).addModel().partialState()
-                .with(RockRopeAnchorBlock.FACING, Direction.WEST).modelForState().rotationY(270).modelFile(modelBase).addModel();
+        builder.part().modelFile(modelTip).addModel();
+        builder.part().rotationY(90).modelFile(modelBase).addModel().condition(RockRopeAnchorBlock.FACING, Direction.EAST);
+        builder.part().modelFile(modelBase).addModel().condition(RockRopeAnchorBlock.FACING, Direction.NORTH);
+        builder.part().rotationY(180).modelFile(modelBase).addModel().condition(RockRopeAnchorBlock.FACING, Direction.SOUTH);
+        builder.part().rotationY(270).modelFile(modelBase).addModel().condition(RockRopeAnchorBlock.FACING, Direction.WEST);
     }
 
     private void looseRockBlock(DeferredHolder<Block, Block> block, ResourceLocation texture, CoreRocks rock)

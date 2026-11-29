@@ -1,19 +1,44 @@
 {
-  "variants": {
-    "facing=east": {
-      "model": "modpack:block/rock/rope_anchor/argillite",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "modpack:block/rock/spike/argillite_tip"
+      }
     },
-    "facing=north": {
-      "model": "modpack:block/rock/rope_anchor/argillite"
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/argillite",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
     },
-    "facing=south": {
-      "model": "modpack:block/rock/rope_anchor/argillite",
-      "y": 180
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/argillite"
+      },
+      "when": {
+        "facing": "north"
+      }
     },
-    "facing=west": {
-      "model": "modpack:block/rock/rope_anchor/argillite",
-      "y": 270
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/argillite",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "modpack:block/rock/rope_anchor/argillite",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
     }
-  }
+  ]
 }
