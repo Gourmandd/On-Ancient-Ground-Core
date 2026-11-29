@@ -1,0 +1,10 @@
+{
+  "type": "tfc:quern",
+  "ingredient": {
+    "item": "modpack:ore/bauxite"
+  },
+  "result": {
+    "count": 4,
+    "id": "tfc:powder/kaolinite"
+  }
+}
