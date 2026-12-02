@@ -19,23 +19,23 @@ public class DeployingRecipes extends DeployingRecipeGen
     public DeployingRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
         super(output, registries, AncientGroundCore.MOD_ID);
-        compactingRecipes();
+        deployingRecipes();
     }
 
-    public void compactingRecipes()
+    public void deployingRecipes()
     {
+        generateCeramic();
+    }
 
+    private void generateCeramic()
+    {
         for (CoreClay clayType : CoreClay.values())
         {
-
             final DeferredHolder<Block, Block> CLAY_BLOCK = clayType.getClayBlock();
-
             for (CoreClay.ItemType itemType : CoreClay.ItemType.values())
             {
-
                 if (itemType.getType() == CoreClay.ItemPartType.UNFIRED_MOLD && itemType.hasType(clayType))
                 {
-
                     final DeferredHolder<Item, Item> MOLD = CoreItems.CERAMICS.get(clayType).get(itemType);
 
                     create(MOLD.getId().getPath(), b -> b

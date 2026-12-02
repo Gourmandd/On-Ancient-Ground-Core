@@ -38,31 +38,14 @@ public class FillingRecipes extends FillingRecipeGen implements Accessors
 
     public void fillingRecipes()
     {
+        generateMetal();
+        generateSoil();
+        generateGlass();
+    }
 
-        for (DyeColor color : DyeColor.values())
-        {
-            create(AncientGroundCore.location("molten_glass/" + color.getSerializedName()), b -> b
-                    .require(CoreFluids.COLORED_GLASS.get(color).getSource(), 800)
-                    .require(TFCItems.POWDERS.get(Powder.FLUX))
-                    .output(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get())
-            );
-        }
-
-        create(AncientGroundCore.location("molten_glass/clear"), b -> b
-                .require(CoreFluids.CLEAR_GLASS.getSource(), 800)
-                .require(TFCItems.POWDERS.get(Powder.FLUX))
-                .output(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
-        );
-
-        for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
-        {
-            create(AncientGroundCore.location("grass/" + soilType.name().toLowerCase(Locale.ROOT)), b -> b
-                    .require(Fluids.WATER, 500)
-                    .require(TFCBlocks.SOIL.get(SoilBlockType.DIRT).get(soilType))
-                    .output(TFCBlocks.SOIL.get(SoilBlockType.GRASS).get(soilType))
-            );
-        }
-
+    private void generateMetal()
+    {
+        //region Casting
         for (Metal metalType : Metal.values())
         {
             if (metalType != Metal.WROUGHT_IRON)
@@ -119,6 +102,37 @@ public class FillingRecipes extends FillingRecipeGen implements Accessors
                     .output(setMold(TFCItems.MOLDS.get(Metal.ItemType.INGOT).asItem(), metalType, 100))
             );
         }
+        //endregion
+    }
+
+    private void generateSoil()
+    {
+        for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
+        {
+            create(AncientGroundCore.location("grass/" + soilType.name().toLowerCase(Locale.ROOT)), b -> b
+                    .require(Fluids.WATER, 500)
+                    .require(TFCBlocks.SOIL.get(SoilBlockType.DIRT).get(soilType))
+                    .output(TFCBlocks.SOIL.get(SoilBlockType.GRASS).get(soilType))
+            );
+        }
+    }
+
+    private void generateGlass()
+    {
+        for (DyeColor color : DyeColor.values())
+        {
+            create(AncientGroundCore.location("molten_glass/" + color.getSerializedName()), b -> b
+                    .require(CoreFluids.COLORED_GLASS.get(color).getSource(), 800)
+                    .require(TFCItems.POWDERS.get(Powder.FLUX))
+                    .output(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get())
+            );
+        }
+
+        create(AncientGroundCore.location("molten_glass/clear"), b -> b
+                .require(CoreFluids.CLEAR_GLASS.getSource(), 800)
+                .require(TFCItems.POWDERS.get(Powder.FLUX))
+                .output(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
+        );
     }
 
     private ItemStack setMold(Item moldItem, Metal metalType, int amount)

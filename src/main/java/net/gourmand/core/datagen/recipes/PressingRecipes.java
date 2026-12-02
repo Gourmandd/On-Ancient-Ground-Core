@@ -29,9 +29,14 @@ public class PressingRecipes extends PressingRecipeGen
 
     public void pressingRecipes()
     {
+        generateMetal();
+        generateMisc();
+    }
+
+    private void generateMetal()
+    {
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
-
             final DeferredHolder<Item, Item> DOUBLE_INGOT = CoreItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_INGOT);
             final DeferredHolder<Item, Item> SHEET = CoreItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.SHEET);
 
@@ -56,10 +61,12 @@ public class PressingRecipes extends PressingRecipeGen
 
             create(DOUBLE_INGOT.getId().getPath(), b -> b.require(DOUBLE_INGOT.get()).output(SHEET.get(), 1));
         }
+    }
 
+    private void generateMisc()
+    {
         for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
         {
-
             final TFCBlocks.Id<Block> DIRT = TFCBlocks.SOIL.get(SoilBlockType.DIRT).get(soilType);
             final TFCBlocks.Id<Block> GRASS = TFCBlocks.SOIL.get(SoilBlockType.GRASS).get(soilType);
             final TFCBlocks.Id<Block> GRASS_PATH = TFCBlocks.SOIL.get(SoilBlockType.GRASS_PATH).get(soilType);

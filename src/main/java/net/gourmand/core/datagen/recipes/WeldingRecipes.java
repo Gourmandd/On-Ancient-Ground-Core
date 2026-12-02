@@ -13,7 +13,11 @@ public interface WeldingRecipes extends Recipes
 
     default void weldingRecipes()
     {
+        generateMetal();
+    }
 
+    private void generateMetal()
+    {
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
             if (metalType.getLikeMetal().defaultParts())

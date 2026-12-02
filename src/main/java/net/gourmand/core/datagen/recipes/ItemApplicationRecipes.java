@@ -29,7 +29,12 @@ public class ItemApplicationRecipes extends ItemApplicationRecipeGen
 
     public void itemApplicationRecipes()
     {
-        // Colored glass
+        generateGlass();
+    }
+
+    private void generateGlass()
+    {
+        //region Colored glass
         for (DyeColor color : DyeColor.values())
         {
             Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
@@ -56,7 +61,9 @@ public class ItemApplicationRecipes extends ItemApplicationRecipeGen
                     .output(leadGlassBlock)
             );
         }
-        // clear glass
+        //endregion
+
+        //region Clear glass
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .require(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
                 .require(TFCItems.METAL_ITEMS.get(Metal.STEEL).get(Metal.ItemType.ROD))
@@ -74,5 +81,6 @@ public class ItemApplicationRecipes extends ItemApplicationRecipeGen
                 .require(CoreItems.METAL_ITEMS.get(CoreMetals.MetalType.LEAD).get(Metal.ItemType.ROD).get())
                 .output(CoreBlocks.CLEAR_LEAD_GLASS.get())
         );
+        //endregion
     }
 }

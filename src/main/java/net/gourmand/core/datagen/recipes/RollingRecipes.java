@@ -26,10 +26,13 @@ public class RollingRecipes extends RollingRecipeGen
 
     public void rollingRecipes()
     {
+        generateMetal();
+    }
 
+    private void generateMetal()
+    {
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
-
             final DeferredHolder<Item, Item> INGOT = CoreItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.INGOT);
             final DeferredHolder<Item, Item> ROD = CoreItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.ROD);
 

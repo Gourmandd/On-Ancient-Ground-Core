@@ -21,10 +21,13 @@ public interface KnappingRecipes extends Recipes
 
     default void knappingRecipes()
     {
+        generateCeramic();
+    }
 
+    private void generateCeramic()
+    {
         for (CoreClay clayType : CoreClay.values())
         {
-
             final Map<CoreClay.ItemType, DeferredHolder<Item, Item>> MAP = CoreItems.CERAMICS.get(clayType);
 
             clayKnapping(clayType, CoreClay.ItemType.UNFIRED_VESSEL, " XXX ", "XXXXX", "XXXXX", "XXXXX", " XXX ");

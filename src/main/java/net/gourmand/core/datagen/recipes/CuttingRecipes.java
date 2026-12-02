@@ -36,49 +36,18 @@ public class CuttingRecipes extends CuttingRecipeGen
         cuttingRecipes();
     }
 
+    public final int CUTTING_TIME = 100;
+    public final int LONG_CUTTING_TIME = 200;
+
     public void cuttingRecipes()
     {
+        generateWood();
+        generateGlass();
+        generateMetal();
+    }
 
-        final int CUTTING_TIME = 100;
-        final int LONG_CUTTING_TIME = 200;
-
-        for (CoreMetals.MetalType metal : CoreMetals.MetalType.values())
-        {
-
-            final DeferredHolder<Item, Item> INGOT = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.INGOT);
-            final DeferredHolder<Item, Item> DOUBLE_INGOT = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.DOUBLE_INGOT);
-            final DeferredHolder<Item, Item> DOUBLE_SHEET = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.DOUBLE_SHEET);
-
-            create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
-
-            create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
-        }
-
-        for (Metal metalType : Metal.values())
-        {
-            if (metalType.defaultParts())
-            {
-                final TFCItems.ItemId INGOT = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.INGOT);
-                final TFCItems.ItemId DOUBLE_INGOT = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_INGOT);
-                final TFCItems.ItemId DOUBLE_SHEET = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_SHEET);
-
-                create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
-
-                create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
-            }
-        }
-
-        for (FLMetal metalType : FLMetal.values())
-        {
-            final TFCItems.ItemId INGOT = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.INGOT);
-            final TFCItems.ItemId DOUBLE_INGOT = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.DOUBLE_INGOT);
-            final TFCItems.ItemId DOUBLE_SHEET = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.DOUBLE_SHEET);
-
-            create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
-
-            create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
-        }
-
+    private void generateWood()
+    {
         for (SpectrumWood woodType : SpectrumWood.values())
         {
             create(CoreItems.LUMBER.get(woodType).getId().getPath(), b -> b
@@ -153,8 +122,11 @@ public class CuttingRecipes extends CuttingRecipeGen
                     .output(AFCItems.LUMBER.get(woodType).get(), 4)
             );
         }
+    }
 
-        // Colored glass
+    private void generateGlass()
+    {
+        //region Colored glass
         for (DyeColor color : DyeColor.values())
         {
 
@@ -185,7 +157,9 @@ public class CuttingRecipes extends CuttingRecipeGen
                     .output(leadGlassPane, 16)
             );
         }
-        // clear glass
+        //endregion
+
+        //region clear
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .duration(CUTTING_TIME).
                         require(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value())
@@ -203,5 +177,46 @@ public class CuttingRecipes extends CuttingRecipeGen
                 .require(CoreBlocks.CLEAR_LEAD_GLASS.get())
                 .output(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get(), 16)
         );
+        //endregion
+    }
+
+    private void generateMetal()
+    {
+        for (CoreMetals.MetalType metal : CoreMetals.MetalType.values())
+        {
+
+            final DeferredHolder<Item, Item> INGOT = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.INGOT);
+            final DeferredHolder<Item, Item> DOUBLE_INGOT = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.DOUBLE_INGOT);
+            final DeferredHolder<Item, Item> DOUBLE_SHEET = CoreItems.METAL_ITEMS.get(metal).get(Metal.ItemType.DOUBLE_SHEET);
+
+            create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
+
+            create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
+        }
+
+        for (Metal metalType : Metal.values())
+        {
+            if (metalType.defaultParts())
+            {
+                final TFCItems.ItemId INGOT = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.INGOT);
+                final TFCItems.ItemId DOUBLE_INGOT = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_INGOT);
+                final TFCItems.ItemId DOUBLE_SHEET = TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_SHEET);
+
+                create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
+
+                create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
+            }
+        }
+
+        for (FLMetal metalType : FLMetal.values())
+        {
+            final TFCItems.ItemId INGOT = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.INGOT);
+            final TFCItems.ItemId DOUBLE_INGOT = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.DOUBLE_INGOT);
+            final TFCItems.ItemId DOUBLE_SHEET = FLItems.METAL_ITEMS.get(metalType).get(FLMetal.ItemType.DOUBLE_SHEET);
+
+            create(DOUBLE_SHEET::get, b -> b.duration(LONG_CUTTING_TIME).output(DOUBLE_INGOT.get(), 2));
+
+            create(DOUBLE_INGOT::get, b -> b.duration(CUTTING_TIME).output(INGOT.get(), 2));
+        }
     }
 }

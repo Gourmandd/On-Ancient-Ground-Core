@@ -31,15 +31,71 @@ public interface HeatingRecipes extends Recipes
 
     default void heatingRecipes()
     {
+        generateGlass();
+        generateMetal();
+        generateCeramic();
+    }
 
-        for (CoreOres oreType : CoreOres.values())
+    private void generateGlass()
+    {
+        //region Colored glass
+        for (DyeColor color : DyeColor.values())
         {
-            if (oreType.isGraded()) addOres(oreType, oreType.metal());
+            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
+            Block framedGlassPane = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS_PANE.get(color).value();
+
+            Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
+            Block glassPane = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS_PANE.get(color);
+
+            Block leadGlassBlock = CoreBlocks.COLOURED_LEAD_GLASS.get(color).get();
+            Block leadGlassPane = CoreBlocks.COLOURED_LEAD_GLASS_PANE.get(color).get();
+
+            add(Ingredient.of(framedGlassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
+            add(Ingredient.of(framedGlassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+            add(Ingredient.of(glassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
+            add(Ingredient.of(glassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+            add(Ingredient.of(leadGlassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
+            add(Ingredient.of(leadGlassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+            add(Ingredient.of(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get()), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
+            add(Ingredient.of(CoreItems.COLORED_LENS.get(color).get()), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 400), GLASS_MELT_TEMPERATURE);
+        }
+        //endregion
+
+        //region Clear glass
+        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS_PANE.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+        add(Ingredient.of(Blocks.GLASS), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(Blocks.GLASS_PANE), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+        add(Ingredient.of(CoreBlocks.CLEAR_LEAD_GLASS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
+
+        add(Ingredient.of(CoreBlocks.CLEAR_MOLTEN_GLASS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(TFCItems.LENS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 400), GLASS_MELT_TEMPERATURE);
+
+        add(Ingredient.of(TFCItems.SILICA_GLASS_BATCH.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(TFCItems.VOLCANIC_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.BLUE).getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(TFCItems.OLIVINE_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.GREEN).getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(TFCItems.HEMATITIC_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.ORANGE).getSource(), 800), GLASS_MELT_TEMPERATURE);
+        //endregion
+    }
+
+    private void generateMetal()
+    {
+        for (Metal.ItemType itemType : Metal.ItemType.values())
+        {
+            if (itemType.hasMold() && itemType != Metal.ItemType.INGOT)
+            {
+                add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).get(), CoreItems.FIRE_MOLDS.get(itemType).get(), 1399);
+            }
         }
 
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
-
             for (Metal.ItemType itemType : Metal.ItemType.values())
             {
                 if (itemType.has(metalType.getLikeMetal()))
@@ -72,6 +128,11 @@ public interface HeatingRecipes extends Recipes
             }
         }
 
+        for (CoreOres oreType : CoreOres.values())
+        {
+            if (oreType.isGraded()) addOres(oreType, oreType.metal());
+        }
+
         /*
         Stream.of(CoreMetals.BlockType.values()).forEach(type -> {
             Stream.of(CoreMetals.MetalType.values()).forEach(metal -> {
@@ -87,10 +148,12 @@ public interface HeatingRecipes extends Recipes
             });
         });
          */
+    }
 
+    private void generateCeramic()
+    {
         for (CoreClay clayType : CoreClay.values())
         {
-
             final Map<CoreClay.ItemType, DeferredHolder<Item, Item>> MAP = CoreItems.CERAMICS.get(clayType);
 
             add(MAP.get(CoreClay.ItemType.UNFIRED_BLOWPIPE).get(), TFCItems.CERAMIC_BLOWPIPE.get(), 1399);
@@ -115,59 +178,9 @@ public interface HeatingRecipes extends Recipes
                 }
             }
         }
-
-        for (Metal.ItemType itemType : Metal.ItemType.values())
-        {
-            if (itemType.hasMold() && itemType != Metal.ItemType.INGOT)
-            {
-                add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).get(), CoreItems.FIRE_MOLDS.get(itemType).get(), 1399);
-            }
-        }
-
-
-        // Colored glass
-        for (DyeColor color : DyeColor.values())
-        {
-            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
-            Block framedGlassPane = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS_PANE.get(color).value();
-
-            Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
-            Block glassPane = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS_PANE.get(color);
-
-            Block leadGlassBlock = CoreBlocks.COLOURED_LEAD_GLASS.get(color).get();
-            Block leadGlassPane = CoreBlocks.COLOURED_LEAD_GLASS_PANE.get(color).get();
-
-            add(Ingredient.of(framedGlassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
-            add(Ingredient.of(framedGlassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-            add(Ingredient.of(glassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
-            add(Ingredient.of(glassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-            add(Ingredient.of(leadGlassBlock), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
-            add(Ingredient.of(leadGlassPane), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-            add(Ingredient.of(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get()), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 800), GLASS_MELT_TEMPERATURE);
-            add(Ingredient.of(CoreItems.COLORED_LENS.get(color).get()), new FluidStack(CoreFluids.COLORED_GLASS.get(color).getSource(), 400), GLASS_MELT_TEMPERATURE);
-        }
-
-        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS_PANE.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-        add(Ingredient.of(Blocks.GLASS), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(Blocks.GLASS_PANE), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-        add(Ingredient.of(CoreBlocks.CLEAR_LEAD_GLASS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
-
-        add(Ingredient.of(CoreBlocks.CLEAR_MOLTEN_GLASS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(TFCItems.LENS.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 400), GLASS_MELT_TEMPERATURE);
-
-        add(Ingredient.of(TFCItems.SILICA_GLASS_BATCH.get()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(TFCItems.VOLCANIC_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.BLUE).getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(TFCItems.OLIVINE_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.GREEN).getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(TFCItems.HEMATITIC_GLASS_BATCH.get()), new FluidStack(CoreFluids.COLORED_GLASS.get(DyeColor.ORANGE).getSource(), 800), GLASS_MELT_TEMPERATURE);
     }
 
+    //region Unused metal blocks
     /*
     private void addCustomMetalBlock(CoreMetals.MetalType metal, CoreMetals.BlockType type)
     {
@@ -197,6 +210,7 @@ public interface HeatingRecipes extends Recipes
         );
     }
      */
+    //endregion
 
     private void addOres(CoreOres ore, CoreMetals.MetalType metal)
     {

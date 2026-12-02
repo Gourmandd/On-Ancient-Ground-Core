@@ -29,19 +29,14 @@ public interface QuernRecipes extends Recipes
 
     default void quernRecipes()
     {
-        for (DyeColor color : DyeColor.values())
-        {
-            add(CategoryUtil.Color.TO_CONCRETE.get(color).asItem(), CategoryUtil.Color.TO_CONCRETE_POWDER.get(color).asItem());
-        }
+        generateSpectrum();
+        generateMisc();
+    }
 
-        add("4", Blocks.OBSIDIAN.asItem(), AllItems.POWDERED_OBSIDIAN.asItem(), 4);
-        add(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.OBSIDIAN_SHARD).asItem(), AllItems.POWDERED_OBSIDIAN.asItem(), 1);
-
+    private void generateSpectrum()
+    {
         // TODO: when porting more stuff
         //addFood(SpectrumItems.AMARANTH_GRAINS.asItem(), FLOUR);
-
-        add(CBCItems.HARDENED_NITRO.asItem(), CBCItems.NITROPOWDER.asItem(), 2);
-        add(CoreItems.ORES.get(CoreOres.BAUXITE).get(), TFCItems.POWDERS.get(Powder.KAOLINITE).get(), 4);
 
         add(SpectrumItems.TOPAZ_SHARD.asItem(), SpectrumItems.TOPAZ_POWDER.asItem(), 2);
         add(Items.AMETHYST_SHARD.asItem(), SpectrumItems.AMETHYST_POWDER.asItem(), 2);
@@ -50,6 +45,19 @@ public interface QuernRecipes extends Recipes
         add(SpectrumItems.MOONSTONE_SHARD.asItem(), SpectrumItems.MOONSTONE_POWDER.asItem(), 2);
 
         add(SpectrumBlocks.QUITOXIC_REEDS.asItem(), SpectrumItems.QUITOXIC_POWDER.asItem(), 2);
+    }
+
+    default void generateMisc()
+    {
+        for (DyeColor color : DyeColor.values())
+        {
+            add(CategoryUtil.Color.TO_CONCRETE.get(color).asItem(), CategoryUtil.Color.TO_CONCRETE_POWDER.get(color).asItem());
+        }
+
+        add("4", Blocks.OBSIDIAN.asItem(), AllItems.POWDERED_OBSIDIAN.asItem(), 4);
+        add(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.OBSIDIAN_SHARD).asItem(), AllItems.POWDERED_OBSIDIAN.asItem(), 1);
+        add(CBCItems.HARDENED_NITRO.asItem(), CBCItems.NITROPOWDER.asItem(), 2);
+        add(CoreItems.ORES.get(CoreOres.BAUXITE).get(), TFCItems.POWDERS.get(Powder.KAOLINITE).get(), 4);
     }
 
     private Ingredient notRotten(ItemLike input)

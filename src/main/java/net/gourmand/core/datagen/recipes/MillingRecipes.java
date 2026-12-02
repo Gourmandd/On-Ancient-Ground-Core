@@ -41,15 +41,12 @@ public class MillingRecipes extends MillingRecipeGen
 
     public void millingRecipes()
     {
-        for (DyeColor color : DyeColor.values())
-        {
-            create("concrete/" + color.getSerializedName(), b -> b
-                    .require(CategoryUtil.Color.TO_CONCRETE.get(color).asItem())
-                    .duration(NORMAL_TIME)
-                    .output(CategoryUtil.Color.TO_CONCRETE_POWDER.get(color).asItem())
-            );
-        }
+        generateOre();
+        generateMisc();
+    }
 
+    private void generateOre()
+    {
         for (Ore oreType : Ore.values())
         {
             if (oreType.isGem())
@@ -66,6 +63,18 @@ public class MillingRecipes extends MillingRecipeGen
                         .output(TFCItems.ORE_POWDERS.get(oreType))
                 );
             }
+        }
+    }
+
+    private void generateMisc()
+    {
+        for (DyeColor color : DyeColor.values())
+        {
+            create("concrete/" + color.getSerializedName(), b -> b
+                    .require(CategoryUtil.Color.TO_CONCRETE.get(color).asItem())
+                    .duration(NORMAL_TIME)
+                    .output(CategoryUtil.Color.TO_CONCRETE_POWDER.get(color).asItem())
+            );
         }
 
         for (SandBlockType color : SandBlockType.values())

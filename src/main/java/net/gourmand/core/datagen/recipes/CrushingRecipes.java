@@ -28,10 +28,14 @@ public class CrushingRecipes extends CrushingRecipeGen
 
     public void compactingRecipes()
     {
+        generateRock();
+        generateGlass();
+    }
 
+    private void generateRock()
+    {
         for (CoreRocks rockType : CoreRocks.values())
         {
-
             final DeferredHolder<Block, Block> COBBLE = CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE);
             final DeferredHolder<Block, Block> MOSSY_COBBLE = CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE);
             final DeferredHolder<Block, Block> GRAVEL = CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.GRAVEL);
@@ -46,7 +50,6 @@ public class CrushingRecipes extends CrushingRecipeGen
 
         for (Rock rockType : Rock.values())
         {
-
             final TFCBlocks.Id<Block> COBBLE = TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE);
             final TFCBlocks.Id<Block> MOSSY_COBBLE = TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE);
             final TFCBlocks.Id<Block> GRAVEL = TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.GRAVEL);
@@ -58,8 +61,11 @@ public class CrushingRecipes extends CrushingRecipeGen
 
             create(GRAVEL.getId().getPath(), b -> b.require(GRAVEL.get()).output(SAND.get()));
         }
+    }
 
-        // Colored glass
+    private void generateGlass()
+    {
+        //region coloured glass
         for (DyeColor color : DyeColor.values())
         {
 
@@ -108,7 +114,9 @@ public class CrushingRecipes extends CrushingRecipeGen
                     .output(0.06f, CategoryUtil.Glass.COLOR_TO_GLASS_BATCH.get(color))
             );
         }
-        // clear glass
+        //endregion
+
+        //region clear
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .duration(100)
                 .require(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value())
@@ -144,5 +152,6 @@ public class CrushingRecipes extends CrushingRecipeGen
                 .require(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get())
                 .output(0.06f, CategoryUtil.Glass.COLOR_TO_GLASS_BATCH.get(DyeColor.WHITE))
         );
+        //endregion
     }
 }

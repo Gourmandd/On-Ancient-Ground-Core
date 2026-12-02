@@ -22,7 +22,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Map;
-import java.util.stream.Stream;
 
 import static net.dries007.tfc.util.DataGenerationHelpers.Builder;
 
@@ -31,9 +30,16 @@ public interface CraftingRecipes extends Recipes
 
     default void craftingRecipes()
     {
+        generateMetal();
+        generateCeramic();
+        generateWood();
+        generateRock();
+    }
+
+    private void generateMetal()
+    {
         for (CoreMetals.MetalType metal : CoreMetals.MetalType.values())
         {
-
             final var blocks = CoreBlocks.METALS.get(metal);
 
             if (metal.getLikeMetal().defaultParts())
@@ -56,6 +62,7 @@ public interface CraftingRecipes extends Recipes
                         .input('B', ingredientOf(metal, Metal.BlockType.BLOCK))
                         .pattern("B  ", "BB ")
                         .shaped(blocks.get(Metal.BlockType.BLOCK_STAIRS).get(), 4);
+                //region Unused cut block recipes
                 /*
                 recipe()
                         .input(CoreBlocks.METALS.get(metal).get(Metal.BlockType.BLOCK).get())
@@ -75,8 +82,10 @@ public interface CraftingRecipes extends Recipes
                         .damageInputs()
                         .shapeless(CoreBlocks.CORE_CUSTOM_METAL_BLOCKS.get(metal).get(CoreMetals.BlockType.CUT_BLOCK_STAIRS).get());
                  */
+                //endregion
             }
         }
+        //region Unused cut block recipes
         /*
         Stream.of(Metal.values()).forEach(metal -> {
             if (metal.defaultParts())
@@ -160,10 +169,13 @@ public interface CraftingRecipes extends Recipes
             }
         });
          */
+        //endregion
+    }
 
+    private void generateCeramic()
+    {
         for (CoreClay clayType : CoreClay.values())
         {
-
             final Map<CoreClay.ItemType, DeferredHolder<Item, Item>> ITEM_MAP = CoreItems.CERAMICS.get(clayType);
             final Map<CoreClay.BlockType, DeferredHolder<Block, Block>> BLOCK_MAP = CoreBlocks.CERAMIC_BLOCKS.get(clayType);
             final CoreDecorationBlockHolder BRICK_BLOCKS = CoreBlocks.CERAMIC_DECORATION_BLOCKS.get(clayType).get(CoreClay.BlockType.BRICKS);
@@ -205,15 +217,19 @@ public interface CraftingRecipes extends Recipes
                         .shaped(BLOCK_MAP.get(CoreClay.BlockType.CLAY_BLOCK).get(), 1);
             }
         }
+    }
 
-        Stream.of(SpectrumWood.values()).forEach(woodType ->
+    private void generateWood()
+    {
+        //region Spectrum Wood
+        for (SpectrumWood woodType : SpectrumWood.values())
         {
-
             final var blocks = CoreBlocks.DEEPER_DOWN_WOODS.get(woodType);
             final var lumber = CoreItems.LUMBER.get(woodType).get();
             final var planks = woodType.getPlanks();
             final var strippedLog = woodType.getStrippedLog();
 
+            //region create recipes
             recipe()
                     .input('P', planks)
                     .input('L', lumber)
@@ -229,7 +245,7 @@ public interface CraftingRecipes extends Recipes
             recipe().input('L', lumber).input('S', Tags.Items.RODS_WOODEN).pattern("LLL", "LSL", "L L").shaped(blocks.get(Wood.BlockType.LOOM).get());
 
             recipe("from_logs").
-                    inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                            inputIsPrimary(TFCTags.Items.TOOLS_SAW)
                     .input(logsTagOf(woodType))
                     .damageInputs()
                     .shapeless(lumber, 8);
@@ -336,7 +352,9 @@ public interface CraftingRecipes extends Recipes
                         .pattern("LLL", "LLL")
                         .shaped(woodType.getTrapdoor(), 2);
             }
+            //endregion
 
+            //region remove recipes
             if (woodType.isNoxfungi() && woodType != SpectrumWood.WEEPING_GALA)
             {
                 final String name = woodType.getSerializedName().replace("_noxwood", "");
@@ -371,11 +389,52 @@ public interface CraftingRecipes extends Recipes
                 remove("spectrum:crafting_table/colored_wood/" + woodType.getSerializedName() + "_plank_fence_gate");
                 remove("spectrum:crafting_table/colored_wood/" + woodType.getSerializedName() + "_plank_pressure_plate");
             }
-        });
+            //endregion
+        }
+        //endregion
 
+        //region boards and shutters
+        for (SpectrumWood wood : SpectrumWood.values())
+        {
+            recipe().input('X', CoreItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.SPECTRUM_WOOD_BOARDS.get(wood).get(), 1);
+            recipe().input(Ingredient.of(CoreBlocks.SPECTRUM_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(CoreItems.LUMBER.get(wood).get(), 9));
+            recipe()
+                    .input('X', CoreItems.LUMBER.get(wood).get())
+                    .input('S', Items.STICK)
+                    .input('B', TFCItems.BRASS_MECHANISMS)
+                    .pattern("XSX", "XSX", "XBX")
+                    .shaped(CoreBlocks.SPECTRUM_WOOD_SHUTTERS.get(wood).get(), 16);
+        }
+
+        for (Wood wood : Wood.values())
+        {
+            recipe().input('X', TFCItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.TFC_WOOD_BOARDS.get(wood).get(), 1);
+            recipe().input(Ingredient.of(CoreBlocks.TFC_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(TFCItems.LUMBER.get(wood).get(), 9));
+            recipe()
+                    .input('X', TFCItems.LUMBER.get(wood).get())
+                    .input('S', Items.STICK)
+                    .input('B', TFCItems.BRASS_MECHANISMS)
+                    .pattern("XSX", "XSX", "XBX")
+                    .shaped(CoreBlocks.TFC_WOOD_SHUTTERS.get(wood).get(), 16);
+        }
+        for (AFCWood wood : AFCWood.values())
+        {
+            recipe().input('X', AFCItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.AFC_WOOD_BOARDS.get(wood).get(), 1);
+            recipe().input(Ingredient.of(CoreBlocks.AFC_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(AFCItems.LUMBER.get(wood).get(), 9));
+            recipe()
+                    .input('X', AFCItems.LUMBER.get(wood).get())
+                    .input('S', Items.STICK)
+                    .input('B', TFCItems.BRASS_MECHANISMS)
+                    .pattern("XSX", "XSX", "XBX")
+                    .shaped(CoreBlocks.AFC_WOOD_SHUTTERS.get(wood).get(), 16);
+        }
+        //endregion
+    }
+
+    private void generateRock()
+    {
         for (CoreRocks rockType : CoreRocks.values())
         {
-
             final var MAP = CoreBlocks.ROCK_BLOCKS.get(rockType);
             final var BRICK_ITEM = CoreItems.BRICKS.get(rockType).get();
             final var RAW_BLOCK = CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).value();
@@ -449,41 +508,6 @@ public interface CraftingRecipes extends Recipes
                         .source(0, 1)
                         .shaped(MAP.get(Rock.BlockType.PRESSURE_PLATE).get());
             }
-        }
-
-        for (SpectrumWood wood : SpectrumWood.values())
-        {
-            recipe().input('X', CoreItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.SPECTRUM_WOOD_BOARDS.get(wood).get(), 1);
-            recipe().input(Ingredient.of(CoreBlocks.SPECTRUM_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(CoreItems.LUMBER.get(wood).get(), 9));
-            recipe()
-                    .input('X', CoreItems.LUMBER.get(wood).get())
-                    .input('S', Items.STICK)
-                    .input('B', TFCItems.BRASS_MECHANISMS)
-                    .pattern("XSX", "XSX", "XBX")
-                    .shaped(CoreBlocks.SPECTRUM_WOOD_SHUTTERS.get(wood).get(), 16);
-        }
-
-        for (Wood wood : Wood.values())
-        {
-            recipe().input('X', TFCItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.TFC_WOOD_BOARDS.get(wood).get(), 1);
-            recipe().input(Ingredient.of(CoreBlocks.TFC_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(TFCItems.LUMBER.get(wood).get(), 9));
-            recipe()
-                    .input('X', TFCItems.LUMBER.get(wood).get())
-                    .input('S', Items.STICK)
-                    .input('B', TFCItems.BRASS_MECHANISMS)
-                    .pattern("XSX", "XSX", "XBX")
-                    .shaped(CoreBlocks.TFC_WOOD_SHUTTERS.get(wood).get(), 16);
-        }
-        for (AFCWood wood : AFCWood.values())
-        {
-            recipe().input('X', AFCItems.LUMBER.get(wood).get()).pattern("XXX", "XXX", "XXX").shaped(CoreBlocks.AFC_WOOD_BOARDS.get(wood).get(), 1);
-            recipe().input(Ingredient.of(CoreBlocks.AFC_WOOD_BOARDS.get(wood).get())).shapeless(new ItemStack(AFCItems.LUMBER.get(wood).get(), 9));
-            recipe()
-                    .input('X', AFCItems.LUMBER.get(wood).get())
-                    .input('S', Items.STICK)
-                    .input('B', TFCItems.BRASS_MECHANISMS)
-                    .pattern("XSX", "XSX", "XBX")
-                    .shaped(CoreBlocks.AFC_WOOD_SHUTTERS.get(wood).get(), 16);
         }
     }
 
