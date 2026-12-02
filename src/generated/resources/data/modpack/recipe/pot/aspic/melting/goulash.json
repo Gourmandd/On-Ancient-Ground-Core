@@ -1,0 +1,26 @@
+{
+  "type": "tfc:pot",
+  "duration": 1000,
+  "fluid_ingredient": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "caupona:goulash"
+  },
+  "ingredients": [
+    {
+      "type": "tfc:and",
+      "children": [
+        {
+          "item": "caupona:goulash_aspic"
+        },
+        {
+          "type": "tfc:not_rotten"
+        }
+      ]
+    }
+  ],
+  "temperature": 300.0
+}

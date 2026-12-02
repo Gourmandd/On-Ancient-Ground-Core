@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "modpack:rock/mossy_bricks/argillite"
+    }
+  ],
+  "results": [
+    {
+      "id": "architects_palette:heavy_mossy_stone_bricks"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-package net.gourmand.core.util;
+package net.gourmand.core.util.data;
 
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Rarity;

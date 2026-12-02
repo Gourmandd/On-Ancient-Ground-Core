@@ -13,7 +13,7 @@ import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.*;
-import net.gourmand.core.util.DummyFluidContainerModel;
+import net.gourmand.core.util.data.DummyFluidContainerModel;
 import net.gourmand.core.util.TextureUtil;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;

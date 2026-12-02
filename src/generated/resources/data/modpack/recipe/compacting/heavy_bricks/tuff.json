@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfc:rock/raw/tuff"
+    }
+  ],
+  "results": [
+    {
+      "id": "architects_palette:heavy_tuff_bricks"
+    }
+  ]
+}

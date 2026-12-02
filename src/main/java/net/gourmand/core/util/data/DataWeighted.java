@@ -1,4 +1,4 @@
-package net.gourmand.core.util;
+package net.gourmand.core.util.data;
 
 import com.mojang.datafixers.util.Pair;
 import net.dries007.tfc.util.collections.IWeighted;

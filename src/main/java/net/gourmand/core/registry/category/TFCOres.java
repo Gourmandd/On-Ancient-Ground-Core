@@ -5,7 +5,7 @@ import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.util.registry.RegistryRock;
 import net.gourmand.core.registry.CoreBlocks;
-import net.gourmand.core.util.RegistryOre;
+import net.gourmand.core.util.data.RegistryOre;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.Nullable;

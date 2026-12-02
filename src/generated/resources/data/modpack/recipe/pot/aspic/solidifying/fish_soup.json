@@ -1,0 +1,20 @@
+{
+  "type": "tfc:pot",
+  "duration": 1000,
+  "fluid_ingredient": {
+    "amount": 1000,
+    "fluid": "caupona:fish_soup"
+  },
+  "ingredients": [
+    {
+      "item": "tfc:powder/salt"
+    }
+  ],
+  "item_output": [
+    {
+      "count": 1,
+      "id": "caupona:fish_soup_aspic"
+    }
+  ],
+  "temperature": 300.0
+}

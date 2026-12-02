@@ -12,7 +12,7 @@ import net.dries007.tfc.common.items.VesselItem;
 import net.dries007.tfc.config.TFCConfig;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
-import net.gourmand.core.util.RegistryClay;
+import net.gourmand.core.util.data.RegistryClay;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;

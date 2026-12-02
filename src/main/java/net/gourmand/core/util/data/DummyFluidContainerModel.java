@@ -1,4 +1,4 @@
-package net.gourmand.core.util;
+package net.gourmand.core.util.data;
 
 import net.dries007.tfc.util.Helpers;
 import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;

@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "architects_palette:cracked_end_stone_bricks"
+    }
+  ],
+  "results": [
+    {
+      "id": "architects_palette:heavy_cracked_end_stone_bricks"
+    }
+  ]
+}

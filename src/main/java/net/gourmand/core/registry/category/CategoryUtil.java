@@ -32,7 +32,9 @@ import static net.gourmand.core.registry.category.CoreRocks.*;
 
 public class CategoryUtil
 {
-
+    //these methods are largely used in the modpack's KJS scripts.
+    //meaning its fine if the IDE complains that they are not used, as they are, just not here.
+    //region KJS constants
     public static ArrayList<String> getCropNames()
     {
         ArrayList<String> list = new ArrayList<>();
@@ -293,6 +295,7 @@ public class CategoryUtil
 
         return list;
     }
+    //endregion
 
     public static class HeatCapacities
     {
@@ -493,7 +496,6 @@ public class CategoryUtil
 
     public static class TFCRock
     {
-
         public static final Map<Rock, SandBlockType> TO_SAND_COLOR = ImmutableMap.<Rock, SandBlockType>builder()
                 .put(GRANITE, SandBlockType.YELLOW)
                 .put(DIORITE, SandBlockType.RED)
@@ -582,7 +584,6 @@ public class CategoryUtil
 
     public static class Glass
     {
-
         public static final Map<DyeColor, Block> COLOR_TO_VANILLA_GLASS = ImmutableMap.<DyeColor, Block>builder()
                 .put(DyeColor.WHITE, Blocks.WHITE_STAINED_GLASS)
                 .put(DyeColor.ORANGE, Blocks.ORANGE_STAINED_GLASS)

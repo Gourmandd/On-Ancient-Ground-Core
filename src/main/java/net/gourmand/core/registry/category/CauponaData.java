@@ -1,0 +1,246 @@
+package net.gourmand.core.registry.category;
+
+import com.eerussianguy.firmalife.common.items.FLItems;
+import com.teammoeg.caupona.CPMain;
+import com.teammoeg.caupona.CPTags;
+import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.items.Food;
+import net.dries007.tfc.common.items.Powder;
+import net.dries007.tfc.common.items.TFCItems;
+import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
+import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
+import net.dries007.tfc.util.Helpers;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+public class CauponaData
+{
+    public enum Aspic implements StringRepresentable
+    {
+        NETTLE_SOUP,
+        MUSHROOM_SOUP,
+        BISQUE,
+        BORSCHT,
+        STOCK,
+        SEAWEED_SOUP,
+        STRACCIATELLA,
+        VEGETABLE_SOUP,
+        EGG_DROP_SOUP,
+        FISH_SOUP,
+        GOULASH,
+        MEAT_SOUP,
+        POULTRY_SOUP,
+        PUMPKIN_SOUP;
+
+        private final String serializedName;
+
+        Aspic()
+        {
+            serializedName = name().toLowerCase(Locale.ROOT);
+        }
+
+        @Override
+        public @NotNull String getSerializedName()
+        {
+            return serializedName;
+        }
+
+        public Holder.Reference<Item> getAspicItem()
+        {
+            return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, getSerializedName() + "_aspic")).builtInRegistryHolder();
+        }
+
+        public Holder.Reference<Fluid> getAspicFluid()
+        {
+            return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, getSerializedName())).builtInRegistryHolder();
+        }
+    }
+
+    public enum Soup implements StringRepresentable
+    {
+        ACQUACOTTA(SoupBase.STOCK, List.of(Ingredients.BREAD, Ingredients.BREAD, Ingredients.BREAD, Ingredients.VEGETABLES)),
+        BISQUE(SoupBase.STOCK, List.of(Ingredients.CRUSTACEANS, Ingredients.CRUSTACEANS, Ingredients.CRUSTACEANS, Ingredients.VEGETABLES)),
+        BORSCHT(SoupBase.STOCK, List.of(Ingredients.BEET, Ingredients.BEET, Ingredients.BEET, Ingredients.VEGETABLES)),
+        BORSCHT_CREAM(SoupBase.SCALDED_MILK, List.of(Ingredients.BEET, Ingredients.BEET, Ingredients.BEET, Ingredients.VEGETABLES)),
+        CONGEE(SoupBase.STOCK, List.of(Ingredients.RICE, Ingredients.RICE, Ingredients.RICE, Ingredients.VEGETABLES)),
+        CREAM_OF_MEAT_SOUP(SoupBase.SCALDED_MILK, List.of(Ingredients.RED_MEAT, Ingredients.RED_MEAT, Ingredients.RED_MEAT, Ingredients.VEGETABLES)),
+        CREAM_OF_MUSHROOM_SOUP(SoupBase.SCALDED_MILK, List.of(Ingredients.EDIBLE_MUSHROOMS, Ingredients.EDIBLE_MUSHROOMS, Ingredients.EDIBLE_MUSHROOMS, Ingredients.VEGETABLES)),
+        CUSTARD(SoupBase.SCALDED_MILK, List.of(Ingredients.EGG, Ingredients.EGG , Ingredients.EGG, Ingredients.EGG, Ingredients.SWEETENERS), false),
+        EGG_DROP_SOUP(SoupBase.STOCK, List.of(Ingredients.EGG, Ingredients.EGG, Ingredients.EGG, Ingredients.VEGETABLES)),
+        EGG_TONGSUI(SoupBase.NAIL_SOUP, List.of(Ingredients.EGG, Ingredients.EGG, Ingredients.EGG, Ingredients.SWEETENERS, Ingredients.SWEETENERS), false),
+        FISH_CHOWDER(SoupBase.SCALDED_MILK, List.of(Ingredients.FISH, Ingredients.FISH, Ingredients.FISH, Ingredients.VEGETABLES)),
+        FISH_SOUP(SoupBase.STOCK, List.of(Ingredients.FISH, Ingredients.FISH, Ingredients.FISH, Ingredients.VEGETABLES)),
+        FRICASSEE(SoupBase.STOCK, List.of(Ingredients.FOWL, Ingredients.FOWL, Ingredients.FOWL, Ingredients.VEGETABLES)),
+        GOJI_TONGSUI(SoupBase.STOCK, List.of(Ingredients.WOLFBERRIES, Ingredients.WOLFBERRIES, Ingredients.SWEETENERS, Ingredients.SWEETENERS, Ingredients.SWEETENERS), false),
+        GOULASH(SoupBase.STOCK, List.of(Ingredients.BEEF, Ingredients.BEEF, Ingredients.BEEF, Ingredients.VEGETABLES)),
+        GRUEL(SoupBase.NAIL_SOUP, List.of(Ingredients.FLOUR, Ingredients.FLOUR, Ingredients.FLOUR, Ingredients.FLOUR, Ingredients.SWEETENERS), false),
+        MEAT_SOUP(SoupBase.STOCK, List.of(Ingredients.RED_MEAT, Ingredients.RED_MEAT, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        MUSHROOM_SOUP(SoupBase.STOCK, List.of(Ingredients.EDIBLE_MUSHROOMS, Ingredients.EDIBLE_MUSHROOMS, Ingredients.EDIBLE_MUSHROOMS, Ingredients.VEGETABLES)),
+        //NETTLE_SOUP,
+        OKROSHKA(SoupBase.STOCK, List.of(Ingredients.ICE_SHAVINGS, Ingredients.RED_MEAT, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        PORRIDGE(SoupBase.SCALDED_MILK, List.of(Ingredients.FRUIT, Ingredients.GRAIN, Ingredients.GRAIN, Ingredients.GRAIN, Ingredients.SWEETENERS), false),
+        POULTRY_SOUP(SoupBase.STOCK, List.of(Ingredients.FOWL, Ingredients.FOWL, Ingredients.FOWL, Ingredients.VEGETABLES)),
+        PUMPKIN_SOUP(SoupBase.STOCK, List.of(Ingredients.PUMPKIN, Ingredients.PUMPKIN, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        PUMPKIN_SOUP_CREAM(SoupBase.SCALDED_MILK, List.of(Ingredients.PUMPKIN, Ingredients.PUMPKIN, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        RICE_PUDDING(SoupBase.SCALDED_MILK, List.of(Ingredients.RICE, Ingredients.RICE, Ingredients.RICE, Ingredients.SWEETENERS, Ingredients.SWEETENERS), false),
+        SEAWEED_SOUP(SoupBase.STOCK, List.of(Ingredients.SEAWEED, Ingredients.SEAWEED, Ingredients.SEAWEED, Ingredients.VEGETABLES)),
+        STRACCIATELLA(SoupBase.STOCK, List.of(Ingredients.EGG, Ingredients.EGG, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        UKHA(SoupBase.NAIL_SOUP, List.of(Ingredients.FISH, Ingredients.ROOT_VEGETABLES, Ingredients.ROOT_VEGETABLES, Ingredients.VEGETABLES)),
+        VEGETABLE_CHOWDER(SoupBase.SCALDED_MILK, List.of(Ingredients.ROOT_VEGETABLES, Ingredients.VEGETABLES, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        VEGETABLE_SOUP(SoupBase.STOCK, List.of(Ingredients.ROOT_VEGETABLES, Ingredients.VEGETABLES, Ingredients.VEGETABLES, Ingredients.VEGETABLES)),
+        WALNUT_SOUP(SoupBase.SCALDED_MILK, List.of(Ingredients.GRAIN, Ingredients.SWEETENERS, Ingredients.SWEETENERS, Ingredients.WALNUT, Ingredients.WALNUT), false),
+        SCALDED_MILK(SoupBase.MILK, List.of(Ingredients.SALT), false),
+        STOCK(SoupBase.MILK, List.of(Ingredients.MEAT, Ingredients.VEGETABLES), true),
+        NAIL_SOUP(SoupBase.WATER, List.of(Ingredients.SALT), false),;
+
+        private final String serializedName;
+        private final List<Ingredient> ingredients;
+        private final SoupBase base;
+
+        Soup(SoupBase base, List<Ingredient> ingredients)
+        {
+            this(base, ingredients, true);
+        }
+
+        Soup(SoupBase base, List<Ingredient> ingredients, boolean isSpiced)
+        {
+            // List itself is seemingly immutable.
+            ArrayList<Ingredient> inputs = new ArrayList<>(ingredients);
+            if (isSpiced)
+            {
+                inputs.add(Ingredients.SAVOURY_SPICES);
+            }
+
+            this.serializedName = name().toLowerCase(Locale.ROOT);
+            this.base = base;
+            this.ingredients = inputs;
+        }
+
+        public SizedFluidIngredient getBase()
+        {
+            return base.getBase();
+        }
+
+        public Holder.Reference<Fluid> getFluid()
+        {
+            return References.Fluids.SOUP.get(this);
+        }
+
+        public List<Ingredient> getIngredients()
+        {
+            return ingredients;
+        }
+
+        @Override
+        public @NotNull String getSerializedName()
+        {
+            return serializedName;
+        }
+
+        private static class Ingredients
+        {
+            public static Ingredient BREAD = notRotten(Ingredient.of(Tags.Items.FOODS_BREAD));
+            public static Ingredient VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FULL_VEGETABLES));
+            public static Ingredient ROOT_VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.ROOT_VEGETABLES));
+            public static Ingredient CRUSTACEANS = notRotten(Ingredient.of(CPTags.Items.CRUSTACEANS));
+            public static Ingredient BEET = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.BEET)));
+            public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.RICE));
+            public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.RED_MEAT));
+            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.RED_MEAT));
+            public static Ingredient EGG = notRotten(Ingredient.of(Items.EGG));
+            public static Ingredient SWEETENERS = notRotten(Ingredient.of(TFCTags.Items.SWEETENERS));
+            public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FISH));
+            public static Ingredient FOWL = notRotten(Ingredient.of(CoreTags.Items.FOWL));
+            public static Ingredient BEEF = notRotten(Ingredient.of(CoreTags.Items.BEEF));
+            public static Ingredient FLOUR = notRotten(Ingredient.of(CoreTags.Items.FLOUR));
+            public static Ingredient FRUIT = notRotten(Ingredient.of(Tags.Items.FOODS_FRUIT));
+            public static Ingredient PUMPKIN = notRotten(Ingredient.of(CoreTags.Items.PUMPKIN));
+            public static Ingredient GRAIN = notRotten(Ingredient.of(CoreTags.Items.GRAIN));
+            public static Ingredient WALNUT = notRotten(Ingredient.of(References.Items.WALNUT.value()));
+            public static Ingredient WOLFBERRIES = notRotten(Ingredient.of(References.Items.WOLFBERRIES.value()));
+            public static Ingredient ICE_SHAVINGS = Ingredient.of(FLItems.ICE_SHAVINGS);
+            public static Ingredient SEAWEED = Ingredient.of(CoreTags.Items.SEAWEED);
+            public static Ingredient SAVOURY_SPICES = notRotten(Ingredient.of(CoreTags.Items.SAVOURY_SPICES));
+            public static Ingredient SALT = Ingredient.of(TFCItems.POWDERS.get(Powder.SALT));
+            public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.MEATS));
+
+            private static Ingredient notRotten(Ingredient ingredient)
+            {
+                return AndIngredient.of(ingredient, NotRottenIngredient.INSTANCE);
+            }
+        }
+    }
+
+    public static class References
+    {
+        // technically, the "SOUP" map also has these, but we want a reference to these as the SoupBase enum is needed to construct to Soup enum.
+        // its also not in the Fluids class as to not load it, whilst the enum's array is null
+        public static final Holder.Reference<Fluid> SCALDED_MILK = getFluidReference("scalded_milk");
+        public static final Holder.Reference<Fluid> STOCK = getFluidReference("stock");
+        public static final Holder.Reference<Fluid> NAIL_SOUP = getFluidReference("nail_soup");
+
+        public static class Items
+        {
+            public static final Holder.Reference<Item> WOLFBERRIES = getItemReference("wolfberries");
+            public static final Holder.Reference<Item> WALNUT = getItemReference("walnut");
+        }
+
+        public static class Fluids
+        {
+            public static final Map<Soup, Holder.Reference<Fluid>> SOUP = Helpers.mapOf(Soup.class, soup -> getFluidReference(soup.getSerializedName()));
+        }
+
+        private static Holder.Reference<Block> getBlockReference(String path)
+        {
+            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+        }
+
+        private static Holder.Reference<Item> getItemReference(String path)
+        {
+            return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+        }
+
+        private static Holder.Reference<Fluid> getFluidReference(String path)
+        {
+            return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+        }
+    }
+
+    private enum SoupBase
+    {
+        SCALDED_MILK(FluidIngredient.of(References.SCALDED_MILK.value())),
+        STOCK(FluidIngredient.of(References.STOCK.value())),
+        NAIL_SOUP(FluidIngredient.of(References.NAIL_SOUP.value())),
+        WATER(FluidIngredient.of(Fluids.WATER)),
+        MILK(FluidIngredient.tag(Tags.Fluids.MILK));
+
+        private final SizedFluidIngredient base;
+
+        SoupBase(FluidIngredient base)
+        {
+            this.base = new SizedFluidIngredient(base, 1000);
+        }
+
+        public SizedFluidIngredient getBase()
+        {
+            return base;
+        }
+    }
+}

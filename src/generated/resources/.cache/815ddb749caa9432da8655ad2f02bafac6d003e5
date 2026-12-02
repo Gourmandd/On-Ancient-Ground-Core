@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-18T13:49:03.2985656	modpack's processing recipes: compacting
+// 1.21.1	2026-12-02T13:58:31.462603234	modpack's processing recipes: compacting
 8fe6061f2555bf788047b6dceaf5bbd9c0c802d9 data/modpack/recipe/compacting/dye/black.json
 767c6460fa18063623c48e6dd0d5aa076119af0d data/modpack/recipe/compacting/dye/blue.json
 3c7f0cffdc8b418f420d996be1dcee59020d8b07 data/modpack/recipe/compacting/dye/brown.json
@@ -15,6 +15,14 @@ a93c3579c055c572c698bb1e9bd069254c91fc59 data/modpack/recipe/compacting/dye/pink
 8e4fba4a68105165b57d6dd14f83c6f665e248ea data/modpack/recipe/compacting/dye/red.json
 8556c991829b0183bd44b71fdff09b63fea01490 data/modpack/recipe/compacting/dye/white.json
 11b4e56a3e59c2dfbcce593f0673c52805d12ada data/modpack/recipe/compacting/dye/yellow.json
+ad885b9edcac2baa4cccd7b6ec5471385a855ca2 data/modpack/recipe/compacting/heavy_bricks/calcite.json
+8485a70c557e4efe3f043bf2f2d9544c3504dbc5 data/modpack/recipe/compacting/heavy_bricks/cracked_end_stone_bricks.json
+63a3602b8a5f193aa0e1193bced934c207a76788 data/modpack/recipe/compacting/heavy_bricks/cracked_stone_bricks.json
+451adcb863eb456bd0b04372eb857291b1e7ad51 data/modpack/recipe/compacting/heavy_bricks/dripstone_block.json
+c7679214b49af90adce43ff5cd5c736960e59a59 data/modpack/recipe/compacting/heavy_bricks/end_stone_bricks.json
+79ae42148949745eae0b5f4eb2a80793db2e49c3 data/modpack/recipe/compacting/heavy_bricks/mossy_stone_bricks.json
+e75fe76542f840f1546cd274853017d84af1b37c data/modpack/recipe/compacting/heavy_bricks/stone_bricks.json
+551ae7347c7f809f25727e0599177bacd90c8e84 data/modpack/recipe/compacting/heavy_bricks/tuff.json
 a338e2ce2271f70871fbffe2b521c16e1e85d192 data/modpack/recipe/compacting/metal/double_ingot/aluminium.json
 6542712598a90375466454ca71f03c5872e8b8fa data/modpack/recipe/compacting/metal/double_ingot/aluminium_bronze.json
 922dfa431ac7a95b559486475ca8f66035cdf3e0 data/modpack/recipe/compacting/metal/double_ingot/bismuth.json

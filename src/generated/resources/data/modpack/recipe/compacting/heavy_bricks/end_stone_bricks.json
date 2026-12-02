@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:end_stone_bricks"
+    }
+  ],
+  "results": [
+    {
+      "id": "architects_palette:heavy_end_stone_bricks"
+    }
+  ]
+}

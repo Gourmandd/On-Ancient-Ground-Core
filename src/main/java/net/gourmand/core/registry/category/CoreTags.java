@@ -120,6 +120,21 @@ public class CoreTags
         public static final TagKey<Item> LEAD_GLASS_PANES = tag(AncientGroundCore.MOD_ID, "lead_glass_panes");
         public static final TagKey<Item> MAGMA_BLOCKS = tag( "magma_blocks");
 
+        public static final TagKey<Item> FULL_VEGETABLES = tag( "foods/full_vegetables");
+        public static final TagKey<Item> ROOT_VEGETABLES = tag( "foods/root_vegetables");
+        public static final TagKey<Item> RICE = tag( "foods/rice");
+        public static final TagKey<Item> RED_MEAT = tag( "foods/red_meat");
+        public static final TagKey<Item> MEATS = tag( "foods/meats");
+        public static final TagKey<Item> EDIBLE_MUSHROOMS = tag( "foods/edible_mushrooms");
+        public static final TagKey<Item> FISH = tag( "foods/fish");
+        public static final TagKey<Item> GRAIN = tag( "foods/grain");
+        public static final TagKey<Item> FOWL = tag( "foods/fowl");
+        public static final TagKey<Item> BEEF = tag( "foods/beef");
+        public static final TagKey<Item> SAVOURY_SPICES = tag( "savoury_spices");
+        public static final TagKey<Item> FLOUR = tag( "foods/flour");
+        public static final TagKey<Item> SEAWEED = tag( "foods/seaweed");
+        public static final TagKey<Item> PUMPKIN = tag( "foods/vegetable/pumpkin");
+
         private static TagKey<Item> tag(String name)
         {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
