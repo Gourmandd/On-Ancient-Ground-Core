@@ -10,7 +10,6 @@
     "farmersDelight.FDEMIPluginMixin",
     "minecraft.DripstoneUtilsMixin",
     "minecraft.LargeDripstoneFeatureMixin",
-    "spectrum.BlockFlooderBlockMixin",
     "spectrum.CloakedOreBlockMixin",
     "spectrum.DecayAwayMixin",
     "spectrum.FirestarterIdolBlockMixin",

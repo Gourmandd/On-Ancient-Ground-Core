@@ -45,7 +45,7 @@ public enum CoreGemstones implements GemstoneColor, StringRepresentable
 
     CoreGemstones(InkColor inkColor, int offset)
     {
-        this.color = inkColor.getColorInt();
+        this.color = inkColor.getColorRGB();
         this.inkColor = inkColor;
         this.offset = offset;
         this.serializedName = this.name().toLowerCase(Locale.ROOT);
