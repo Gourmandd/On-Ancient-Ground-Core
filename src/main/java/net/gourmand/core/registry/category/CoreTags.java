@@ -46,7 +46,6 @@ public class CoreTags
     {
 
         public static final TagKey<Block> SNOW_SHOVEL_MINEABLE = tag("snow_shovel_mineable");
-        public static final TagKey<Block> MORTARED_COBBLE = tag("cobblestones/mortared");
         public static final TagKey<Block> GEMSTONE_BLOCKS = tag("gemstone_blocks");
 
         private static TagKey<Block> tag(String name, String key)
@@ -111,7 +110,6 @@ public class CoreTags
         public static final TagKey<Item> UNFIRED_VESSELS = tag(AncientGroundCore.MOD_ID, "unfired_vessels");
         public static final TagKey<Item> CLAY_BALLS = tag("clay_balls");
         public static final TagKey<Item> CLAY_BRICKS = tag("clay_bricks");
-        public static final TagKey<Item> MORTARED_COBBLE = tag(AncientGroundCore.MOD_ID, "cobblestones/mortared");
         public static final TagKey<Item> MOLTEN_GLASS = tag(AncientGroundCore.MOD_ID, "molten_glass");
         public static final TagKey<Item> LEAD_GLASS = tag(AncientGroundCore.MOD_ID, "lead_glass");
         public static final TagKey<Item> LEAD_GLASS_PANES = tag(AncientGroundCore.MOD_ID, "lead_glass_panes");

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:11:57.67465781	Tags for minecraft:item mod id modpack
+// 1.21.1	2026-12-03T18:15:35.429468665	Tags for minecraft:item mod id modpack
 e79d1dc58f086360026a90f8a98e3bdcd171aebd data/architects_palette/tags/item/boards.json
 9e83f0786e8e077c097cee5f969229af0d08d900 data/c/tags/item/bricks.json
 200d6c52d8ba9a7a8110a83bc4166e8f659c349c data/c/tags/item/chests/trapped.json
@@ -195,7 +195,7 @@ d4318b7c1669f905ef550da9c7648625f0433977 data/c/tags/item/stones/pressure_plate.
 9e01bbc2bd2d6474c1a0a57953e4d48c01a77cd3 data/c/tags/item/storage_blocks/steel.json
 bde6f7d63b3875bd86fe577a4e71702e0e4e4453 data/c/tags/item/storage_blocks/zinc.json
 f32062a1c389b671dd723f68414e3e63416a0020 data/c/tags/item/straw.json
-77d1d3d0e6024c6b73404fb458326a6cc798c7d8 data/c/tags/item/sweet_spices.json
+998eb4dd3cb42964eb95b2d0d9b56aa21985c79f data/c/tags/item/sweet_spices.json
 274daf0546afa1906ce20eb9417e624f09e0ed95 data/c/tags/item/tools/knife.json
 3c20d0ebc0594a3600e7a3476ebff4b790f1c012 data/create/tags/item/upright_on_belt.json
 52aa3866506fbffc126a3b9ee3913d35d997c1fc data/minecraft/tags/item/buttons.json

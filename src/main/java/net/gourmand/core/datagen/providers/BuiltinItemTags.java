@@ -732,8 +732,8 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
         tag(CoreTags.Items.SWEET_SPICES)
                 .add(SpectrumItems.MYCEYLON.getKey())
-                .add(getKey(CauponaData.References.Items.VINEGAR_SPICE_JAR.value()))
-                .add(getKey(CauponaData.References.Items.ASAFOETIDA_SPICE_JAR.value()))
+                .add(getKey(CauponaData.References.Items.CHIVES_SPICE_JAR.value()))
+                .add(getKey(CauponaData.References.Items.SUGAR_SPICE_JAR.value()))
                 .add(FLItems.SPICES.get(Spice.ALLSPICE).key())
                 .add(FLItems.SPICES.get(Spice.VANILLA).key())
                 .add(FLItems.SPICES.get(Spice.GROUND_CARDAMOM).key());
