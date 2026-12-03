@@ -1,0 +1,7 @@
+{
+  "remove": [
+    "minecraft:chest",
+    "minecraft:trapped_chest"
+  ],
+  "values": []
+}

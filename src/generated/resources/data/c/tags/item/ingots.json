@@ -1,4 +1,12 @@
 {
+  "remove": [
+    "minecraft:gold_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "create:brass_ingot",
+    "create:zinc_ingot",
+    "create:andesite_alloy"
+  ],
   "values": [
     "modpack:metal/ingot/aluminium",
     "modpack:metal/ingot/aluminium_bronze",

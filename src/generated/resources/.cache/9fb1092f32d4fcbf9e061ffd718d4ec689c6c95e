@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T19:39:13.367918302	Recipes
+// 1.21.1	2026-12-03T17:57:10.054108546	Recipes
 74d08b4749e380fba2d005605c7ebb389e1b8576 data/modpack/recipe/alloy/aluminium_bronze.json
 2b8aaefb8411d25fa8d2563ddf617af092decbd1 data/modpack/recipe/alloy/cast_iron_alloy.json
 ce75347b3aeb00333930a53c795d09ba5de88583 data/modpack/recipe/alloy/electrum.json
@@ -1831,7 +1831,7 @@ aabab1d5d89eccd35da1686477b36c1be916de3e data/modpack/recipe/pot/soup/borscht.js
 b6d34acc07b8eb2eead0d607bc9148a7906386b6 data/modpack/recipe/pot/soup/borscht_cream.json
 6e6da716e5232179f042230685e1f4635c38e749 data/modpack/recipe/pot/soup/congee.json
 6f44556f5c8cd22f58a5f0dd9f8f0a2b9b1c7f7b data/modpack/recipe/pot/soup/cream_of_meat_soup.json
-479dfb97832ae7f325bec597b267737df560c539 data/modpack/recipe/pot/soup/cream_of_mushroom_soup.json
+d273c019ea8a11ecb8b6c8d71b3da9235a064f05 data/modpack/recipe/pot/soup/cream_of_mushroom_soup.json
 afd516b78224009975b9115c6ec5f9427f25af35 data/modpack/recipe/pot/soup/custard.json
 eb5db01355d2f60bcdfb78b189cbdfbf661e1a8b data/modpack/recipe/pot/soup/egg_drop_soup.json
 6bc77c226a6809f43217033dbacedf83b04e3032 data/modpack/recipe/pot/soup/egg_tongsui.json
@@ -1842,7 +1842,7 @@ d3957d7781d6f28963aaa5813a16b0d49c5f85e8 data/modpack/recipe/pot/soup/goji_tongs
 86afe3d300a4da6b8504d7f3509fa9147fe94656 data/modpack/recipe/pot/soup/goulash.json
 fa814ac11e5ac698b55c38eaad0485b69dc5c072 data/modpack/recipe/pot/soup/gruel.json
 e756abbb3eba468b568c5de7d2e1f72558a25088 data/modpack/recipe/pot/soup/meat_soup.json
-f2a66b94ad8a211adfd8cb04fd25d2bf26679e32 data/modpack/recipe/pot/soup/mushroom_soup.json
+c424c6b838b0b1e82552c7c18e4a78c496eef7ba data/modpack/recipe/pot/soup/mushroom_soup.json
 56c84b3e875bd1a9571027cf08e78825a0e139ee data/modpack/recipe/pot/soup/nail_soup.json
 efc0989264048d9c0816920f194c3587b633577c data/modpack/recipe/pot/soup/okroshka.json
 0c09f1d1264b5fdfec2b874dc2d525f7360debdd data/modpack/recipe/pot/soup/porridge.json

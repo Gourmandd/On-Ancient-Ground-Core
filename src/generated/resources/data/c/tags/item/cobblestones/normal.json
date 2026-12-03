@@ -1,4 +1,7 @@
 {
+  "remove": [
+    "minecraft:cobblestone"
+  ],
   "values": [
     "modpack:rock/cobble/argillite",
     "modpack:rock/cobble/nephelinite",

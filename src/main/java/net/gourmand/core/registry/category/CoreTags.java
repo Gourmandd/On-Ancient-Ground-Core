@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -61,10 +62,6 @@ public class CoreTags
 
     public static class Items
     {
-        public static final Map<CoreMetals.MetalType, TagKey<Item>> METAL_INGOTS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("ingots/" + metal.getSerializedName())
-        );
         public static final Map<CoreMetals.MetalType, TagKey<Item>> METAL_DOUBLE_INGOTS = Helpers.mapOf(
                 CoreMetals.MetalType.class,
                 metal -> tag("double_ingots/" + metal.getSerializedName())
@@ -130,10 +127,65 @@ public class CoreTags
         public static final TagKey<Item> GRAIN = tag( "foods/grain");
         public static final TagKey<Item> FOWL = tag( "foods/fowl");
         public static final TagKey<Item> BEEF = tag( "foods/beef");
+        public static final TagKey<Item> SPICES = tag( "spices");
         public static final TagKey<Item> SAVOURY_SPICES = tag( "savoury_spices");
+        public static final TagKey<Item> SWEET_SPICES = tag( "sweet_spices");
         public static final TagKey<Item> FLOUR = tag( "foods/flour");
         public static final TagKey<Item> SEAWEED = tag( "foods/seaweed");
         public static final TagKey<Item> PUMPKIN = tag( "foods/vegetable/pumpkin");
+
+        public static final TagKey<Item> CROPS_BELL_PEPPER = tag( "crops/bell_pepper");
+        public static final TagKey<Item> CROPS_TOMATO = tag( "crops/tomato");
+        public static final TagKey<Item> CROPS_ONION = tag( "crops/onion");
+        public static final TagKey<Item> CROPS_CABBAGE = tag( "crops/cabbage");
+        public static final TagKey<Item> CROPS_RICE = tag( "crops/rice");
+        public static final TagKey<Item> CROPS_GRAIN = tag( "crops/grain");
+
+        public static final TagKey<Item> DUSTS_SULFUR = tag( "dusts/sulfur");
+
+        public static final TagKey<Item> GLASS_PANES_CHEAP = tag( "glass_panes/cheap");
+
+        public static final TagKey<Item> SEEDS_COCOA = tag( "seeds/cocoa");
+
+        public static final TagKey<Item> GEMS = tag( "gems");
+        public static final TagKey<Item> KELP = tag( "kelp");
+        public static final TagKey<Item> LENS = tag( "lens");
+        public static final TagKey<Item> STRAW = tag( "straw");
+
+        public static final TagKey<Item> STORAGE_BLOCKS_CAST_IRON = tag( "storage_blocks/cast_iron");
+        public static final TagKey<Item> STORAGE_BLOCKS_ZINC = tag( "storage_blocks/zinc");
+        public static final TagKey<Item> STORAGE_BLOCKS_STEEL = tag( "storage_blocks/steel");
+        public static final TagKey<Item> STORAGE_BLOCKS_BRONZE = tag( "storage_blocks/bronze");
+        public static final TagKey<Item> STORAGE_BLOCKS_BRASS = tag( "storage_blocks/brass");
+
+        public static final TagKey<Item> INGOTS_IRON = tag( "ingots/iron");
+        public static final TagKey<Item> RODS_IRON = tag( "rods/iron");
+        public static final Map<Metal, TagKey<Item>> TFC_METAL_INGOTS = Helpers.mapOf(
+                Metal.class,
+                metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
+                metal -> tag("ingots/" + metal.getSerializedName())
+        );
+
+        public static final Map<CoreMetals.MetalType, TagKey<Item>> CORE_METAL_INGOTS = Helpers.mapOf(
+                CoreMetals.MetalType.class,
+                metal -> tag("ingots/" + metal.getSerializedName())
+        );
+
+        public static final Map<Metal, TagKey<Item>> TFC_METAL_RODS = Helpers.mapOf(
+                Metal.class,
+                metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
+                metal -> tag("rods/" + metal.getSerializedName())
+        );
+
+        public static final Map<CoreMetals.MetalType, TagKey<Item>> CORE_METAL_RODS = Helpers.mapOf(
+                CoreMetals.MetalType.class,
+                metal -> tag("rods/" + metal.getSerializedName())
+        );
+
+        public static final Map<DyeColor, TagKey<Item>> MAKES_DYE = Helpers.mapOf(
+                DyeColor.class,
+                dyeColor -> tag("dyes/makes_" + dyeColor)
+        );
 
         private static TagKey<Item> tag(String name)
         {

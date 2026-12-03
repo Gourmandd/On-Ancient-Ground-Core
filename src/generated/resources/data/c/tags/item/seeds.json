@@ -1,0 +1,17 @@
+{
+  "remove": [
+    "minecraft:wheat_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "farmersdelight:cabbage_seeds",
+    "farmersdelight:tomato_seeds",
+    "farmersdelight:rice",
+    "rusticdelight:coffee_beans",
+    "rusticdelight:cotton_seeds",
+    "rusticdelight:bell_pepper_seeds"
+  ],
+  "values": []
+}

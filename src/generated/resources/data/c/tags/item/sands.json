@@ -1,0 +1,7 @@
+{
+  "remove": [
+    "minecraft:sand",
+    "minecraft:red_sand"
+  ],
+  "values": []
+}

@@ -163,7 +163,7 @@ public class CauponaData
             public static Ingredient BEET = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.BEET)));
             public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.RICE));
             public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.RED_MEAT));
-            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.RED_MEAT));
+            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.EDIBLE_MUSHROOMS));
             public static Ingredient EGG = notRotten(Ingredient.of(Items.EGG));
             public static Ingredient SWEETENERS = notRotten(Ingredient.of(TFCTags.Items.SWEETENERS));
             public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FISH));
@@ -200,6 +200,12 @@ public class CauponaData
         {
             public static final Holder.Reference<Item> WOLFBERRIES = getItemReference("wolfberries");
             public static final Holder.Reference<Item> WALNUT = getItemReference("walnut");
+            public static final Holder.Reference<Item> GARUM_SPICE_JAR = getItemReference("garum_spice_jar");
+            public static final Holder.Reference<Item> SAPA_SPICE_JAR = getItemReference("sapa_spice_jar");
+            public static final Holder.Reference<Item> VINEGAR_SPICE_JAR = getItemReference("vinegar_spice_jar");
+            public static final Holder.Reference<Item> ASAFOETIDA_SPICE_JAR = getItemReference("asafoetida_spice_jar");
+            public static final Holder.Reference<Item> CHIVES_SPICE_JAR = getItemReference("chives_spice_jar");
+            public static final Holder.Reference<Item> SUGAR_SPICE_JAR = getItemReference("sugar_spice_jar");
         }
 
         public static class Fluids

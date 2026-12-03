@@ -4,6 +4,7 @@
     "modpack:ceramic/yellowware/unfired_brick",
     "modpack:ceramic/porcelain/unfired_brick",
     "modpack:ceramic/kaolinite/unfired_brick",
-    "modpack:ceramic/earthenware/unfired_brick"
+    "modpack:ceramic/earthenware/unfired_brick",
+    "tfc:ceramic/unfired_brick"
   ]
 }

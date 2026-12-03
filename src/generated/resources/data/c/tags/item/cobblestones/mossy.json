@@ -1,4 +1,7 @@
 {
+  "remove": [
+    "minecraft:mossy_cobblestone"
+  ],
   "values": [
     "modpack:rock/mossy_cobble/argillite",
     "modpack:rock/mossy_cobble/nephelinite",

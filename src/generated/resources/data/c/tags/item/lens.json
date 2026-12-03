@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:lens",
+    "modpack:lens/white",
+    "modpack:lens/orange",
+    "modpack:lens/magenta",
+    "modpack:lens/light_blue",
+    "modpack:lens/yellow",
+    "modpack:lens/lime",
+    "modpack:lens/pink",
+    "modpack:lens/gray",
+    "modpack:lens/light_gray",
+    "modpack:lens/cyan",
+    "modpack:lens/purple",
+    "modpack:lens/blue",
+    "modpack:lens/brown",
+    "modpack:lens/green",
+    "modpack:lens/red",
+    "modpack:lens/black"
+  ]
+}

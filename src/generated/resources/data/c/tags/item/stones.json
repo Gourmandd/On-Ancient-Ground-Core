@@ -1,4 +1,15 @@
 {
+  "remove": [
+    "architects_palette:myonite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:granite",
+    "minecraft:tuff",
+    "spectrum:shale_clay",
+    "spectrum:pyrite",
+    "quark:myalite",
+    "quark:permafrost"
+  ],
   "values": [
     "minecraft:stone",
     "minecraft:deepslate",
