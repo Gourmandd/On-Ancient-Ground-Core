@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:foods/vegetable/potato",
+    "#c:foods/vegetable/tomato",
+    "#c:foods/vegetable/carrot",
+    "#c:foods/vegetable/onion",
+    "#c:foods/vegetable/beetroot",
+    "#c:foods/vegetable/bell_pepper",
+    "tfc:food/soybean",
+    "tfc:food/green_bean",
+    "tfc:food/maize"
+  ]
+}

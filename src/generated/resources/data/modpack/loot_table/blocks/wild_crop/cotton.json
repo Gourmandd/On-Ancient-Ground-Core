@@ -46,7 +46,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:air"
+          "name": "rusticdelight:cotton_boll"
         }
       ],
       "rolls": 1.0

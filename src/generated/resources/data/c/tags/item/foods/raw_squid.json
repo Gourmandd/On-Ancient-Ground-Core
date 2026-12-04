@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/calamari",
+    "rusticdelight:calamari_slice"
+  ]
+}

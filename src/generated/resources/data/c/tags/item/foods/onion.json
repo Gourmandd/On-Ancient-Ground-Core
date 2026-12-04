@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/vegetable/onion",
+    "#c:foods/vegetable/tomato"
+  ]
+}

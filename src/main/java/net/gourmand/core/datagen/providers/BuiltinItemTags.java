@@ -11,6 +11,7 @@ import de.dafuqs.spectrum.SpectrumCommon;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.GroundcoverBlockType;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.crop.Crop;
 import net.dries007.tfc.common.blocks.plant.Plant;
@@ -224,7 +225,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             }
         }
 
-        tag(CoreTags.Items.DUSTS_SULFUR).remove(TFCItems.ORE_POWDERS.get(Ore.SULFUR).key());
+        tag(CoreTags.Items.DUSTS_SULFUR).add(TFCItems.ORE_POWDERS.get(Ore.SULFUR).key());
 
         tag(Tags.Items.GEMS_DIAMOND).replace().add(TFCItems.GEMS.get(Ore.DIAMOND).key());
         tag(Tags.Items.GEMS_EMERALD).replace().add(TFCItems.GEMS.get(Ore.EMERALD).key());
@@ -314,7 +315,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             }
         }
 
-        tag(Tags.Items.COBBLESTONES_DEEPSLATE).remove(getKey(Blocks.COBBLED_DEEPSLATE));
+        tag(Tags.Items.COBBLESTONES_DEEPSLATE).remove(getKey(Blocks.COBBLED_DEEPSLATE)).add(getKey(CoreBlocks.ROCK_BLOCKS.get(CoreRocks.NEPHELINITE).get(Rock.BlockType.COBBLE)));
         tag(Tags.Items.COBBLESTONES_INFESTED).remove(getKey(Blocks.INFESTED_COBBLESTONE));
         tag(Tags.Items.COBBLESTONES_MOSSY).remove(getKey(Blocks.MOSSY_COBBLESTONE));
         tag(Tags.Items.COBBLESTONES_NORMAL).remove(getKey(Blocks.COBBLESTONE));
@@ -480,7 +481,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.CROPS_CABBAGE).replace().add(TFCItems.FOOD.get(Food.CABBAGE).key());
         tag(Tags.Items.CROPS_CACTUS).replace().add(TFCItems.CACTUS_WOOD.key());
         tag(Tags.Items.CROPS_COCOA_BEAN).replace().add(FLItems.FOODS.get(FLFood.COCOA_BEANS).key());
-        tag(CoreTags.Items.CROPS_GRAIN).replace().addTag(CoreTags.Items.GRAIN);
+        tag(CoreTags.Items.CROPS_GRAIN).replace().addTag(CoreTags.Items.FOODS_GRAIN);
         tag(Tags.Items.CROPS_MELON).replace().add(getKey(TFCBlocks.MELON.asItem()));
         tag(CoreTags.Items.CROPS_ONION).replace().add(TFCItems.FOOD.get(Food.ONION).key());
         tag(Tags.Items.CROPS_POTATO).replace()
@@ -512,7 +513,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 .add(getKey(TFCBlocks.PLANTS.get(Plant.LEAFY_KELP).get()))
                 .add(getKey(TFCBlocks.PLANTS.get(Plant.WINGED_KELP).get()));
 
-        final String RUSTIC_DELIGHT = "rusticdelight";
         tag(Tags.Items.SEEDS)
                 .remove(getKey(Items.WHEAT_SEEDS))
                 .remove(getKey(Items.BEETROOT_SEEDS))
@@ -523,9 +523,10 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 .remove(getKey(ModItems.CABBAGE_SEEDS.get()))
                 .remove(getKey(ModItems.TOMATO_SEEDS.get()))
                 .remove(getKey(ModItems.RICE.get()))
-                .remove(ResourceLocation.fromNamespaceAndPath(RUSTIC_DELIGHT, "coffee_beans"))
-                .remove(ResourceLocation.fromNamespaceAndPath(RUSTIC_DELIGHT, "cotton_seeds"))
-                .remove(ResourceLocation.fromNamespaceAndPath(RUSTIC_DELIGHT, "bell_pepper_seeds"));
+                //ugly to have the whole thing here, but both FD and RD have a "ModItems" class...
+                .remove(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
+                .remove(com.phantomwing.rusticdelight.item.ModItems.COTTON_SEEDS.getKey())
+                .remove(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SEEDS.getKey());
     }
 
     private void generateColors()
@@ -715,8 +716,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     private void generateFood()
     {
-        tag(Tags.Items.DRINKS_MILK).remove(getKey(Items.MILK_BUCKET));
-
         tag(CoreTags.Items.SPICES).addTag(CoreTags.Items.SAVOURY_SPICES).addTag(CoreTags.Items.SWEET_SPICES);
 
         tag(CoreTags.Items.SAVOURY_SPICES)
@@ -737,6 +736,394 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 .add(FLItems.SPICES.get(Spice.ALLSPICE).key())
                 .add(FLItems.SPICES.get(Spice.VANILLA).key())
                 .add(FLItems.SPICES.get(Spice.GROUND_CARDAMOM).key());
+
+        tag(CoreTags.Items.FOODS_FOOD_POISONING)
+                .addTag(CoreTags.Items.FOODS_RAW_FOWL)
+                .addTag(CoreTags.Items.FOODS_DOUGH)
+                .remove(getKey(Items.CHICKEN))
+                .remove(getKey(ModItems.WHEAT_DOUGH.get()));
+
+        //region Compatibility
+        tag(Tags.Items.DRINKS_MILK).remove(getKey(Items.MILK_BUCKET));
+
+        tag(CoreTags.Items.FOODS_COOKED_FISH_COD).replace().addTag(CoreTags.Items.FOODS_COOKED_COD); //compatibility
+        tag(CoreTags.Items.FOODS_COOKED_FISH_SALMON).replace().addTag(CoreTags.Items.FOODS_COOKED_SALMON); //compatibility
+        tag(CoreTags.Items.FOODS_RAW_FISH_COD).replace().addTag(CoreTags.Items.FOODS_RAW_COD); //compatibility
+        tag(CoreTags.Items.FOODS_RAW_FISH_SALMON).replace().addTag(CoreTags.Items.FOODS_RAW_SALMON); //compatibility
+
+        tag(CoreTags.Items.FOODS_COOKED_MEAT_BEEF).replace().addTag(CoreTags.Items.FOODS_COOKED_BEEF); //compatibility
+        tag(CoreTags.Items.FOODS_COOKED_MEAT_CHICKEN).replace().addTag(CoreTags.Items.FOODS_COOKED_CHICKEN); //compatibility
+        tag(CoreTags.Items.FOODS_COOKED_MEAT_MUTTON).replace().addTag(CoreTags.Items.FOODS_COOKED_MUTTON); //compatibility
+        tag(CoreTags.Items.FOODS_COOKED_MEAT_PORK).replace().addTag(CoreTags.Items.FOODS_COOKED_PORK); //compatibility
+        tag(CoreTags.Items.FOODS_COOKED_MEAT_RABBIT).replace().addTag(CoreTags.Items.FOODS_COOKED_RABBIT); //compatibility
+
+        tag(CoreTags.Items.FOODS_RAW_MEAT_BEEF).replace().addTag(CoreTags.Items.FOODS_RAW_BEEF); //compatibility
+        tag(CoreTags.Items.FOODS_RAW_MEAT_BACON).replace().add(getKey(ModItems.BACON.get())); //compatibility
+        tag(CoreTags.Items.FOODS_RAW_MEAT_MUTTON).replace().addTag(CoreTags.Items.FOODS_RAW_MUTTON); //compatibility
+        tag(CoreTags.Items.FOODS_RAW_MEAT_PORK).replace().addTag(CoreTags.Items.FOODS_RAW_PORK); //compatibility
+
+        tag(CoreTags.Items.FOODS_FILLET_FISH).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_COD).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SALMON).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_BLUEGILL).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CRAPPIE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_LAKE_TROUT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_LARGEMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SMALLMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TROPICAL_FISH).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SHELLFISH).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_ARCTIC_CHAR).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_BURBOT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_MUKSUN).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_NORTHERN_PIKE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_RED_PIRANHA).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SPOTTED_GUDGEON).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_PACU).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TILAPIA).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_PEACOCK_BASS).key())
+                .add(TFCItems.FOOD.get(Food.COD).key())
+                .add(TFCItems.FOOD.get(Food.SALMON).key())
+                .add(TFCItems.FOOD.get(Food.BLUEGILL).key())
+                .add(TFCItems.FOOD.get(Food.CRAPPIE).key())
+                .add(TFCItems.FOOD.get(Food.LAKE_TROUT).key())
+                .add(TFCItems.FOOD.get(Food.LARGEMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.SMALLMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.TROPICAL_FISH).key())
+                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
+                .add(TFCItems.FOOD.get(Food.SHELLFISH).key())
+                .add(TFCItems.FOOD.get(Food.ARCTIC_CHAR).key())
+                .add(TFCItems.FOOD.get(Food.BURBOT).key())
+                .add(TFCItems.FOOD.get(Food.MUKSUN).key())
+                .add(TFCItems.FOOD.get(Food.NORTHERN_PIKE).key())
+                .add(TFCItems.FOOD.get(Food.RED_PIRANHA).key())
+                .add(TFCItems.FOOD.get(Food.SPOTTED_GUDGEON).key())
+                .add(TFCItems.FOOD.get(Food.PACU).key())
+                .add(TFCItems.FOOD.get(Food.TILAPIA).key())
+                .add(TFCItems.FOOD.get(Food.PEACOCK_BASS).key());
+
+        tag(CoreTags.Items.FOODS_BEETROOT).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT); //compatibility
+        tag(CoreTags.Items.FOODS_CARROT).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT); //compatibility
+        tag(CoreTags.Items.FOODS_POTATO).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO); //compatibility
+        tag(CoreTags.Items.FOODS_CABBAGE).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_CABBAGE); //compatibility
+        tag(CoreTags.Items.FOODS_ONION).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_ONION); //compatibility
+        tag(CoreTags.Items.FOODS_TOMATO).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO); //compatibility
+        tag(CoreTags.Items.FOODS_BELL_PEPPER).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER); //compatibility
+        tag(CoreTags.Items.FOODS_PUMPKIN).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_PUMPKIN); //compatibility
+
+        tag(CoreTags.Items.FOODS_GRAIN_RICE).replace().addTag(CoreTags.Items.FOODS_RICE); //compatibility
+        tag(CoreTags.Items.FOODS_BERRY).replace().addTag(CoreTags.Items.FOODS_FRUIT_BERRIES); //compatibility
+
+        tag(CoreTags.Items.FOODS_DOUGH_WHEAT).remove(getKey(ModItems.WHEAT_DOUGH.get())); //compatibility
+
+        tag(CoreTags.Items.FOODS_YELLOW_BELL_PEPPER).replace()
+                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key())
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_YELLOW.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW.asItem()));
+        tag(CoreTags.Items.FOODS_RED_BELL_PEPPER).replace()
+                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_RED.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_RED.asItem()));
+        tag(CoreTags.Items.FOODS_GREEN_BELL_PEPPER).replace()
+                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_GREEN.asItem()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN.asItem()));
+        //endregion
+
+        //region Vegetables
+        tag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT).replace().add(TFCItems.FOOD.get(Food.BEET).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER).replace()
+                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
+                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
+                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_CABBAGE).replace().addTag(CoreTags.Items.CROPS_CABBAGE);
+        tag(CoreTags.Items.FOODS_VEGETABLE_CARROT).replace().add(TFCItems.FOOD.get(Food.CARROT).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_TOMATO).replace().add(TFCItems.FOOD.get(Food.TOMATO).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_ONION).replace().add(TFCItems.FOOD.get(Food.ONION).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_POTATO).replace()
+                .add(TFCItems.FOOD.get(Food.POTATO).key())
+                .add(TFCItems.FOOD.get(Food.BAKED_POTATO).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_PUMPKIN).replace()
+                .add(TFCItems.FOOD.get(Food.PUMPKIN_CHUNKS).key())
+                .add(getKey(TFCBlocks.PUMPKIN.get()));
+
+        tag(CoreTags.Items.FOODS_DRIED_KELP).replace().add(TFCItems.FOOD.get(Food.DRIED_KELP).key());
+        tag(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS).replace().add(getKey(Items.BROWN_MUSHROOM));
+        tag(CoreTags.Items.FOODS_FULL_VEGETABLES)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER)
+                .add(TFCItems.FOOD.get(Food.SOYBEAN).key())
+                .add(TFCItems.FOOD.get(Food.GREEN_BEAN).key())
+                .add(TFCItems.FOOD.get(Food.MAIZE).key());
+
+        tag(CoreTags.Items.FOODS_ROOT_VEGETABLES)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
+                .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+                .add(TFCItems.FOOD.get(Food.CATTAIL_ROOT).key())
+                .add(TFCItems.FOOD.get(Food.TARO_ROOT).key());
+
+        tag(CoreTags.Items.FOODS_VEGETABLE)
+                .remove(getKey(ModItems.ONION.get()))
+                .remove(getKey(ModItems.TOMATO.get()))
+                .remove(getKey(ModItems.CABBAGE.get()))
+                .remove(getKey(ModItems.CABBAGE_LEAF.get()))
+                .remove(getKey(ModItems.PUMPKIN_SLICE.get()))
+                .remove(getKey(Items.POTATO))
+                .remove(getKey(Items.CARROT))
+                .remove(getKey(Items.BEETROOT))
+                .remove(getKey(Items.GOLDEN_CARROT))
+                .remove(SpectrumItems.ENCHANTED_GOLDEN_CARROT.getKey())
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.POTATO_SLICES.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_RED.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_GREEN.asItem()))
+                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_YELLOW.asItem()));
+
+        tag(CoreTags.Items.FOODS_SEAWEED).replace()
+                .addTag(CoreTags.Items.FOODS_DRIED_KELP)
+                .add(getKey(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.SEAWEED).get()));
+        //endregion
+
+        //region Grain
+        tag(CoreTags.Items.FOODS_BREAD).remove(getKey(Items.BREAD));
+        tag(CoreTags.Items.FOODS_BUSHELS).replace()
+                .add(TFCItems.FOOD.get(Food.WHEAT).key())
+                .add(TFCItems.FOOD.get(Food.OAT).key())
+                .add(TFCItems.FOOD.get(Food.RYE).key())
+                .add(TFCItems.FOOD.get(Food.RICE).key())
+                .add(TFCItems.FOOD.get(Food.BARLEY).key())
+                .add(TFCItems.FOOD.get(Food.MAIZE).key())
+                .add(getKey(SpectrumBlocks.AMARANTH_BUSHEL.get()));
+        tag(CoreTags.Items.FOODS_COOKIES)
+                .remove(getKey(Items.COOKIE))
+                .add(SpectrumItems.MYCEYLON_COOKIE.getKey());
+        // tag(CoreTags.Items.FOODS_COOKIE_DOUGH) //TODO: port items to mod
+        // tag(CoreTags.Items.FOODS_CAKE_BASE) //TODO: port items to mod
+        tag(CoreTags.Items.FOODS_DOUGH)
+                .remove(AllItems.DOUGH.getKey())
+                .remove(getKey(ModItems.WHEAT_DOUGH.get()));
+        tag(CoreTags.Items.FOODS_FLOUR).remove(AllItems.WHEAT_FLOUR.getKey()); //TODO: port amaranth flour to mod
+        tag(CoreTags.Items.FOODS_RICE)
+                .add(TFCItems.FOOD.get(Food.RICE_GRAIN).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_RICE).key())
+                .add(TFCItems.FOOD.get(Food.RICE_FLOUR).key());
+        tag(CoreTags.Items.FOODS_GRAIN).remove(getKey(ModItems.RICE.get()));
+        tag(CoreTags.Items.FOODS_MAIZE).add(TFCItems.FOOD.get(Food.MAIZE).key());
+        //endregion
+
+        //region Fruits
+        tag(CoreTags.Items.FOODS_FRUIT_CHERRY).replace().add(TFCItems.FOOD.get(Food.CHERRY).key()); //compatibility
+        tag(CoreTags.Items.FOODS_FRUIT_BERRIES_RED).remove(getKey(Items.SWEET_BERRIES)); //compatibility
+        tag(CoreTags.Items.FOODS_FRUIT_BERRIES_GLOW).remove(getKey(Items.GLOW_BERRIES)); //compatibility
+        tag(CoreTags.Items.FOODS_FRUIT_APPLES).replace()
+                .add(TFCItems.FOOD.get(Food.RED_APPLE).key())
+                .add(TFCItems.FOOD.get(Food.GREEN_APPLE).key());
+        tag(CoreTags.Items.FOODS_FRUIT_BERRIES).replace()
+                .add(TFCItems.FOOD.get(Food.BLACKBERRY).key())
+                .add(TFCItems.FOOD.get(Food.BLUEBERRY).key())
+                .add(TFCItems.FOOD.get(Food.BUNCHBERRY).key())
+                .add(TFCItems.FOOD.get(Food.ELDERBERRY).key())
+                .add(TFCItems.FOOD.get(Food.CLOUDBERRY).key())
+                .add(TFCItems.FOOD.get(Food.CRANBERRY).key())
+                .add(TFCItems.FOOD.get(Food.RASPBERRY).key())
+                .add(TFCItems.FOOD.get(Food.GOOSEBERRY).key())
+                .add(TFCItems.FOOD.get(Food.STRAWBERRY).key())
+                .add(TFCItems.FOOD.get(Food.SNOWBERRY).key())
+                .add(TFCItems.FOOD.get(Food.WINTERGREEN_BERRY).key())
+                .add(FLItems.NIGHTSHADE_BERRY.key())
+                .add(CauponaData.References.Items.WOLFBERRIES.key())
+                .add(SpectrumItems.SAWBLADE_HOLLY_BERRY.getKey());
+        tag(CoreTags.Items.FOODS_FRUIT)
+                .remove(getKey(Items.MELON_SLICE))
+                .remove(getKey(Items.APPLE))
+                .remove(getKey(Items.GOLDEN_APPLE))
+                .remove(getKey(Items.ENCHANTED_GOLDEN_APPLE))
+                .remove(getKey(Items.SWEET_BERRIES))
+                .remove(getKey(Items.GLOW_BERRIES))
+                .remove(AllItems.HONEYED_APPLE.getKey());
+        //endregion
+
+        //region Combined Meats
+        tag(CoreTags.Items.FOODS_MEATS).replace().addTag(CoreTags.Items.FOODS_COOKED_MEAT).addTag(CoreTags.Items.FOODS_RAW_MEAT);
+        tag(CoreTags.Items.FOODS_RABBIT).replace().addTag(CoreTags.Items.FOODS_COOKED_RABBIT).addTag(CoreTags.Items.FOODS_RAW_RABBIT);
+        tag(CoreTags.Items.FOODS_RED_MEAT).replace().addTag(CoreTags.Items.FOODS_COOKED_RED_MEAT).addTag(CoreTags.Items.FOODS_RAW_RED_MEAT);
+        tag(CoreTags.Items.FOODS_BEEF).replace().addTag(CoreTags.Items.FOODS_COOKED_BEEF).addTag(CoreTags.Items.FOODS_RAW_BEEF);
+        tag(CoreTags.Items.FOODS_PORK).replace().addTag(CoreTags.Items.FOODS_COOKED_PORK).addTag(CoreTags.Items.FOODS_RAW_PORK);
+        tag(CoreTags.Items.FOODS_MUTTON).replace().addTag(CoreTags.Items.FOODS_COOKED_MUTTON).addTag(CoreTags.Items.FOODS_RAW_MUTTON);
+        tag(CoreTags.Items.FOODS_FOWL).replace().addTag(CoreTags.Items.FOODS_COOKED_FOWL).addTag(CoreTags.Items.FOODS_RAW_FOWL);
+        tag(CoreTags.Items.FOODS_CHICKEN).replace().addTag(CoreTags.Items.FOODS_COOKED_CHICKEN).addTag(CoreTags.Items.FOODS_RAW_CHICKEN);
+        tag(CoreTags.Items.FOODS_FISH).addTag(CoreTags.Items.FOODS_COOKED_FISH).addTag(CoreTags.Items.FOODS_RAW_FISH);
+        tag(CoreTags.Items.FOODS_COD).replace().addTag(CoreTags.Items.FOODS_COOKED_COD).addTag(CoreTags.Items.FOODS_RAW_COD);
+        tag(CoreTags.Items.FOODS_SALMON).replace().addTag(CoreTags.Items.FOODS_COOKED_SALMON).addTag(CoreTags.Items.FOODS_RAW_SALMON);
+        tag(CoreTags.Items.FOODS_SQUID).replace().addTag(CoreTags.Items.FOODS_COOKED_SQUID).addTag(CoreTags.Items.FOODS_RAW_SQUID);
+        //endregion
+
+        //region Cooked Meats
+        tag(CoreTags.Items.FOODS_COOKED_MEAT).replace()
+                .addTag(CoreTags.Items.FOODS_COOKED_RED_MEAT)
+                .addTag(CoreTags.Items.FOODS_COOKED_FOWL);
+        tag(CoreTags.Items.FOODS_COOKED_RABBIT).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_RABBIT).key());
+        tag(CoreTags.Items.FOODS_COOKED_RED_MEAT).replace()
+                .addTag(CoreTags.Items.FOODS_COOKED_MUTTON)
+                .addTag(CoreTags.Items.FOODS_COOKED_PORK)
+                .addTag(CoreTags.Items.FOODS_COOKED_BEEF)
+                .add(TFCItems.FOOD.get(Food.COOKED_HORSE_MEAT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_BEAR).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_VENISON).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_WOLF).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_HYENA).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CHEVON).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_GRAN_FELINE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TURTLE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_ARMADILLO).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CAMELIDAE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_BISON).key());
+        tag(CoreTags.Items.FOODS_COOKED_BEEF).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_BEEF).key())
+                .add(getKey(ModItems.BEEF_PATTY.get()));
+        tag(CoreTags.Items.FOODS_COOKED_PORK).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_PORK).key())
+                .add(FLItems.FOODS.get(FLFood.COOKED_BACON).key())
+                .add(getKey(ModItems.COOKED_BACON.get()));
+        tag(CoreTags.Items.FOODS_COOKED_MUTTON).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_MUTTON).key())
+                .add(getKey(ModItems.COOKED_MUTTON_CHOPS.get()));
+        tag(CoreTags.Items.FOODS_COOKED_FOWL).replace()
+                .addTag(CoreTags.Items.FOODS_COOKED_CHICKEN)
+                .add(TFCItems.FOOD.get(Food.COOKED_PHEASANT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TURKEY).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_DUCK).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_GROUSE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_PEAFOWL).key());
+        tag(CoreTags.Items.FOODS_COOKED_CHICKEN).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_CHICKEN).key())
+                .add(getKey(ModItems.COOKED_CHICKEN_CUTS.get()));
+        tag(CoreTags.Items.FOODS_COOKED_FISH).replace()
+                .addTag(CoreTags.Items.FOODS_COOKED_COD)
+                .addTag(CoreTags.Items.FOODS_COOKED_SALMON)
+                .add(TFCItems.FOOD.get(Food.COOKED_BLUEGILL).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CRAPPIE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_LAKE_TROUT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_LARGEMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SMALLMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TROPICAL_FISH).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SHELLFISH).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_ARCTIC_CHAR).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_BURBOT).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_MUKSUN).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_NORTHERN_PIKE).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_RED_PIRANHA).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_SPOTTED_GUDGEON).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_PACU).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_TILAPIA).key())
+                .add(TFCItems.FOOD.get(Food.COOKED_PEACOCK_BASS).key())
+                .add(getKey(ModItems.COOKED_COD_SLICE.get()))
+                .add(getKey(ModItems.COOKED_SALMON_SLICE.get()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI.get()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI_SLICE.get()));
+        tag(CoreTags.Items.FOODS_COOKED_COD).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_COD).key());
+        tag(CoreTags.Items.FOODS_COOKED_SALMON).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_SALMON).key());
+        tag(CoreTags.Items.FOODS_COOKED_SQUID).replace()
+                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
+                .add(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI_SLICE.getKey());
+        //endregion
+
+        //region Raw Meats
+        tag(CoreTags.Items.FOODS_RAW_MEAT)
+                .addTag(CoreTags.Items.FOODS_RAW_RED_MEAT)
+                .addTag(CoreTags.Items.FOODS_RAW_FOWL)
+                .remove(getKey(Items.BEEF))
+                .remove(getKey(Items.CHICKEN))
+                .remove(getKey(Items.MUTTON))
+                .remove(getKey(Items.PORKCHOP))
+                .remove(getKey(Items.RABBIT));
+        tag(CoreTags.Items.FOODS_RAW_RABBIT).replace()
+                .add(TFCItems.FOOD.get(Food.RABBIT).key());
+        tag(CoreTags.Items.FOODS_RAW_RED_MEAT).replace()
+                .addTag(CoreTags.Items.FOODS_RAW_MUTTON)
+                .addTag(CoreTags.Items.FOODS_RAW_PORK)
+                .addTag(CoreTags.Items.FOODS_RAW_BEEF)
+                .add(TFCItems.FOOD.get(Food.HORSE_MEAT).key())
+                .add(TFCItems.FOOD.get(Food.BEAR).key())
+                .add(TFCItems.FOOD.get(Food.VENISON).key())
+                .add(TFCItems.FOOD.get(Food.WOLF).key())
+                .add(TFCItems.FOOD.get(Food.HYENA).key())
+                .add(TFCItems.FOOD.get(Food.CHEVON).key())
+                .add(TFCItems.FOOD.get(Food.GRAN_FELINE).key())
+                .add(TFCItems.FOOD.get(Food.TURTLE).key())
+                .add(TFCItems.FOOD.get(Food.ARMADILLO).key())
+                .add(TFCItems.FOOD.get(Food.CAMELIDAE).key())
+                .add(TFCItems.FOOD.get(Food.BISON).key());
+        tag(CoreTags.Items.FOODS_RAW_BEEF).replace()
+                .add(TFCItems.FOOD.get(Food.BEEF).key())
+                .add(getKey(ModItems.MINCED_BEEF.get()));
+        tag(CoreTags.Items.FOODS_RAW_PORK).replace()
+                .add(TFCItems.FOOD.get(Food.PORK).key())
+                .add(FLItems.FOODS.get(FLFood.BACON).key())
+                .add(getKey(ModItems.BACON.get()));
+        tag(CoreTags.Items.FOODS_RAW_MUTTON).replace()
+                .add(TFCItems.FOOD.get(Food.MUTTON).key())
+                .add(getKey(ModItems.MUTTON_CHOPS.get()));
+        tag(CoreTags.Items.FOODS_RAW_FOWL).replace()
+                .addTag(CoreTags.Items.FOODS_CHICKEN)
+                .add(TFCItems.FOOD.get(Food.PHEASANT).key())
+                .add(TFCItems.FOOD.get(Food.TURKEY).key())
+                .add(TFCItems.FOOD.get(Food.DUCK).key())
+                .add(TFCItems.FOOD.get(Food.GROUSE).key())
+                .add(TFCItems.FOOD.get(Food.PEAFOWL).key());
+        tag(CoreTags.Items.FOODS_RAW_CHICKEN).replace()
+                .add(TFCItems.FOOD.get(Food.CHICKEN).key())
+                .add(getKey(ModItems.CHICKEN_CUTS.get()));
+        tag(CoreTags.Items.FOODS_RAW_FISH).replace()
+                .addTag(CoreTags.Items.FOODS_COD)
+                .addTag(CoreTags.Items.FOODS_SALMON)
+                .add(TFCItems.FOOD.get(Food.BLUEGILL).key())
+                .add(TFCItems.FOOD.get(Food.CRAPPIE).key())
+                .add(TFCItems.FOOD.get(Food.LAKE_TROUT).key())
+                .add(TFCItems.FOOD.get(Food.LARGEMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.SMALLMOUTH_BASS).key())
+                .add(TFCItems.FOOD.get(Food.TROPICAL_FISH).key())
+                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
+                .add(TFCItems.FOOD.get(Food.SHELLFISH).key())
+                .add(TFCItems.FOOD.get(Food.ARCTIC_CHAR).key())
+                .add(TFCItems.FOOD.get(Food.BURBOT).key())
+                .add(TFCItems.FOOD.get(Food.MUKSUN).key())
+                .add(TFCItems.FOOD.get(Food.NORTHERN_PIKE).key())
+                .add(TFCItems.FOOD.get(Food.RED_PIRANHA).key())
+                .add(TFCItems.FOOD.get(Food.SPOTTED_GUDGEON).key())
+                .add(TFCItems.FOOD.get(Food.PACU).key())
+                .add(TFCItems.FOOD.get(Food.TILAPIA).key())
+                .add(TFCItems.FOOD.get(Food.PEACOCK_BASS).key())
+                .add(getKey(ModItems.COD_SLICE.get()))
+                .add(getKey(ModItems.SALMON_SLICE.get()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI.get()))
+                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.get()))
+                .add(SpectrumItems.KOI.getKey())
+                .add(SpectrumItems.CRAWFISH.getKey());
+        tag(CoreTags.Items.FOODS_RAW_COD).replace()
+                .add(TFCItems.FOOD.get(Food.COD).key());
+        tag(CoreTags.Items.FOODS_RAW_SALMON).replace()
+                .add(TFCItems.FOOD.get(Food.SALMON).key());
+        tag(CoreTags.Items.FOODS_RAW_SQUID).replace()
+                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.getKey());
+        //endregion
     }
 
     private void generateMisc()

@@ -1,6 +1,5 @@
 {
-  "remove": [
+  "values": [
     "tfc:powder/sulfur"
-  ],
-  "values": []
+  ]
 }

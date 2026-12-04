@@ -35,7 +35,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:air"
+          "name": "rusticdelight:coffee_beans"
         }
       ],
       "rolls": 1.0

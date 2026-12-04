@@ -1,0 +1,28 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cooked_cod",
+    "#c:foods/cooked_salmon",
+    "tfc:food/cooked_bluegill",
+    "tfc:food/cooked_crappie",
+    "tfc:food/cooked_lake_trout",
+    "tfc:food/cooked_largemouth_bass",
+    "tfc:food/cooked_smallmouth_bass",
+    "tfc:food/cooked_tropical_fish",
+    "tfc:food/cooked_calamari",
+    "tfc:food/cooked_shellfish",
+    "tfc:food/cooked_arctic_char",
+    "tfc:food/cooked_burbot",
+    "tfc:food/cooked_muksun",
+    "tfc:food/cooked_northern_pike",
+    "tfc:food/cooked_red_piranha",
+    "tfc:food/cooked_spotted_gudgeon",
+    "tfc:food/cooked_pacu",
+    "tfc:food/cooked_tilapia",
+    "tfc:food/cooked_peacock_bass",
+    "farmersdelight:cooked_cod_slice",
+    "farmersdelight:cooked_salmon_slice",
+    "rusticdelight:cooked_calamari",
+    "rusticdelight:cooked_calamari_slice"
+  ]
+}

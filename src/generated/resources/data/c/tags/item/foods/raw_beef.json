@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/beef",
+    "farmersdelight:minced_beef"
+  ]
+}

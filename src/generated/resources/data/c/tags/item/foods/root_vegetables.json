@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:foods/vegetable/potato",
+    "#c:foods/vegetable/tomato",
+    "#c:foods/vegetable/carrot",
+    "#c:foods/vegetable/onion",
+    "#c:foods/vegetable/beetroot",
+    "tfc:food/cattail_root",
+    "tfc:food/taro_root"
+  ]
+}

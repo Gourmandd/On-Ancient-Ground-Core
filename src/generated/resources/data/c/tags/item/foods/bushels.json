@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/wheat",
+    "tfc:food/oat",
+    "tfc:food/rye",
+    "tfc:food/rice",
+    "tfc:food/barley",
+    "tfc:food/maize",
+    "spectrum:amaranth_bushel"
+  ]
+}

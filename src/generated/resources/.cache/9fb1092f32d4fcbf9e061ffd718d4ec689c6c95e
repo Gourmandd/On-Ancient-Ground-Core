@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T17:57:10.054108546	Recipes
+// 1.21.1	2026-12-04T11:07:52.302828449	Recipes
 74d08b4749e380fba2d005605c7ebb389e1b8576 data/modpack/recipe/alloy/aluminium_bronze.json
 2b8aaefb8411d25fa8d2563ddf617af092decbd1 data/modpack/recipe/alloy/cast_iron_alloy.json
 ce75347b3aeb00333930a53c795d09ba5de88583 data/modpack/recipe/alloy/electrum.json
@@ -1847,8 +1847,8 @@ c424c6b838b0b1e82552c7c18e4a78c496eef7ba data/modpack/recipe/pot/soup/mushroom_s
 efc0989264048d9c0816920f194c3587b633577c data/modpack/recipe/pot/soup/okroshka.json
 0c09f1d1264b5fdfec2b874dc2d525f7360debdd data/modpack/recipe/pot/soup/porridge.json
 e5517de1bad3fa55a87b3de8a0bcc9a1cfb87ecd data/modpack/recipe/pot/soup/poultry_soup.json
-9c012f5fdb44cfb6181c6cd9b0a6c2025a92fd46 data/modpack/recipe/pot/soup/pumpkin_soup.json
-8ff6da06d6805a40d892216173aee14fc70fbc03 data/modpack/recipe/pot/soup/pumpkin_soup_cream.json
+fd39a38e9979a48480ae959383f01ac6d1bee570 data/modpack/recipe/pot/soup/pumpkin_soup.json
+0b7fc4b444eec6ff1db4015dd0ef981080d8f03c data/modpack/recipe/pot/soup/pumpkin_soup_cream.json
 9228983765c718cf2effd18b3bb54e237495ca14 data/modpack/recipe/pot/soup/rice_pudding.json
 ca75d55a94a5aa87788898e319e6050031afc7f6 data/modpack/recipe/pot/soup/scalded_milk.json
 8dccb61c6b5f207358b2fd282179ade11fee621f data/modpack/recipe/pot/soup/seaweed_soup.json

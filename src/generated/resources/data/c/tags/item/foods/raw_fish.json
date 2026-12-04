@@ -1,0 +1,30 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cod",
+    "#c:foods/salmon",
+    "tfc:food/bluegill",
+    "tfc:food/crappie",
+    "tfc:food/lake_trout",
+    "tfc:food/largemouth_bass",
+    "tfc:food/smallmouth_bass",
+    "tfc:food/tropical_fish",
+    "tfc:food/calamari",
+    "tfc:food/shellfish",
+    "tfc:food/arctic_char",
+    "tfc:food/burbot",
+    "tfc:food/muksun",
+    "tfc:food/northern_pike",
+    "tfc:food/red_piranha",
+    "tfc:food/spotted_gudgeon",
+    "tfc:food/pacu",
+    "tfc:food/tilapia",
+    "tfc:food/peacock_bass",
+    "farmersdelight:cod_slice",
+    "farmersdelight:salmon_slice",
+    "rusticdelight:calamari",
+    "rusticdelight:calamari_slice",
+    "spectrum:koi",
+    "spectrum:crawfish"
+  ]
+}

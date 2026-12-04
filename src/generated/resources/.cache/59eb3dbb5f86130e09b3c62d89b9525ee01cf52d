@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-22T11:08:17.099731893	Loot Tables
+// 1.21.1	2026-12-04T11:07:52.284704432	Loot Tables
 441a94935e7e8765627a73ade98cee060c624630 data/modpack/loot_table/blocks/anthracite.json
 4cb1ae8fe6f266d6a2c8fac66239a72751125613 data/modpack/loot_table/blocks/bauxite.json
 95c0e086c5a4357897fedaa782ec09fcb40ce68a data/modpack/loot_table/blocks/ceramic/bricks/earthenware.json
@@ -31,13 +31,13 @@ b034554edf9f2bc7c382719d4f3d0853d4e2b7b8 data/modpack/loot_table/blocks/ceramic/
 fbb2786993a2cf8ec5ae1f87a0ae658fd7e895a3 data/modpack/loot_table/blocks/ceramic/large_vessel/yellowware.json
 ce891222ec5377012067c0dde5748f19aa7815be data/modpack/loot_table/blocks/ceramic/large_vessel/yixing.json
 42e110bf604b9132e4fc4a58f42a8229b080bf02 data/modpack/loot_table/blocks/crop/amaranth.json
-31047b9922b12c6d981fc07f6022da30f382aacb data/modpack/loot_table/blocks/crop/coffee.json
-fae2013bf934f04ea037a03788c27766ed190fec data/modpack/loot_table/blocks/crop/cotton.json
+035825c6fa5202f474e4d75bf8530d94c745c27f data/modpack/loot_table/blocks/crop/coffee.json
+3103d63075c7a25b3d50534c832712d4d37d161b data/modpack/loot_table/blocks/crop/cotton.json
 79a2ab5c185033998bff8c272cea15b66a61ccca data/modpack/loot_table/blocks/crop/glistering_melon.json
 acf2eb9d9f2f5a0bd14699c7a0a8c4d6bef57a35 data/modpack/loot_table/blocks/crop/wart.json
 c7b6aec1833edd9fee384502a15e7bc8f98c63e6 data/modpack/loot_table/blocks/dead_crop/amaranth.json
-823e6ea42e391b8c96c99f89f72e137e1e96c7ca data/modpack/loot_table/blocks/dead_crop/coffee.json
-5d2b778a8b3311113dac08b7775e8b6580d90094 data/modpack/loot_table/blocks/dead_crop/cotton.json
+bcccc4e8ef32ad9934578588a7aadafb08a8713b data/modpack/loot_table/blocks/dead_crop/coffee.json
+d1bcafb5329b9933fdd4e43719390beefcbebaa6 data/modpack/loot_table/blocks/dead_crop/cotton.json
 d62567f6525811953d87cb9ec3815cbee90cb7eb data/modpack/loot_table/blocks/dead_crop/glistering_melon.json
 ad64c04081e83055d55f12d7fc48111d1da07f33 data/modpack/loot_table/blocks/dead_crop/wart.json
 4343dad0c715883e8883ed9ff5cde77b3815ebcc data/modpack/loot_table/blocks/deposit/cassiterite/argillite.json
@@ -1681,8 +1681,8 @@ ab271c78e1b50f762df9283af72785fd54d1fb13 data/modpack/loot_table/blocks/rock/spi
 3fa54a84ff378189ca685210ac935d3688adedbd data/modpack/loot_table/blocks/rock/spike/suevite.json
 f45973b8c598eec8fe0153589ac0f965f57a7e04 data/modpack/loot_table/blocks/rock/spike/travertine.json
 4f7d5e4b8608973d8c106197d01467ad06f0e32c data/modpack/loot_table/blocks/wild_crop/amaranth.json
-65c06711bb9e6331de315c8508c3d61e19c237b9 data/modpack/loot_table/blocks/wild_crop/coffee.json
-a27121b3f2f4af14e424f8d73a35e27bc81fbfc5 data/modpack/loot_table/blocks/wild_crop/cotton.json
+8960d6d11cbafa98fa498a442e501b6c33daac7f data/modpack/loot_table/blocks/wild_crop/coffee.json
+44b3fa18bfc07cd41358f9b8e950612ba9186c66 data/modpack/loot_table/blocks/wild_crop/cotton.json
 bfb05a0351a0abe4951b2576d84685fc28b2cc44 data/modpack/loot_table/blocks/wild_crop/glistering_melon.json
 2ff0c8334ff9a0c1c38e6c45e0a9e6669d39b3be data/modpack/loot_table/blocks/wild_crop/wart.json
 d560bb0241e06822b32b8058885be41b900c39dd data/modpack/loot_table/blocks/wood/barrel/black.json

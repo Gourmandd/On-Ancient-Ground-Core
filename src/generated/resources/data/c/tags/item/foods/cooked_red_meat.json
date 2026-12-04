@@ -1,0 +1,19 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cooked_mutton",
+    "#c:foods/cooked_pork",
+    "#c:foods/cooked_beef",
+    "tfc:food/cooked_horse_meat",
+    "tfc:food/cooked_bear",
+    "tfc:food/cooked_venison",
+    "tfc:food/cooked_wolf",
+    "tfc:food/cooked_hyena",
+    "tfc:food/cooked_chevon",
+    "tfc:food/cooked_gran_feline",
+    "tfc:food/cooked_turtle",
+    "tfc:food/cooked_armadillo",
+    "tfc:food/cooked_camelidae",
+    "tfc:food/cooked_bison"
+  ]
+}

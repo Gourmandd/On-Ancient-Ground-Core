@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/dried_kelp",
+    "tfc:groundcover/seaweed"
+  ]
+}

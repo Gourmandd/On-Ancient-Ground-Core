@@ -1,0 +1,10 @@
+{
+  "remove": [
+    "minecraft:chicken",
+    "farmersdelight:wheat_dough"
+  ],
+  "values": [
+    "#c:foods/raw_fowl",
+    "#c:foods/dough"
+  ]
+}

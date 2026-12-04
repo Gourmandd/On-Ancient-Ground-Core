@@ -1,0 +1,12 @@
+{
+  "remove": [
+    "minecraft:melon_slice",
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "create:honeyed_apple"
+  ],
+  "values": []
+}

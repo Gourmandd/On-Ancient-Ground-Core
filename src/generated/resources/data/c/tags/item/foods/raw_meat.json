@@ -1,0 +1,13 @@
+{
+  "remove": [
+    "minecraft:beef",
+    "minecraft:chicken",
+    "minecraft:mutton",
+    "minecraft:porkchop",
+    "minecraft:rabbit"
+  ],
+  "values": [
+    "#c:foods/raw_red_meat",
+    "#c:foods/raw_fowl"
+  ]
+}

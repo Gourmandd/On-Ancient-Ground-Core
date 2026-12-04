@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "minecraft:cookie"
+  ],
+  "values": [
+    "spectrum:myceylon_cookie"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cooked_squid",
+    "#c:foods/raw_squid"
+  ]
+}

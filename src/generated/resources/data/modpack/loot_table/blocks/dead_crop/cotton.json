@@ -23,7 +23,7 @@
                   }
                 }
               ],
-              "name": "minecraft:air"
+              "name": "rusticdelight:cotton_boll"
             },
             {
               "type": "minecraft:item",
@@ -47,7 +47,7 @@
                   "function": "minecraft:set_count"
                 }
               ],
-              "name": "minecraft:air"
+              "name": "rusticdelight:cotton_boll"
             }
           ]
         }

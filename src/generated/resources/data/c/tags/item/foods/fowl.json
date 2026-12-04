@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cooked_fowl",
+    "#c:foods/raw_fowl"
+  ]
+}

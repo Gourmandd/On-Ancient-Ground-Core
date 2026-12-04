@@ -157,29 +157,29 @@ public class CauponaData
         private static class Ingredients
         {
             public static Ingredient BREAD = notRotten(Ingredient.of(Tags.Items.FOODS_BREAD));
-            public static Ingredient VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FULL_VEGETABLES));
-            public static Ingredient ROOT_VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.ROOT_VEGETABLES));
+            public static Ingredient VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_FULL_VEGETABLES));
+            public static Ingredient ROOT_VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_ROOT_VEGETABLES));
             public static Ingredient CRUSTACEANS = notRotten(Ingredient.of(CPTags.Items.CRUSTACEANS));
             public static Ingredient BEET = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.BEET)));
-            public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.RICE));
-            public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.RED_MEAT));
-            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.EDIBLE_MUSHROOMS));
+            public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.FOODS_RICE));
+            public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_RED_MEAT));
+            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS));
             public static Ingredient EGG = notRotten(Ingredient.of(Items.EGG));
             public static Ingredient SWEETENERS = notRotten(Ingredient.of(TFCTags.Items.SWEETENERS));
-            public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FISH));
-            public static Ingredient FOWL = notRotten(Ingredient.of(CoreTags.Items.FOWL));
-            public static Ingredient BEEF = notRotten(Ingredient.of(CoreTags.Items.BEEF));
-            public static Ingredient FLOUR = notRotten(Ingredient.of(CoreTags.Items.FLOUR));
+            public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FOODS_FISH));
+            public static Ingredient FOWL = notRotten(Ingredient.of(CoreTags.Items.FOODS_FOWL));
+            public static Ingredient BEEF = notRotten(Ingredient.of(CoreTags.Items.FOODS_BEEF));
+            public static Ingredient FLOUR = notRotten(Ingredient.of(CoreTags.Items.FOODS_FLOUR));
             public static Ingredient FRUIT = notRotten(Ingredient.of(Tags.Items.FOODS_FRUIT));
-            public static Ingredient PUMPKIN = notRotten(Ingredient.of(CoreTags.Items.PUMPKIN));
-            public static Ingredient GRAIN = notRotten(Ingredient.of(CoreTags.Items.GRAIN));
+            public static Ingredient PUMPKIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_PUMPKIN));
+            public static Ingredient GRAIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_GRAIN));
             public static Ingredient WALNUT = notRotten(Ingredient.of(References.Items.WALNUT.value()));
             public static Ingredient WOLFBERRIES = notRotten(Ingredient.of(References.Items.WOLFBERRIES.value()));
             public static Ingredient ICE_SHAVINGS = Ingredient.of(FLItems.ICE_SHAVINGS);
-            public static Ingredient SEAWEED = Ingredient.of(CoreTags.Items.SEAWEED);
+            public static Ingredient SEAWEED = Ingredient.of(CoreTags.Items.FOODS_SEAWEED);
             public static Ingredient SAVOURY_SPICES = notRotten(Ingredient.of(CoreTags.Items.SAVOURY_SPICES));
             public static Ingredient SALT = Ingredient.of(TFCItems.POWDERS.get(Powder.SALT));
-            public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.MEATS));
+            public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_MEATS));
 
             private static Ingredient notRotten(Ingredient ingredient)
             {

@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/pork",
+    "firmalife:food/bacon",
+    "farmersdelight:bacon"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/mutton",
+    "farmersdelight:mutton_chops"
+  ]
+}

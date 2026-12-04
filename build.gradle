@@ -217,6 +217,7 @@ dependencies {
     implementation "curse.maven:farmers-delight-398521:8765184"
     implementation "curse.maven:survivors-abilities-1354890:8577849"
     implementation "curse.maven:survivors-delight-1332913:8689934"
+    implementation "curse.maven:rustic-delight-1106612:8100378"
 
     // Create Big Cannons
     implementation "curse.maven:create-big-cannons-646668:8303106"
