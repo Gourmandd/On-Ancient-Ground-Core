@@ -443,6 +443,8 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
                 addItem(() -> CoreItems.GEMSTONE_ITEMS.get(gemType).get(itemType).get(), getName(gemType) + " " + getName(itemType));
             }
         }
+
+        add(CoreFluids.GARUM.type().get().getDescriptionId(), "Garum");
     }
 
     // region Methods

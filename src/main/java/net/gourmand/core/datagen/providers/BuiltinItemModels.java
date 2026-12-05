@@ -417,6 +417,7 @@ public class BuiltinItemModels extends ItemModelProvider
         CoreItems.COLORED_GLASS_FLUID_BUCKETS.forEach((metal, holder) -> simpleBucket(holder));
 
         simpleBucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET);
+        simpleBucket(CoreItems.GARUM_FLUID_BUCKET);
     }
 
     //region methods

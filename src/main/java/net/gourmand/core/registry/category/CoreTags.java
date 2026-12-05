@@ -1,5 +1,6 @@
 package net.gourmand.core.registry.category;
 
+import com.teammoeg.caupona.CPMain;
 import de.dafuqs.spectrum.SpectrumCommon;
 import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.util.Helpers;
@@ -22,13 +23,26 @@ public class CoreTags
 {
     public static class Fluids
     {
-        public static final TagKey<Fluid> GLASS_MOLD_ACCEPTABLE = createFluidTag("molten_glass");
-        public static final TagKey<Fluid> WROUGHT_IRON_BUCKET_ACCEPTABLE = createFluidTag("usable_in_wrought_iron_bucket");
-        public static final TagKey<Fluid> FIRE_TOOL_MOLD_ACCEPTABLE = createFluidTag("usable_in_fire_tool_mold");
+        public static final TagKey<Fluid> GLASS_MOLD_ACCEPTABLE = createFluidTag(AncientGroundCore.MOD_ID, "molten_glass");
+        public static final TagKey<Fluid> WROUGHT_IRON_BUCKET_ACCEPTABLE = createFluidTag(AncientGroundCore.MOD_ID, "usable_in_wrought_iron_bucket");
+        public static final TagKey<Fluid> FIRE_TOOL_MOLD_ACCEPTABLE = createFluidTag(AncientGroundCore.MOD_ID, "usable_in_fire_tool_mold");
+        public static final TagKey<Fluid> ALCOHOLS = createFluidTag("alcohols");
+        public static final TagKey<Fluid> COOKING_OILS = createFluidTag("cooking_oils");
+        public static final TagKey<Fluid> MILKS = createFluidTag("milks");
+        public static final TagKey<Fluid> MOLTEN_BRONZE = createFluidTag("molten_bronze");
+        public static final TagKey<Fluid> MOLTEN_CAST_IRON = createFluidTag("molten_cast_iron");
+        public static final TagKey<Fluid> MOLTEN_STEEL = createFluidTag("molten_steel");
 
-        private static TagKey<Fluid> createFluidTag(String name)
+        public static final TagKey<Fluid> CAUPONA_STEWS = createFluidTag(CPMain.MODID, "stews");
+
+        private static TagKey<Fluid> createFluidTag(String path)
         {
-            return TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, name));
+            return TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", path));
+        }
+
+        private static TagKey<Fluid> createFluidTag(String name, String path)
+        {
+            return TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(name, path));
         }
     }
 

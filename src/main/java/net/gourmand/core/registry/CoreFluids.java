@@ -62,11 +62,24 @@ public class CoreFluids
                 .block(CoreBlocks.CLEAR_GLASS_FLUID)
                 .bucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET)
                 .explosionResistance(100),
-            lavaLike()
-                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass.clear")
-                    .rarity(Rarity.COMMON),
+                lavaLike()
+                .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass.clear")
+                .rarity(Rarity.COMMON),
         MoltenFluid.Source::new,
         MoltenFluid.Flowing::new
+    );
+
+    public static final FluidHolder<BaseFlowingFluid> GARUM = register(
+            "garum" ,
+            properties -> properties
+                    .block(CoreBlocks.GARUM_FLUID)
+                    .bucket(CoreItems.GARUM_FLUID_BUCKET)
+                    .explosionResistance(100),
+                    waterLike()
+                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".garum")
+                    .rarity(Rarity.COMMON),
+            MoltenFluid.Source::new,
+            MoltenFluid.Flowing::new
     );
 
     private static FluidType.Properties lavaLike()

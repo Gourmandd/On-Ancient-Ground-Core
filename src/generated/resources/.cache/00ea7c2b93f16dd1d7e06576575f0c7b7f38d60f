@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-24T09:44:54.118528735	Item Models: modpack
+// 1.21.1	2026-12-04T20:31:09.332112028	Item Models: modpack
 bd00db70bf08a3a52c0dd0fba39fc5ac210f13b5 assets/modpack/models/block/ceramic/earthenware/jug.json
 5f78b6d6705d56f37fc6437334eea83c67333b6e assets/modpack/models/block/ceramic/earthenware/unfired_jug.json
 95ad64be1ff9a8301e279d5ae5e885ecddf13ab5 assets/modpack/models/block/ceramic/earthenware/unfired_vessel.json
@@ -39,6 +39,7 @@ d9c7f45c63c1d332eb0e05f48a8ec070fe1bc610 assets/modpack/models/item/brick/sandst
 0de7ea7b88d8b5d9c30533d2ba38279003d8610d assets/modpack/models/item/brick/soapstone.json
 499fc3ba74016796b314ff662c9cc7fccee95ddf assets/modpack/models/item/brick/suevite.json
 75bfe7b7ddc30afbf4383ca521f4e1ba4f59445e assets/modpack/models/item/brick/travertine.json
+a5cc66da58d275a23b30409f59d94aa4c1bd9422 assets/modpack/models/item/bucket/garum.json
 5e1241b82da07ca3c27ab289244d3c7951556ee8 assets/modpack/models/item/bucket/glass/black.json
 358c1c48cc16b5053849272a1adcb147ec3c2014 assets/modpack/models/item/bucket/glass/blue.json
 c090aa9456af667149ecd62bc02db04ffe186b03 assets/modpack/models/item/bucket/glass/brown.json

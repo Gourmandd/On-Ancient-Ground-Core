@@ -1,4 +1,15 @@
-// 1.21.1	2026-11-19T21:10:56.077357959	Tags for minecraft:fluid mod id modpack
+// 1.21.1	2026-12-05T10:23:21.060998636	Tags for minecraft:fluid mod id modpack
+9f70505c542bc0188b6c0e21f1152c8ff388738b data/c/tags/fluid/alcohols.json
+f8d13d60e26c9bc7fb6f68d3820fa164869fbdc6 data/c/tags/fluid/cooking_oils.json
+b04d9354754b806010c2aec816c1620a79126850 data/c/tags/fluid/milks.json
+e1ee185e00ba2044a524ad8997bd980e16441b68 data/c/tags/fluid/molten_bronze.json
+1016385dadd60946c57c0ced74a272acf241dc80 data/c/tags/fluid/molten_cast_iron.json
+00bbc6556f23d562e65c14591521812ecbfe8567 data/c/tags/fluid/molten_steel.json
 0f657e24f802ae56aea7c38368e6382b5321bf67 data/modpack/tags/fluid/molten_glass.json
 cd0cebb5e96ccee6fd1594f9033aa27a75be1639 data/modpack/tags/fluid/usable_in_fire_tool_mold.json
+48d297b7a7efc7ee051cbfb56e606c895af0b5c9 data/modpack/tags/fluid/usable_in_wrought_iron_bucket.json
+fb7ee14f44679a45115cba7b6fbd1c74b7af6a2f data/tfc/tags/fluid/drinkables.json
+85f079912f5e9e6f9861c45f893a1284d0895d47 data/tfc/tags/fluid/ingredients.json
 962f8b1a80c6995580b0aaea2371ea06bf058d1b data/tfc/tags/fluid/molten_metals.json
+c413aeb45f25dbde9a5e733eaef24b50879a2e66 data/tfc/tags/fluid/usable_in_blue_steel_bucket.json
+c413aeb45f25dbde9a5e733eaef24b50879a2e66 data/tfc/tags/fluid/usable_in_red_steel_bucket.json

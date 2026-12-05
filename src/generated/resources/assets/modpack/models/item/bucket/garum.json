@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "modpack:garum",
+  "loader": "neoforge:fluid_container"
+}

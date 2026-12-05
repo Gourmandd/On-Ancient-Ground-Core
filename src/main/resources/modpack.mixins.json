@@ -17,6 +17,7 @@
     "tfc.CharcoalForgeBlockEntityMixin",
     "tfc.CrucibleBlockEntityMixin",
     "tfc.FireBoxBlockEntityMixin",
+    "tfc.FluidHelpersMixin",
     "tfc.SwitchInventoryTabPacketMixin"
   ],
   "client": [

@@ -49,13 +49,11 @@ import java.util.Locale;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-import static net.dries007.tfc.client.ClientEventHandler.MOLTEN_FLOW;
-import static net.dries007.tfc.client.ClientEventHandler.MOLTEN_STILL;
+import static net.dries007.tfc.client.ClientEventHandler.*;
 import static net.dries007.tfc.common.blocks.wood.Wood.BlockType.*;
 
 public class ClientEventHandler
 {
-
     private static final ResourceLocation SEALED = Helpers.identifier("sealed");
 
     public static void init(IEventBus modEventBus, ModContainer modContainer)
@@ -80,12 +78,14 @@ public class ClientEventHandler
         });
 
         CoreFluids.COLORED_GLASS.forEach((color, holder) ->
-        {
-            event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | color.getTextureDiffuseColor(), MOLTEN_STILL, MOLTEN_FLOW, null, null), holder.getType());
-        });
+            {
+                event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | color.getTextureDiffuseColor(), MOLTEN_STILL, MOLTEN_FLOW, null, null), holder.getType());
+            }
+        );
 
         // clear glass
         event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | 0xD4FBFB, MOLTEN_STILL, MOLTEN_FLOW, null, null), CoreFluids.CLEAR_GLASS.getType());
+        event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | 0x321C0B, WATER_STILL, WATER_FLOW, null, null), CoreFluids.GARUM.getType());
     }
 
     private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
@@ -270,6 +270,7 @@ public class ClientEventHandler
         });
 
         event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.CLEAR_GLASS.getSource().getBucket());
+        event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.GARUM.getSource().getBucket());
     }
 
     public static void registerSpecialModels(ModelEvent.RegisterAdditional event)
