@@ -25,6 +25,7 @@ public class FluidHelpersMixin
     Most people are out enjoying this December time of year with family, or have exams.
     A fix in the base mod can wait till someone's around to review it.
      */
+    //TODO: Remove this, when the time comes. It shouldn't conflict and crash, but can't be sure.
     @Inject(
             method = "emptyFluidFrom(Lnet/neoforged/neoforge/fluids/capability/IFluidHandler;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/BlockHitResult;Z)Z",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FlowingFluid;getFlowing(IZ)Lnet/minecraft/world/level/material/FluidState;"),
