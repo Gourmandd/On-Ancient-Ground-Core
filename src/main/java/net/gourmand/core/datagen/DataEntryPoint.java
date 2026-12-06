@@ -52,6 +52,7 @@ public final class DataEntryPoint
 
         add(event, new BuiltinClimateRanges(output, lookup));
         add(event, new BuiltinDepositData(output, lookup));
+        add(event, new BuiltinFoodData(output, lookup));
         add(event, new BuiltinBlockTags(event, lookup));
         add(event, new BuiltinFluidTags(event, lookup));
         add(event, new BuiltinItemTags(event, lookup));

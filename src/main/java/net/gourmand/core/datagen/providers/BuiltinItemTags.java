@@ -909,12 +909,23 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.FOODS_COOKIES)
                 .remove(getKey(Items.COOKIE))
                 .add(SpectrumItems.MYCEYLON_COOKIE.getKey());
-        // tag(CoreTags.Items.FOODS_COOKIE_DOUGH) //TODO: port items to mod
-        // tag(CoreTags.Items.FOODS_CAKE_BASE) //TODO: port items to mod
+        tag(CoreTags.Items.FOODS_COOKIE_DOUGH)
+                .add(CoreItems.FOODS.get(CoreFoods.General.COFFEE_COOKIE_DOUGH).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.CHERRY_BLOSSOM_COOKIE_DOUGH).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.HONEY_COOKIE_DOUGH).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.SWEET_BERRY_COOKIE_DOUGH).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.MYCEYLON_COOKIE_DOUGH).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.SYRUP_COOKIE_DOUGH).getKey());
+        tag(CoreTags.Items.FOODS_CAKE_BASE)
+                .add(CoreItems.FOODS.get(CoreFoods.General.CAKE_BASE).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.CHOCOLATE_CAKE_BASE).getKey())
+                .add(CoreItems.FOODS.get(CoreFoods.General.HONEY_CAKE_BASE).getKey());
         tag(CoreTags.Items.FOODS_DOUGH)
                 .remove(AllItems.DOUGH.getKey())
                 .remove(getKey(ModItems.WHEAT_DOUGH.get()));
-        tag(CoreTags.Items.FOODS_FLOUR).remove(AllItems.WHEAT_FLOUR.getKey()); //TODO: port amaranth flour to mod
+        tag(CoreTags.Items.FOODS_FLOUR)
+                .add(CoreItems.FOODS.get(CoreFoods.General.AMARANTH_FLOUR).getKey())
+                .remove(AllItems.WHEAT_FLOUR.getKey()); //TODO: port amaranth flour to mod
         tag(CoreTags.Items.FOODS_RICE)
                 .add(TFCItems.FOOD.get(Food.RICE_GRAIN).key())
                 .add(TFCItems.FOOD.get(Food.COOKED_RICE).key())
@@ -1124,6 +1135,81 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 .add(TFCItems.FOOD.get(Food.CALAMARI).key())
                 .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.getKey());
         //endregion
+
+        tag(CoreTags.Items.HEATABLE_FOODS)
+                .add(SpectrumItems.LIZARD_MEAT.getKey())
+                .add(TFCItems.FOOD.get(Food.MAIZE).key())
+                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
+                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
+                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key())
+                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.getKey())
+                .addTag(CoreTags.Items.FOODS_COOKIE_DOUGH)
+                .addTag(CoreTags.Items.FOODS_CAKE_BASE);
+        for (CoreFoods.Spectrum foodType : CoreFoods.Spectrum.values())
+        {
+            tag(CoreTags.Items.HEATABLE_FOODS).add(CoreItems.SPECTRUM_FOODS.get(foodType).getKey());
+        }
+
+        tag(CoreTags.Items.BASIC_FOODS)
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SCONE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_LUCKY_ROLL).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_HONEY_PASTRY).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_JARAMEL_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_ASHEN_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_WEEPING_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_WHISPY_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_PUFF_TART).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_JARAMEL_TRIFLE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TRIFLE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MONSTER_TRIFLE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_DEMON_TRIFLE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MYCEYLON_APPLE_PIE).getKey())
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MYCEYLON_PUMPKIN_PIE).getKey())
+                //dynamic foods
+                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_TRIPLE_MEAT_POT_PIE).getKey())
+                .add(SpectrumItems.BODACIOUS_BERRY_BAR.getKey())
+                .add(SpectrumItems.TRIPLE_MEAT_POT_PIE.getKey())
+                .add(SpectrumItems.TRIPLE_MEAT_POT_STEW.getKey())
+                .add(SpectrumItems.DRAGONBONE_BROTH.getKey())
+                .add(SpectrumItems.BAGNUN.getKey())
+                .add(SpectrumItems.BANYASH.getKey())
+                .add(SpectrumItems.BERLINER.getKey())
+                .add(SpectrumItems.CHAUVE_SOURIS_AU_VIN.getKey())
+                .add(SpectrumItems.CRAWFISH_COCKTAIL.getKey())
+                .add(SpectrumItems.FISHCAKE.getKey())
+                .add(SpectrumItems.HARE_ROAST.getKey())
+                .add(SpectrumItems.MEATLOAF.getKey())
+                .add(SpectrumItems.MEATLOAF_SANDWICH.getKey())
+                .add(SpectrumItems.MELLOW_SHALLOT_SOUP.getKey())
+                .add(SpectrumItems.PEACHES_FLAMBE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_ROLL.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_ROLL.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BRAISED_BEEF.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRUIT_BEIGNET.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_SANDWICH.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_GREEN.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_RED.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_YELLOW.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE_SLICE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.CHOCOLATE_COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.DARK_COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.HONEY_COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.MILK_COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_COFFEE.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_MUSHROOMS.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DUMPLINGS.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DOUGH.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CALAMARI.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CHICKEN.getKey())
+                .add(com.phantomwing.rusticdelight.item.ModItems.SPRING_ROLLS.getKey());
     }
 
     private void generateMisc()

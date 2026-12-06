@@ -285,6 +285,8 @@ public class CoreTags
         public static final TagKey<Item> SPICES = tag( "spices");
         public static final TagKey<Item> SAVOURY_SPICES = tag( "savoury_spices");
         public static final TagKey<Item> SWEET_SPICES = tag( "sweet_spices");
+        public static final TagKey<Item> HEATABLE_FOODS = tag(AncientGroundCore.MOD_ID, "heatable_foods");
+        public static final TagKey<Item> BASIC_FOODS = tag(AncientGroundCore.MOD_ID, "basic_foods"); //no nutrient, just an expiration date.
         //endregion
 
         //region Nature

@@ -2,6 +2,8 @@ package net.gourmand.core.datagen;
 
 import net.dries007.tfc.common.fluids.TFCFluids;
 import net.dries007.tfc.common.items.TFCItems;
+import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
+import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
 import net.dries007.tfc.util.Metal;
 import net.dries007.tfc.util.data.FluidHeat;
 import net.gourmand.core.AncientGroundCore;
@@ -25,6 +27,16 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 
 public interface Accessors
 {
+    default Ingredient notRotten(ItemLike input)
+    {
+        return AndIngredient.of(Ingredient.of(input), NotRottenIngredient.INSTANCE);
+    }
+
+    default Ingredient notRotten(Ingredient input)
+    {
+        return AndIngredient.of(input, NotRottenIngredient.INSTANCE);
+    }
+
     default Ingredient ingredientOf(Metal metal, Metal.ItemType type)
     {
         return Ingredient.of(TFCItems.METAL_ITEMS.get(metal).get(type).get());

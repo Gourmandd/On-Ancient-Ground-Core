@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-04T20:31:09.332112028	Item Models: modpack
+// 1.21.1	2026-12-06T11:26:21.017183239	Item Models: modpack
 bd00db70bf08a3a52c0dd0fba39fc5ac210f13b5 assets/modpack/models/block/ceramic/earthenware/jug.json
 5f78b6d6705d56f37fc6437334eea83c67333b6e assets/modpack/models/block/ceramic/earthenware/unfired_jug.json
 95ad64be1ff9a8301e279d5ae5e885ecddf13ab5 assets/modpack/models/block/ceramic/earthenware/unfired_vessel.json
@@ -305,6 +305,36 @@ f69ca702db2b4a312a0a69ceb73c53d0b5a1fa12 assets/modpack/models/item/deposit/nati
 c100fba3f7b346dd786554fe2e314a99533c39a7 assets/modpack/models/item/deposit/native_silver/sandstone.json
 b76294469d8ccbd22d5fc92b5c8d33bed4063457 assets/modpack/models/item/deposit/native_silver/serpentine.json
 5c3653cac8a5167230c46080d8881faadec98fcd assets/modpack/models/item/deposit/native_silver/travertine.json
+e4c928459499e88a895ddc7c782cdbae162e7a44 assets/modpack/models/item/food/amaranth_flour.json
+ed3c99342a24f3a282315d430c782956c72a1078 assets/modpack/models/item/food/brie.json
+1987a45224b005e9420b68a210519d1ee4e1043f assets/modpack/models/item/food/cake_base.json
+83103ccd6e0d13d2fd07136f3ae579da4371d66f assets/modpack/models/item/food/cherry_blossom_cookie_dough.json
+633f5bb490f81df9994729835b58dfcd479b3025 assets/modpack/models/item/food/chocolate_cake_base.json
+d74a905576f9bbb5a0ead8bf1184debeebc5ff31 assets/modpack/models/item/food/coffee_cookie_dough.json
+fd0e2e0dac9255d1efb2e4cd67aa74f628d502ed assets/modpack/models/item/food/honey_cake_base.json
+51043d9e8bf2cec8356dba83b5fea48066b6597f assets/modpack/models/item/food/honey_cookie_dough.json
+2b03473c20d2f4031134aa4b6e38c204d829ce2a assets/modpack/models/item/food/myceylon_cookie_dough.json
+8d7d75661c4e53d5955a1cf130fd50f4add4718c assets/modpack/models/item/food/raw_pasta_dough.json
+4013f446b51110bdaab8eb063eba14d10c44a312 assets/modpack/models/item/food/spectrum/raw_ashen_tart.json
+88e81dca11a2af980a48fac7d6486189b9b3ce8e assets/modpack/models/item/food/spectrum/raw_cream_pastry.json
+1c24c03a6318ece81565194f5a779789f53f7c4f assets/modpack/models/item/food/spectrum/raw_demon_trifle.json
+4c677fdea4403996c24ed0110eb97342afd32843 assets/modpack/models/item/food/spectrum/raw_honey_pastry.json
+eb262b91e23f06b008d23606cfb284441286f13f assets/modpack/models/item/food/spectrum/raw_jaramel_tart.json
+8cf2518dcf5751feb7a86283849ecf11061ca61d assets/modpack/models/item/food/spectrum/raw_jaramel_trifle.json
+e56d8f30c7ab15e46d9f803b140ce23c2bb842f4 assets/modpack/models/item/food/spectrum/raw_lucky_roll.json
+b1949a4f8251366c145c66c12ecd8cc72ff1c92f assets/modpack/models/item/food/spectrum/raw_monster_trifle.json
+35ae265c43ec51f3513007b110eba02542fd95e1 assets/modpack/models/item/food/spectrum/raw_myceylon_apple_pie.json
+728819627b8ed6f576d73ef9b7bc3c695fc88af6 assets/modpack/models/item/food/spectrum/raw_myceylon_pumpkin_pie.json
+a04257f7e54aa12088a5b207324ff01502801134 assets/modpack/models/item/food/spectrum/raw_puff_tart.json
+1e459916267d7d017cf8e3aacae50037dc466d0c assets/modpack/models/item/food/spectrum/raw_rabbit_cream_pie.json
+472a4a7927f59ce3e4521a8134a7b1cd604ca887 assets/modpack/models/item/food/spectrum/raw_salted_jaramel_tart.json
+ff38069ea0b023f5718f76786588b1cc0163dfd2 assets/modpack/models/item/food/spectrum/raw_salted_jaramel_trifle.json
+63210214f280df9ccbfb5c6bdc585b006d9b4e2d assets/modpack/models/item/food/spectrum/raw_scone.json
+74af8aab2725bd0e01c851f21f4c47394cf8e997 assets/modpack/models/item/food/spectrum/raw_triple_meat_pot_pie.json
+6a6b4e284a0895222c783b3447f9101b108d08d0 assets/modpack/models/item/food/spectrum/raw_weeping_tart.json
+22590b19203c14f4255d4ed9afd7f42c7023dd17 assets/modpack/models/item/food/spectrum/raw_whispy_tart.json
+4860753928e5861c7b39938138b000ba643e601c assets/modpack/models/item/food/sweet_berry_cookie_dough.json
+2a06c855ec3c73406a7ec770b6f1e4579787d658 assets/modpack/models/item/food/syrup_cookie_dough.json
 8b796a141a79f48333fd02cb7a1868962c497cf6 assets/modpack/models/item/gemstone/block/aquamarine.json
 77eb55cfc7ddc0484037f7729512879dcf9ea4aa assets/modpack/models/item/gemstone/block/jade.json
 30107ae5b9c4e247c206faef6f64468c1a371690 assets/modpack/models/item/gemstone/block/spinel.json

@@ -418,6 +418,16 @@ public class BuiltinItemModels extends ItemModelProvider
 
         simpleBucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET);
         simpleBucket(CoreItems.GARUM_FLUID_BUCKET);
+
+        for (CoreFoods.General foodType : CoreFoods.General.values())
+        {
+            simpleItem(CoreItems.FOODS.get(foodType).get(), getItemModelLocation(CoreItems.FOODS.get(foodType).getId()));
+        }
+
+        for (CoreFoods.Spectrum foodType : CoreFoods.Spectrum.values())
+        {
+            simpleItem(CoreItems.SPECTRUM_FOODS.get(foodType).get(), getItemModelLocation(CoreItems.SPECTRUM_FOODS.get(foodType).getId()));
+        }
     }
 
     //region methods

@@ -36,6 +36,7 @@ public class CreativeTabs
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CERAMICS = register("ceramics", () -> new ItemStack(CoreItems.CERAMICS.get(CoreClay.YIXING).get(CoreClay.ItemType.VESSEL)), CreativeTabs::fillCeramics);
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> GLASS = register("glass", () -> new ItemStack(CoreBlocks.CLEAR_MOLTEN_GLASS.get()), CreativeTabs::fillGlass);
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MISC = register("misc", () -> new ItemStack(CoreBlocks.PRISMATIC_ICE.get()), CreativeTabs::fillMisc);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOOD = register("food", () -> new ItemStack(CoreItems.FOODS.get(CoreFoods.General.BRIE).get()), CreativeTabs::fillFood);
 
 
     private static void fillNature(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output out)
@@ -327,6 +328,19 @@ public class CreativeTabs
         out.accept(Items.BUNDLE);
         out.accept(CoreBlocks.PRISMATIC_ICE.get());
         out.accept(CoreBlocks.LEAD_BULB_BLOCK.get());
+    }
+
+    private static void fillFood(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output out)
+    {
+        for (CoreFoods.General foodType : CoreFoods.General.values())
+        {
+            out.accept(CoreItems.FOODS.get(foodType).get());
+        }
+
+        for (CoreFoods.Spectrum foodType : CoreFoods.Spectrum.values())
+        {
+            out.accept(CoreItems.SPECTRUM_FOODS.get(foodType).get());
+        }
     }
 
     private static <R extends DeferredHolder<?, ?>, K1, K2> void accept(CreativeModeTab.Output out, Map<K1, Map<K2, R>> map, K1 key1, K2 key2)

@@ -2,5 +2,7 @@
   "remove": [
     "create:wheat_flour"
   ],
-  "values": []
+  "values": [
+    "modpack:food/amaranth_flour"
+  ]
 }

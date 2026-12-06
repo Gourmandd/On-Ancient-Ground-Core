@@ -1,0 +1,6 @@
+{
+  "heat_capacity": 0.5,
+  "ingredient": {
+    "tag": "modpack:heatable_foods"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "dairy": 1.0,
+  "decay_modifier": 1.0,
+  "hunger": 2,
+  "ingredient": {
+    "item": "modpack:food/brie"
+  },
+  "saturation": 1.0
+}

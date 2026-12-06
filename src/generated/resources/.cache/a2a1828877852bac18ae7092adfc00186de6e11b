@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-04T11:46:48.169222377	Tags for minecraft:item mod id modpack
+// 1.21.1	2026-12-06T11:26:21.030714019	Tags for minecraft:item mod id modpack
 e79d1dc58f086360026a90f8a98e3bdcd171aebd data/architects_palette/tags/item/boards.json
 9e83f0786e8e077c097cee5f969229af0d08d900 data/c/tags/item/bricks.json
 200d6c52d8ba9a7a8110a83bc4166e8f659c349c data/c/tags/item/chests/trapped.json
@@ -102,6 +102,7 @@ f76c2dba3fba451a985990302b4584fe775e344a data/c/tags/item/foods/beetroot.json
 b5ee5329267cd8915fddfb06d55fc1efd554dfa2 data/c/tags/item/foods/bread.json
 04bb20ca6b3a31f5db0018d4d257391545820f35 data/c/tags/item/foods/bushels.json
 286244d8ff988bd9a408d846312e857687e3e84b data/c/tags/item/foods/cabbage.json
+18043275215004b60b700087e1430eab53be4eef data/c/tags/item/foods/cake_base.json
 aa2b2323e09eafc75a127cb42d7864ee4556797b data/c/tags/item/foods/carrot.json
 54e18908c573e172ce37393ca5e94698d2a105a2 data/c/tags/item/foods/chicken.json
 5e689187acc5b88bd69d31a17e264e2066f0200c data/c/tags/item/foods/cod.json
@@ -124,6 +125,7 @@ aa2b2323e09eafc75a127cb42d7864ee4556797b data/c/tags/item/foods/carrot.json
 744f025607fe92e71ada89390793f6073f227192 data/c/tags/item/foods/cooked_red_meat.json
 0401c6a48d1602ba37866c931372c6cc1b9c0f35 data/c/tags/item/foods/cooked_salmon.json
 7ee0f1191845ee07c6f64e0e0822cc37fd7c801b data/c/tags/item/foods/cooked_squid.json
+f5d385f755cec59fc8a0ef3b55c3f65b4108ca93 data/c/tags/item/foods/cookie_dough.json
 06c694c561fcc27bd0ab042a65aa495ea7b2d55b data/c/tags/item/foods/cookies.json
 8d09acc69d39a497a93921728ad329394fcb65b0 data/c/tags/item/foods/dough.json
 0b2747a81917fcfc60766e4d35e63e75fa61f0a9 data/c/tags/item/foods/dough/wheat.json
@@ -131,7 +133,7 @@ aa2b2323e09eafc75a127cb42d7864ee4556797b data/c/tags/item/foods/carrot.json
 2cd03c92513f5539518781f4cd8c24593e956d7b data/c/tags/item/foods/edible_mushrooms.json
 29d2a20aab2e7caf467d344d7574ef28ff57b16d data/c/tags/item/foods/fillet_fish.json
 f8c7374eaa7201dd971dcdc08371427741df1409 data/c/tags/item/foods/fish.json
-ec8149cbaedc77ca6aca4cdc3fd9a3abfc7d2ae5 data/c/tags/item/foods/flour.json
+b596162326ee8c0a015569ca28f9c977ec57d942 data/c/tags/item/foods/flour.json
 96a1ce748de08f22683ca8f8a29ffb008654fc94 data/c/tags/item/foods/food_poisoning.json
 be98e95340f02d944e454a1576704ee9a6509cd9 data/c/tags/item/foods/fowl.json
 81cd4faa2668443c0751c73c345358f68a3ec752 data/c/tags/item/foods/fruit.json
@@ -298,6 +300,7 @@ f32062a1c389b671dd723f68414e3e63416a0020 data/c/tags/item/straw.json
 e67ac90beae1c6d3edbc9a437f15ffc2758ace56 data/minecraft/tags/item/stone_bricks.json
 52aa3866506fbffc126a3b9ee3913d35d997c1fc data/minecraft/tags/item/stone_buttons.json
 e2fdf6889d74c1610e5c126eb5f2c6733cb3c8a4 data/minecraft/tags/item/walls.json
+030009496428479f07c6f3437b60cd16daae395a data/modpack/tags/item/basic_foods.json
 840cef0999b0f89a6beef36332d6bcf8f8eb2e4c data/modpack/tags/item/bells.json
 e878683411443f42fcf70bcbfc599547d733fc3b data/modpack/tags/item/clay/earthenware/recycling_1.json
 8d65cc3f225e7b263aa9ebabdc4a75ece126493e data/modpack/tags/item/clay/earthenware/recycling_5.json
@@ -309,6 +312,7 @@ b2312ebde29079c6e591aa4b4104fc9a7124529e data/modpack/tags/item/clay/yellowware/
 2e461972e31c372a9588a8d7033e15ebe16d2f27 data/modpack/tags/item/clay/yellowware/recycling_5.json
 9ad88fb52c4069029918f419178f4b063761f751 data/modpack/tags/item/clay/yixing/recycling_1.json
 604789ce7039198303486f848d2644a77cee7416 data/modpack/tags/item/clay/yixing/recycling_5.json
+030cd1f1b54bb21b59934e6c141789470b56ec56 data/modpack/tags/item/heatable_foods.json
 2d219f30b78c2ff4f46ddd8a044f5c9d787e58c8 data/modpack/tags/item/kaolin_clay_blocks.json
 5ca9fcf767b678053d4f0393568745c6372859c2 data/modpack/tags/item/lead_glass.json
 d8eaeaeb7a14a3009857143300cb2be14296bce5 data/modpack/tags/item/lead_glass_panes.json

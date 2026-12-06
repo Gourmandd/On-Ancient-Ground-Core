@@ -112,6 +112,8 @@ public class BuiltinItemHeats extends DataManagerProvider<HeatDefinition> implem
         add(Ingredient.of(CoreTags.Items.MOLTEN_GLASS), 0.8f);
         add(Ingredient.of(CoreTags.Items.LEAD_GLASS), 0.8f);
         add(Ingredient.of(CoreTags.Items.LEAD_GLASS_PANES), 0.2f);
+
+        add(Ingredient.of(CoreTags.Items.HEATABLE_FOODS), 0.5f);
     }
 
     private void add(ItemLike item, float heatCapacity)

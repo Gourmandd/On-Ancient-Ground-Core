@@ -8,19 +8,17 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.common.recipes.QuernRecipe;
-import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
-import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
 import net.dries007.tfc.common.recipes.outputs.CopyFoodModifier;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CategoryUtil;
+import net.gourmand.core.registry.category.CoreFoods;
 import net.gourmand.core.registry.category.CoreOres;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import rbasamoyai.createbigcannons.index.CBCItems;
 
@@ -35,8 +33,7 @@ public interface QuernRecipes extends Recipes
 
     private void generateSpectrum()
     {
-        // TODO: when porting more stuff
-        //addFood(SpectrumItems.AMARANTH_GRAINS.asItem(), FLOUR);
+        addFood(SpectrumItems.AMARANTH_GRAINS.asItem(), CoreItems.FOODS.get(CoreFoods.General.AMARANTH_FLOUR).get());
 
         add(SpectrumItems.TOPAZ_SHARD.asItem(), SpectrumItems.TOPAZ_POWDER.asItem(), 2);
         add(Items.AMETHYST_SHARD.asItem(), SpectrumItems.AMETHYST_POWDER.asItem(), 2);
@@ -58,11 +55,6 @@ public interface QuernRecipes extends Recipes
         add(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.OBSIDIAN_SHARD).asItem(), AllItems.POWDERED_OBSIDIAN.asItem(), 1);
         add(CBCItems.HARDENED_NITRO.asItem(), CBCItems.NITROPOWDER.asItem(), 2);
         add(CoreItems.ORES.get(CoreOres.BAUXITE).get(), TFCItems.POWDERS.get(Powder.KAOLINITE).get(), 4);
-    }
-
-    private Ingredient notRotten(ItemLike input)
-    {
-        return AndIngredient.of(Ingredient.of(input), NotRottenIngredient.INSTANCE);
     }
 
     private void addFood(Item grain, Item flour)

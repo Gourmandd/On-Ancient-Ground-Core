@@ -1,0 +1,33 @@
+{
+  "values": [
+    "spectrum:lizard_meat",
+    "tfc:food/maize",
+    "tfc:food/red_bell_pepper",
+    "tfc:food/green_bell_pepper",
+    "tfc:food/yellow_bell_pepper",
+    "rusticdelight:coffee_beans",
+    "rusticdelight:bell_pepper_slice_red",
+    "rusticdelight:bell_pepper_slice_green",
+    "rusticdelight:bell_pepper_slice_yellow",
+    "#c:foods/cookie_dough",
+    "#c:foods/cake_base",
+    "modpack:food/spectrum/raw_jaramel_trifle",
+    "modpack:food/spectrum/raw_salted_jaramel_trifle",
+    "modpack:food/spectrum/raw_demon_trifle",
+    "modpack:food/spectrum/raw_monster_trifle",
+    "modpack:food/spectrum/raw_scone",
+    "modpack:food/spectrum/raw_lucky_roll",
+    "modpack:food/spectrum/raw_honey_pastry",
+    "modpack:food/spectrum/raw_cream_pastry",
+    "modpack:food/spectrum/raw_triple_meat_pot_pie",
+    "modpack:food/spectrum/raw_rabbit_cream_pie",
+    "modpack:food/spectrum/raw_myceylon_pumpkin_pie",
+    "modpack:food/spectrum/raw_myceylon_apple_pie",
+    "modpack:food/spectrum/raw_jaramel_tart",
+    "modpack:food/spectrum/raw_salted_jaramel_tart",
+    "modpack:food/spectrum/raw_ashen_tart",
+    "modpack:food/spectrum/raw_weeping_tart",
+    "modpack:food/spectrum/raw_whispy_tart",
+    "modpack:food/spectrum/raw_puff_tart"
+  ]
+}

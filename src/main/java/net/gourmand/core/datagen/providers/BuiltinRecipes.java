@@ -24,7 +24,8 @@ public class BuiltinRecipes extends RecipeProvider implements
         WeldingRecipes, AnvilRecipes, HeatingRecipes,
         CastingRecipes, CraftingRecipes, AlloyRecipes,
         KnappingRecipes, CollapseRecipes, GlassworkingRecipes,
-        QuernRecipes, PotRecipes
+        QuernRecipes, PotRecipes, MixingBowlRecipes,
+        OvenRecipes
 {
 
     final Set<ResourceLocation> removedRecipes = new HashSet<>();
@@ -64,6 +65,8 @@ public class BuiltinRecipes extends RecipeProvider implements
         glassworkingRecipes();
         quernRecipes();
         potRecipes();
+        mixingBowlRecipes();
+        ovenRecipes();
     }
 
     @Override

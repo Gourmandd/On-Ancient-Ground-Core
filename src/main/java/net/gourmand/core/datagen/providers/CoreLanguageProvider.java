@@ -445,6 +445,16 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
         }
 
         add(CoreFluids.GARUM.type().get().getDescriptionId(), "Garum");
+
+        for (CoreFoods.General foodType : CoreFoods.General.values())
+        {
+            addItem(() -> CoreItems.FOODS.get(foodType).get(), getName(foodType));
+        }
+
+        for (CoreFoods.Spectrum foodType : CoreFoods.Spectrum.values())
+        {
+            addItem(() -> CoreItems.SPECTRUM_FOODS.get(foodType).get(), getName(foodType));
+        }
     }
 
     // region Methods

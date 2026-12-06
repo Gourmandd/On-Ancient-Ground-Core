@@ -104,6 +104,16 @@ public class CoreItems
             register("ceramic/fire_clay/unfired_" + type.name() + "_mold",() -> new MoldItem(CoreMetals.mapItemTypeToConfigValue(type), CoreTags.Fluids.FIRE_TOOL_MOLD_ACCEPTABLE, new Item.Properties()))
     );
 
+    public static final Map<CoreFoods.General, DeferredHolder<Item, Item>> FOODS = Helpers.mapOf(
+            CoreFoods.General.class,
+            food -> register("food/" + food.getSerializedName(), () -> new Item(new Item.Properties()))
+    );
+
+    public static final Map<CoreFoods.Spectrum, DeferredHolder<Item, Item>> SPECTRUM_FOODS = Helpers.mapOf(
+            CoreFoods.Spectrum.class,
+            food -> register("food/spectrum/" + food.getSerializedName(), () -> new Item(new Item.Properties()))
+    );
+
     public static final DeferredHolder<Item, Item> DEBUG_ITEM = register("influence_debug", () -> new InfluenceDebugItem(new Item.Properties()));
 
     private static Item basicItem()
