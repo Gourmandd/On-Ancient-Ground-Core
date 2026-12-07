@@ -1,0 +1,13 @@
+{
+  "type": "tfc:loom",
+  "ingredient": {
+    "count": 6,
+    "tag": "c:straw"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:canvas"
+  },
+  "steps": 12,
+  "texture": "farmersdelight:block/canvas_rug"
+}

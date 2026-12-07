@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T11:26:21.017183239	Item Models: modpack
+// 1.21.1	2026-12-07T11:17:11.753705758	Item Models: modpack
 bd00db70bf08a3a52c0dd0fba39fc5ac210f13b5 assets/modpack/models/block/ceramic/earthenware/jug.json
 5f78b6d6705d56f37fc6437334eea83c67333b6e assets/modpack/models/block/ceramic/earthenware/unfired_jug.json
 95ad64be1ff9a8301e279d5ae5e885ecddf13ab5 assets/modpack/models/block/ceramic/earthenware/unfired_vessel.json
@@ -2046,6 +2046,7 @@ e50bc4b9cf9d590c520a657ab607f3bf9e749250 assets/modpack/models/item/rock/spike/p
 3023a39c29c2c6cf9ec835005574eaa22c86478a assets/modpack/models/item/rock/spike/soapstone.json
 9b6a7306e8bf0358f4f9a98561a3f99dca5d6f42 assets/modpack/models/item/rock/spike/suevite.json
 baf032dd21cfaa44e85022c7d33f11237a3cccc4 assets/modpack/models/item/rock/spike/travertine.json
+8b5853abf5d281f2660461ae4ef79dd82362ae46 assets/modpack/models/item/torque_mechanism.json
 7939f481e85832c8420dc627747141cc2ab4c045 assets/modpack/models/item/wood/barrel/black.json
 aa4a8788255b2a1e41c349e08a2ffc2f69e9bf0f assets/modpack/models/item/wood/barrel/blue.json
 1405f4ba6b834adc8ad059da780dc6d8e435afe3 assets/modpack/models/item/wood/barrel/brown.json

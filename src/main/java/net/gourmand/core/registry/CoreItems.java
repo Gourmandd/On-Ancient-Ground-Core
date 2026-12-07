@@ -114,6 +114,8 @@ public class CoreItems
             food -> register("food/spectrum/" + food.getSerializedName(), () -> new Item(new Item.Properties()))
     );
 
+    public static final DeferredHolder<Item, Item> TORQUE_MECHANISM = register("torque_mechanism", () -> new Item(new Item.Properties()));
+
     public static final DeferredHolder<Item, Item> DEBUG_ITEM = register("influence_debug", () -> new InfluenceDebugItem(new Item.Properties()));
 
     private static Item basicItem()

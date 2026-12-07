@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T14:30:30.978492883	Recipes
+// 1.21.1	2026-12-07T11:17:11.774225974	Recipes
 74d08b4749e380fba2d005605c7ebb389e1b8576 data/modpack/recipe/alloy/aluminium_bronze.json
 2b8aaefb8411d25fa8d2563ddf617af092decbd1 data/modpack/recipe/alloy/cast_iron_alloy.json
 ce75347b3aeb00333930a53c795d09ba5de88583 data/modpack/recipe/alloy/electrum.json
@@ -1797,6 +1797,7 @@ d597f68a41a67bd2a208768dc5f3ee3eae31e2d4 data/modpack/recipe/knapping/ceramic/yi
 742f655050420338c7b205bed0d62f3bf0fac1f2 data/modpack/recipe/knapping/ceramic/yixing/unfired_spindle_head.json
 d6bd8d93b7cb6b6fb59cd13fbf3e15e944a0c608 data/modpack/recipe/knapping/ceramic/yixing/unfired_sword_blade_mold.json
 fd8937fafc977ac7c2e9f09c60dadb32ed3b9081 data/modpack/recipe/knapping/ceramic/yixing/unfired_vessel.json
+c93deddf44bb0ff0e44d1f3549521a388ddf1db7 data/modpack/recipe/loom/canvas.json
 4543882b2da3464bc816f7c543cb31f56c6223df data/modpack/recipe/mixing_bowl/blaze_cake_base.json
 0286f6d5a3fa506fa3af10f3022e8009f2bebf7d data/modpack/recipe/mixing_bowl/congealed_nitro.json
 d1ca4dc6f8704e247b9c4c38c14327c8f6d0de25 data/modpack/recipe/mixing_bowl/congealed_nitro_nether.json
@@ -1868,6 +1869,8 @@ e0d32975e1cf5861f3eb440d5c8ae2c0c1eff248 data/modpack/recipe/pot/aspic/solidifyi
 234bc19b0a4ed8e48fc64cedf1a2aca96b34b74a data/modpack/recipe/pot/aspic/solidifying/stock.json
 3ca6d874756fd655b9973752f8008866e62ff902 data/modpack/recipe/pot/aspic/solidifying/stracciatella.json
 9df3434a663e8d918f0fd2f1363ef12ac849efaf data/modpack/recipe/pot/aspic/solidifying/vegetable_soup.json
+289e4eafae3347f9164e6ec6f19b9b9d858a3b21 data/modpack/recipe/pot/bone_gelatin.json
+9492b82d3d1a6d38343239a0fd6a45b9767a145d data/modpack/recipe/pot/builders_tea.json
 3e5d009945207a7805492f9a792fedfe29498d9d data/modpack/recipe/pot/soup/acquacotta.json
 fd411887a581c0e85b26167c2d0859a1e01ff414 data/modpack/recipe/pot/soup/bisque.json
 aabab1d5d89eccd35da1686477b36c1be916de3e data/modpack/recipe/pot/soup/borscht.json

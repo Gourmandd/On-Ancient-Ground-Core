@@ -455,6 +455,8 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
         {
             addItem(() -> CoreItems.SPECTRUM_FOODS.get(foodType).get(), getName(foodType));
         }
+
+        addItem(CoreItems.TORQUE_MECHANISM, "Torque Mechanism");
     }
 
     // region Methods

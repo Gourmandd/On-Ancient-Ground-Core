@@ -7,9 +7,8 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.items.Food;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
-import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
-import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
 import net.dries007.tfc.util.Helpers;
+import net.gourmand.core.util.CoreHelpers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -29,6 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
+import static net.gourmand.core.util.CoreHelpers.notRotten;
 
 public class CauponaData
 {
@@ -180,18 +181,13 @@ public class CauponaData
             public static Ingredient SAVOURY_SPICES = notRotten(Ingredient.of(CoreTags.Items.SAVOURY_SPICES));
             public static Ingredient SALT = Ingredient.of(TFCItems.POWDERS.get(Powder.SALT));
             public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_MEATS));
-
-            private static Ingredient notRotten(Ingredient ingredient)
-            {
-                return AndIngredient.of(ingredient, NotRottenIngredient.INSTANCE);
-            }
         }
     }
 
     public static class References
     {
         // technically, the "SOUP" map also has these, but we want a reference to these as the SoupBase enum is needed to construct to Soup enum.
-        // its also not in the Fluids class as to not load it, whilst the enum's array is null
+        // its also not in the Fluids subclass as to not load it, whilst the enum's is not fully constructed
         public static final Holder.Reference<Fluid> SCALDED_MILK = getFluidReference("scalded_milk");
         public static final Holder.Reference<Fluid> STOCK = getFluidReference("stock");
         public static final Holder.Reference<Fluid> NAIL_SOUP = getFluidReference("nail_soup");
@@ -211,21 +207,22 @@ public class CauponaData
         public static class Fluids
         {
             public static final Map<Soup, Holder.Reference<Fluid>> SOUP = Helpers.mapOf(Soup.class, soup -> getFluidReference(soup.getSerializedName()));
+            public static final Holder.Reference<Fluid> BONE_GELATIN = getFluidReference("bone_gelatin");
         }
 
         private static Holder.Reference<Block> getBlockReference(String path)
         {
-            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+            return CoreHelpers.getBlockReference(CPMain.MODID, path);
         }
 
         private static Holder.Reference<Item> getItemReference(String path)
         {
-            return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+            return CoreHelpers.getItemReference(CPMain.MODID, path);
         }
 
         private static Holder.Reference<Fluid> getFluidReference(String path)
         {
-            return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, path)).builtInRegistryHolder();
+            return CoreHelpers.getFluidReference(CPMain.MODID, path);
         }
     }
 

@@ -411,6 +411,7 @@ public class BuiltinItemModels extends ItemModelProvider
 
         simpleBlock(CoreBlocks.PRISMATIC_ICE);
         simpleBlock(CoreBlocks.LEAD_BULB_BLOCK);
+        simpleItem(CoreItems.TORQUE_MECHANISM.get(), getItemModelLocation(CoreItems.TORQUE_MECHANISM.getId()));
 
         // buckets
         CoreItems.METAL_FLUID_BUCKETS.forEach((metal, holder) -> simpleBucket(holder));

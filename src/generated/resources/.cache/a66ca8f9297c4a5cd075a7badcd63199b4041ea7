@@ -1,4 +1,9 @@
-// 1.21.1	2026-11-18T13:49:03.3218967	modpack's sequenced assembly recipes
+// 1.21.1	2026-12-07T11:17:11.76973635	modpack's sequenced assembly recipes
+4c83aa052b7258fca356fbb6829d6aa2369bde46 data/modpack/recipe/sequenced_assembly/brass_mechanisms.json
+cd95733672397b46ca52f5d1597d3e76c7026601 data/modpack/recipe/sequenced_assembly/glass/hematitic_bottle.json
+c5bf64b3db75e8b527ef3d4000c240f40d034d2d data/modpack/recipe/sequenced_assembly/glass/olivine_bottle.json
+ade91442b9b434a1ff8e35da1320027543a5d414 data/modpack/recipe/sequenced_assembly/glass/silica_bottle.json
+f6914271f13478a2e847c3705deb4f9d830bfbe5 data/modpack/recipe/sequenced_assembly/glass/volcanic_bottle.json
 d23f6d60957a9bd3f8b79cc2673e7ad68f32ca99 data/modpack/recipe/sequenced_assembly/lens/black.json
 1d845631188b974b2b149227ef9a308cec44dce5 data/modpack/recipe/sequenced_assembly/lens/blue.json
 e7e257c4ab30c8080b5bb369a94e62fda1b0a2e4 data/modpack/recipe/sequenced_assembly/lens/brown.json
@@ -24,3 +29,4 @@ ca78b4387053d92cdd17df856c926d2acb4c9c01 data/modpack/recipe/sequenced_assembly/
 16b0abee546fde3be49671570c2f4cdd28034bbc data/modpack/recipe/sequenced_assembly/refine/red_steel.json
 6d7828c72b3f8642c1c9f50abd46768ee9fd722b data/modpack/recipe/sequenced_assembly/refine/steel.json
 e8a1b90479f0de3f496643487aba40be3d2da3f1 data/modpack/recipe/sequenced_assembly/refine/wrought_iron.json
+f1d8ad49c3cb7356b92bde594c9507259ffa6c8e data/modpack/recipe/sequenced_assembly/torque_mechanism.json
