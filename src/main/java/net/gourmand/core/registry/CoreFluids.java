@@ -30,6 +30,34 @@ public class CoreFluids
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.FLUID_TYPES, AncientGroundCore.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, AncientGroundCore.MOD_ID);
 
+    //region Glass
+    public static final Map<DyeColor, FluidHolder<BaseFlowingFluid>> COLORED_GLASS = Helpers.mapOf(DyeColor.class, color -> register(
+            "glass/" + color.name().toLowerCase(Locale.ROOT),
+            properties -> properties
+                    .block(CoreBlocks.COLORED_GLASS_FLUIDS.get(color))
+                    .bucket(CoreItems.COLORED_GLASS_FLUID_BUCKETS.get(color))
+                    .explosionResistance(100),
+            lavaLike()
+                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass." + color.getSerializedName())
+                    .rarity(Rarity.COMMON),
+            MoltenFluid.Source::new,
+            MoltenFluid.Flowing::new
+    ));
+
+    public static final FluidHolder<BaseFlowingFluid> CLEAR_GLASS = register(
+            "glass/clear" ,
+            properties -> properties
+                    .block(CoreBlocks.CLEAR_GLASS_FLUID)
+                    .bucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET)
+                    .explosionResistance(100),
+            lavaLike()
+                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass.clear")
+                    .rarity(Rarity.COMMON),
+            MoltenFluid.Source::new,
+            MoltenFluid.Flowing::new
+    );
+    //endregion
+
     public static final Map<CoreMetals.MetalType, FluidHolder<BaseFlowingFluid>> METALS = Helpers.mapOf(CoreMetals.MetalType.class, metal -> !metal.hasOtherFluid(), metal -> register(
             "metal/" + metal.getSerializedName(),
             properties -> properties
@@ -42,32 +70,6 @@ public class CoreFluids
             MoltenFluid.Source::new,
             MoltenFluid.Flowing::new
     ));
-
-    public static final Map<DyeColor, FluidHolder<BaseFlowingFluid>> COLORED_GLASS = Helpers.mapOf(DyeColor.class, color -> register(
-            "glass/" + color.name().toLowerCase(Locale.ROOT),
-            properties -> properties
-                    .block(CoreBlocks.COLORED_GLASS_FLUIDS.get(color))
-                    .bucket(CoreItems.COLORED_GLASS_FLUID_BUCKETS.get(color))
-                    .explosionResistance(100),
-            lavaLike()
-                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass." + color.getSerializedName())
-                     .rarity(Rarity.COMMON),
-            MoltenFluid.Source::new,
-            MoltenFluid.Flowing::new
-    ));
-
-    public static final FluidHolder<BaseFlowingFluid> CLEAR_GLASS = register(
-                "glass/clear" ,
-        properties -> properties
-                .block(CoreBlocks.CLEAR_GLASS_FLUID)
-                .bucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET)
-                .explosionResistance(100),
-                lavaLike()
-                .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".glass.clear")
-                .rarity(Rarity.COMMON),
-        MoltenFluid.Source::new,
-        MoltenFluid.Flowing::new
-    );
 
     public static final FluidHolder<BaseFlowingFluid> GARUM = register(
             "garum" ,

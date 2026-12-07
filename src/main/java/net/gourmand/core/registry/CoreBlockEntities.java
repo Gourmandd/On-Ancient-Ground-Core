@@ -21,6 +21,7 @@ public class CoreBlockEntities
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, AncientGroundCore.MOD_ID);
 
+    //region Plants
     public static final TFCBlockEntities.Id<CoreCropBlockEntity> CROP = register("crop", CoreCropBlockEntity::new, CoreBlocks.CROPS.values().stream());
 
     public static final TFCBlockEntities.Id<BerryBushBlockEntity> BERRY_BUSH = register("berry_bush", CoreBerryBushBlockEntity::new, Stream.of(
@@ -40,12 +41,15 @@ public class CoreBlockEntities
                     deeperDownWoodBlocks(Wood.BlockType.SAPLING)
             ).flatMap(e -> e)
     );
+    //endregion
 
+    //region Wood
     public static final TFCBlockEntities.Id<CoreToolRackBlockEntity> TOOL_RACK = register("tool_rack", CoreToolRackBlockEntity::new, deeperDownWoodBlocks(Wood.BlockType.TOOL_RACK));
     public static final TFCBlockEntities.Id<CoreLoomBlockEntity> LOOM = register("loom", CoreLoomBlockEntity::new, deeperDownWoodBlocks(Wood.BlockType.LOOM));
     public static final TFCBlockEntities.Id<CoreSluiceBlockEntity> SLUICE = register("sluice", CoreSluiceBlockEntity::new, deeperDownWoodBlocks(Wood.BlockType.SLUICE));
     public static final TFCBlockEntities.Id<CoreShelfBlockEntity> SHELF = register("shelf", CoreShelfBlockEntity::new, deeperDownWoodBlocks(Wood.BlockType.SHELF));
     public static final TFCBlockEntities.Id<CoreCrateBlockEntity> CRATE = register("crate", CoreCrateBlockEntity::new, deeperDownWoodBlocks(Wood.BlockType.CRATE));
+    //endregion
 
     private static <T extends BlockEntity> TFCBlockEntities.Id<T> register(String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block> block)
     {
