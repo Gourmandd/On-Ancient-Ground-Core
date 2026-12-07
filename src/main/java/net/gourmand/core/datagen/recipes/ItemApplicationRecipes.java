@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.violetmoon.quark.content.building.module.FramedGlassModule;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -37,7 +38,7 @@ public class ItemApplicationRecipes extends ItemApplicationRecipeGen
         //region Colored glass
         for (DyeColor color : DyeColor.values())
         {
-            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
+            Block framedGlassBlock = FramedGlassModule.blockMap.get(color).getBlock();
 
             Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
 
@@ -67,7 +68,7 @@ public class ItemApplicationRecipes extends ItemApplicationRecipeGen
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .require(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
                 .require(TFCItems.METAL_ITEMS.get(Metal.STEEL).get(Metal.ItemType.ROD))
-                .output(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value())
+                .output(FramedGlassModule.framed_glass.getBlock())
         );
 
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "glass/clear"), b -> b

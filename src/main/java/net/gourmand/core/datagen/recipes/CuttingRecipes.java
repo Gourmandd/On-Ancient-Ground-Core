@@ -24,6 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.violetmoon.quark.content.building.module.FramedGlassModule;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -130,8 +131,8 @@ public class CuttingRecipes extends CuttingRecipeGen
         for (DyeColor color : DyeColor.values())
         {
 
-            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
-            Block framedGlassPane = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS_PANE.get(color).value();
+            Block framedGlassBlock = FramedGlassModule.blockMap.get(color).getBlock();
+            Block framedGlassPane = FramedGlassModule.paneMap.get(color).getBlock();
 
             Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
             Block glassPane = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS_PANE.get(color);
@@ -162,8 +163,8 @@ public class CuttingRecipes extends CuttingRecipeGen
         //region clear
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .duration(CUTTING_TIME).
-                        require(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value())
-                .output(CategoryUtil.Glass.QUARK_CLEAR_GLASS_PANE.value(), 16)
+                        require(FramedGlassModule.framed_glass.getBlock())
+                .output(FramedGlassModule.framed_glass_pane.getBlock(), 16)
         );
 
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "glass/clear"), b -> b

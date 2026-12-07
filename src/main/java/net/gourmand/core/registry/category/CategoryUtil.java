@@ -2,6 +2,7 @@ package net.gourmand.core.registry.category;
 
 import architectspalette.core.registry.APBlocks;
 import com.google.common.collect.ImmutableMap;
+import com.phantomwing.rusticdelight.item.ModItems;
 import com.simibubi.create.Create;
 import com.teammoeg.caupona.CPMain;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
-import org.violetmoon.quark.base.Quark;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -311,8 +311,8 @@ public class CategoryUtil
     {
 
         public static final Map<CoreCrops, Item> TO_CROP_PRODUCT = ImmutableMap.<CoreCrops, Item>builder()
-                .put(COFFEE, BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("rusticdelight", "coffee_beans")))
-                .put(COTTON, BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("rusticdelight", "cotton_boll")))
+                .put(COFFEE, ModItems.COFFEE_BEANS.get())
+                .put(COTTON, ModItems.COTTON_BOLL.get())
                 .put(GLISTERING_MELON, SpectrumBlocks.GLISTERING_MELON.asItem())
                 .put(AMARANTH, SpectrumBlocks.AMARANTH_BUSHEL.asItem())
                 .put(WART, Items.NETHER_WART)
@@ -413,9 +413,9 @@ public class CategoryUtil
                 .put(SANDSTONE, getReference(Create.ID, "cut_" + getRawRockId(SANDSTONE).getPath() + "_bricks"))
                 .put(SUEVITE, getReference(Create.ID, "cut_" + getRawRockId(SUEVITE).getPath() + "_bricks"))
                 .put(KOMATIITE, getReference(Create.ID, "cut_" + getRawRockId(KOMATIITE).getPath() + "_bricks"))
-                .put(RED_SANDSTONE, getReference(Quark.MOD_ID, getRawRockId(RED_SANDSTONE).getPath() + "_bricks"))
-                .put(PHONOLITE, getReference(Quark.MOD_ID, getRawRockId(PHONOLITE).getPath() + "_bricks"))
-                .put(ARKOSE, getReference(Quark.MOD_ID, getRawRockId(ARKOSE).getPath() + "_bricks"))
+                .put(RED_SANDSTONE, getReference(QuarkData.References.Blocks.JASPER_STONE_BRICKS))
+                .put(PHONOLITE, getReference(QuarkData.References.Blocks.SHALE_STONE_BRICKS))
+                .put(ARKOSE, getReference(QuarkData.References.Blocks.LIMESTONE_STONE_BRICKS))
                 .put(BLACKSLAG, getReference(SpectrumBlocks.BLACKSLAG_BRICKS.get()))
                 .put(PICRITE_BASALT, getReference(SpectrumBlocks.BASAL_MARBLE_BRICKS.get()))
                 .put(TRAVERTINE, getReference(APBlocks.DRIPSTONE_BRICKS.get()))
@@ -462,7 +462,7 @@ public class CategoryUtil
                     }
                     case RED_SANDSTONE ->
                     {
-                        return ResourceLocation.fromNamespaceAndPath(Quark.MOD_ID, "jasper");
+                        return QuarkData.References.Blocks.JASPER_LOCATION;
                     }
                     case SUEVITE ->
                     {
@@ -470,11 +470,11 @@ public class CategoryUtil
                     }
                     case PHONOLITE ->
                     {
-                        return ResourceLocation.fromNamespaceAndPath(Quark.MOD_ID, "shale");
+                        return QuarkData.References.Blocks.SHALE_LOCATION;
                     }
                     case ARKOSE ->
                     {
-                        return ResourceLocation.fromNamespaceAndPath(Quark.MOD_ID, "limestone");
+                        return QuarkData.References.Blocks.LIMESTONE_LOCATION;
                     }
                     case MARLSTONE ->
                     {
@@ -603,25 +603,6 @@ public class CategoryUtil
                 .put(DyeColor.BLACK, Blocks.BLACK_STAINED_GLASS)
                 .build();
 
-        public static final Map<DyeColor, Holder.Reference<Block>> COLOR_TO_QUARK_GLASS = ImmutableMap.<DyeColor, Holder.Reference<Block>>builder()
-                .put(DyeColor.WHITE, getReference(Quark.MOD_ID, "white_framed_glass"))
-                .put(DyeColor.ORANGE, getReference(Quark.MOD_ID, "orange_framed_glass"))
-                .put(DyeColor.MAGENTA, getReference(Quark.MOD_ID, "magenta_framed_glass"))
-                .put(DyeColor.LIGHT_BLUE, getReference(Quark.MOD_ID, "light_blue_framed_glass"))
-                .put(DyeColor.YELLOW, getReference(Quark.MOD_ID, "yellow_framed_glass"))
-                .put(DyeColor.LIME, getReference(Quark.MOD_ID, "lime_framed_glass"))
-                .put(DyeColor.PINK, getReference(Quark.MOD_ID, "pink_framed_glass"))
-                .put(DyeColor.GRAY, getReference(Quark.MOD_ID, "gray_framed_glass"))
-                .put(DyeColor.LIGHT_GRAY, getReference(Quark.MOD_ID, "light_gray_framed_glass"))
-                .put(DyeColor.CYAN, getReference(Quark.MOD_ID, "cyan_framed_glass"))
-                .put(DyeColor.PURPLE, getReference(Quark.MOD_ID, "purple_framed_glass"))
-                .put(DyeColor.BLUE, getReference(Quark.MOD_ID, "blue_framed_glass"))
-                .put(DyeColor.BROWN, getReference(Quark.MOD_ID, "brown_framed_glass"))
-                .put(DyeColor.GREEN, getReference(Quark.MOD_ID, "green_framed_glass"))
-                .put(DyeColor.RED, getReference(Quark.MOD_ID, "red_framed_glass"))
-                .put(DyeColor.BLACK, getReference(Quark.MOD_ID, "black_framed_glass"))
-                .build();
-
         public static final Map<DyeColor, Block> COLOR_TO_VANILLA_GLASS_PANE = ImmutableMap.<DyeColor, Block>builder()
                 .put(DyeColor.WHITE, Blocks.WHITE_STAINED_GLASS_PANE)
                 .put(DyeColor.ORANGE, Blocks.ORANGE_STAINED_GLASS_PANE)
@@ -639,25 +620,6 @@ public class CategoryUtil
                 .put(DyeColor.GREEN, Blocks.GREEN_STAINED_GLASS_PANE)
                 .put(DyeColor.RED, Blocks.RED_STAINED_GLASS_PANE)
                 .put(DyeColor.BLACK, Blocks.BLACK_STAINED_GLASS_PANE)
-                .build();
-
-        public static final Map<DyeColor, Holder.Reference<Block>> COLOR_TO_QUARK_GLASS_PANE = ImmutableMap.<DyeColor, Holder.Reference<Block>>builder()
-                .put(DyeColor.WHITE, getReference(Quark.MOD_ID, "white_framed_glass_pane"))
-                .put(DyeColor.ORANGE, getReference(Quark.MOD_ID, "orange_framed_glass_pane"))
-                .put(DyeColor.MAGENTA, getReference(Quark.MOD_ID, "magenta_framed_glass_pane"))
-                .put(DyeColor.LIGHT_BLUE, getReference(Quark.MOD_ID, "light_blue_framed_glass_pane"))
-                .put(DyeColor.YELLOW, getReference(Quark.MOD_ID, "yellow_framed_glass_pane"))
-                .put(DyeColor.LIME, getReference(Quark.MOD_ID, "lime_framed_glass_pane"))
-                .put(DyeColor.PINK, getReference(Quark.MOD_ID, "pink_framed_glass_pane"))
-                .put(DyeColor.GRAY, getReference(Quark.MOD_ID, "gray_framed_glass_pane"))
-                .put(DyeColor.LIGHT_GRAY, getReference(Quark.MOD_ID, "light_gray_framed_glass_pane"))
-                .put(DyeColor.CYAN, getReference(Quark.MOD_ID, "cyan_framed_glass_pane"))
-                .put(DyeColor.PURPLE, getReference(Quark.MOD_ID, "purple_framed_glass_pane"))
-                .put(DyeColor.BLUE, getReference(Quark.MOD_ID, "blue_framed_glass_pane"))
-                .put(DyeColor.BROWN, getReference(Quark.MOD_ID, "brown_framed_glass_pane"))
-                .put(DyeColor.GREEN, getReference(Quark.MOD_ID, "green_framed_glass_pane"))
-                .put(DyeColor.RED, getReference(Quark.MOD_ID, "red_framed_glass_pane"))
-                .put(DyeColor.BLACK, getReference(Quark.MOD_ID, "black_framed_glass_pane"))
                 .build();
 
         public static final Map<DyeColor, Item> COLOR_TO_GLASS_BATCH = ImmutableMap.<DyeColor, Item>builder()
@@ -678,11 +640,7 @@ public class CategoryUtil
                 .put(DyeColor.RED, TFCItems.HEMATITIC_GLASS_BATCH.asItem())
                 .put(DyeColor.BLACK, TFCItems.VOLCANIC_GLASS_BATCH.asItem())
                 .build();
-
-        public static final Holder.Reference<Block> QUARK_CLEAR_GLASS = getReference(Quark.MOD_ID, "framed_glass");
-        public static final Holder.Reference<Block> QUARK_CLEAR_GLASS_PANE = getReference(Quark.MOD_ID, "framed_glass_pane");
     }
-
 
     public static final Map<Metal, Integer> TFC_METAL_TO_TEMPERATURE = ImmutableMap.<Metal, Integer>builder()
             .put(Metal.BISMUTH, 270)

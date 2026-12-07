@@ -14,6 +14,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.violetmoon.quark.content.building.module.FramedGlassModule;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -69,8 +70,8 @@ public class CrushingRecipes extends CrushingRecipeGen
         for (DyeColor color : DyeColor.values())
         {
 
-            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
-            Block framedGlassPane = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS_PANE.get(color).value();
+            Block framedGlassBlock = FramedGlassModule.blockMap.get(color).getBlock();
+            Block framedGlassPane = FramedGlassModule.paneMap.get(color).getBlock();
 
             Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
             Block glassPane = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS_PANE.get(color);
@@ -119,13 +120,13 @@ public class CrushingRecipes extends CrushingRecipeGen
         //region clear
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass/clear"), b -> b
                 .duration(100)
-                .require(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value())
+                .require(FramedGlassModule.framed_glass.getBlock())
                 .output(CategoryUtil.Glass.COLOR_TO_GLASS_BATCH.get(DyeColor.WHITE))
         );
 
         create(ResourceLocation.fromNamespaceAndPath(AncientGroundCore.MOD_ID, "framed_glass_pane/clear"), b -> b
                 .duration(100)
-                .require(CategoryUtil.Glass.QUARK_CLEAR_GLASS_PANE.value())
+                .require(FramedGlassModule.framed_glass_pane.getBlock())
                 .output(0.06f, CategoryUtil.Glass.COLOR_TO_GLASS_BATCH.get(DyeColor.WHITE))
         );
 

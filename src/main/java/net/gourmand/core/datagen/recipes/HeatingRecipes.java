@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.violetmoon.quark.content.building.module.FramedGlassModule;
 
 import java.util.Map;
 
@@ -41,8 +42,8 @@ public interface HeatingRecipes extends Recipes
         //region Colored glass
         for (DyeColor color : DyeColor.values())
         {
-            Block framedGlassBlock = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS.get(color).value();
-            Block framedGlassPane = CategoryUtil.Glass.COLOR_TO_QUARK_GLASS_PANE.get(color).value();
+            Block framedGlassBlock = FramedGlassModule.blockMap.get(color).getBlock();
+            Block framedGlassPane = FramedGlassModule.paneMap.get(color).getBlock();
 
             Block glassBlock = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS.get(color);
             Block glassPane = CategoryUtil.Glass.COLOR_TO_VANILLA_GLASS_PANE.get(color);
@@ -65,8 +66,8 @@ public interface HeatingRecipes extends Recipes
         //endregion
 
         //region Clear glass
-        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
-        add(Ingredient.of(CategoryUtil.Glass.QUARK_CLEAR_GLASS_PANE.value()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(FramedGlassModule.framed_glass.getBlock()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
+        add(Ingredient.of(FramedGlassModule.framed_glass_pane.getBlock()), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
 
         add(Ingredient.of(Blocks.GLASS), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 800), GLASS_MELT_TEMPERATURE);
         add(Ingredient.of(Blocks.GLASS_PANE), new FluidStack(CoreFluids.CLEAR_GLASS.getSource(), 50), GLASS_MELT_TEMPERATURE);
