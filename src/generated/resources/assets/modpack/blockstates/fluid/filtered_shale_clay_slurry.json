@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "modpack:block/fluid/filtered_shale_clay_slurry"
+    }
+  }
+}

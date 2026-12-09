@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "create:block/copper_casing",
+    "east": "create:block/encased_pipe",
+    "north": "create:block/encased_pipe",
+    "particle": "create:block/copper_casing",
+    "south": "create:block/encased_pipe",
+    "up": "create:block/copper_casing",
+    "west": "create:block/encased_pipe"
+  }
+}

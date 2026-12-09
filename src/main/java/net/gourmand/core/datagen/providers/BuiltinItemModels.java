@@ -401,7 +401,6 @@ public class BuiltinItemModels extends ItemModelProvider
             simpleItem(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get().asItem(), ResourceLocation.parse(AncientGroundCore.MOD_ID + ":item/molten_glass/" + color.getSerializedName()));
             simpleBlock(CoreBlocks.COLOURED_LEAD_GLASS.get(color));
             simpleItem(CoreBlocks.COLOURED_LEAD_GLASS_PANE.get(color).get().asItem(), ResourceLocation.parse(AncientGroundCore.MOD_ID + ":block/lead_glass/" + color.getSerializedName()));
-
         }
 
         simpleItem(CoreBlocks.CLEAR_MOLTEN_GLASS.get().asItem(), ResourceLocation.parse(AncientGroundCore.MOD_ID + ":item/molten_glass/clear"));
@@ -411,14 +410,17 @@ public class BuiltinItemModels extends ItemModelProvider
 
         simpleBlock(CoreBlocks.PRISMATIC_ICE);
         simpleBlock(CoreBlocks.LEAD_BULB_BLOCK);
-        simpleItem(CoreItems.TORQUE_MECHANISM.get(), getItemModelLocation(CoreItems.TORQUE_MECHANISM.getId()));
 
         // buckets
         CoreItems.METAL_FLUID_BUCKETS.forEach((metal, holder) -> simpleBucket(holder));
-        CoreItems.COLORED_GLASS_FLUID_BUCKETS.forEach((metal, holder) -> simpleBucket(holder));
 
         simpleBucket(CoreItems.CLEAR_GLASS_FLUID_BUCKET);
-        simpleBucket(CoreItems.GARUM_FLUID_BUCKET);
+        CoreItems.COLORED_GLASS_FLUID_BUCKETS.forEach((metal, holder) -> simpleBucket(holder));
+
+        for (CoreSimpleFluids fluid : CoreSimpleFluids.values())
+        {
+            simpleBucket(CoreItems.SIMPLE_FLUID_BUCKETS.get(fluid));
+        }
 
         for (CoreFoods.General foodType : CoreFoods.General.values())
         {
@@ -429,6 +431,17 @@ public class BuiltinItemModels extends ItemModelProvider
         {
             simpleItem(CoreItems.SPECTRUM_FOODS.get(foodType).get(), getItemModelLocation(CoreItems.SPECTRUM_FOODS.get(foodType).getId()));
         }
+
+        for (CoreSimpleItems item : CoreSimpleItems.values())
+        {
+            simpleItem(CoreItems.SIMPLE_ITEMS.get(item).get(), getItemModelLocation(CoreItems.SIMPLE_ITEMS.get(item).getId()));
+        }
+
+        simpleItem(CoreItems.BRICK_MOLD.get(), getItemModelLocation(CoreItems.BRICK_MOLD.getId()));
+
+        simpleBlock(CoreBlocks.ANDESITE_MACHINE);
+        simpleBlock(CoreBlocks.COPPER_MACHINE);
+        simpleBlock(CoreBlocks.BRASS_MACHINE);
     }
 
     //region methods

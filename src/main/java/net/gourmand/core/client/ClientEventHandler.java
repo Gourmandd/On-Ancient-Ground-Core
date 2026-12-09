@@ -19,10 +19,7 @@ import net.gourmand.core.registry.CoreBlockEntities;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.CoreItems;
-import net.gourmand.core.registry.category.CoreClay;
-import net.gourmand.core.registry.category.CoreGemstones;
-import net.gourmand.core.registry.category.CoreRocks;
-import net.gourmand.core.registry.category.SpectrumWood;
+import net.gourmand.core.registry.category.*;
 import net.gourmand.core.util.CoreKeyBindings;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -44,6 +41,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.Locale;
 import java.util.function.Predicate;
@@ -73,19 +71,17 @@ public class ClientEventHandler
         {
             if (!metal.hasOtherFluid())
             {
-                event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | metal.getColor(), MOLTEN_STILL, MOLTEN_FLOW, null, null), holder.getType());
+                registerMoltenFluid(event, metal.getColor(), holder.getType());
             }
         });
 
-        CoreFluids.COLORED_GLASS.forEach((color, holder) ->
-            {
-                event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | color.getTextureDiffuseColor(), MOLTEN_STILL, MOLTEN_FLOW, null, null), holder.getType());
-            }
-        );
-
-        // clear glass
         event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | 0xD4FBFB, MOLTEN_STILL, MOLTEN_FLOW, null, null), CoreFluids.CLEAR_GLASS.getType());
-        event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | 0x321C0B, WATER_STILL, WATER_FLOW, null, null), CoreFluids.GARUM.getType());
+        CoreFluids.COLORED_GLASS.forEach((color, holder) -> registerMoltenFluid(event, color.getTextureDiffuseColor(), holder.getType()));
+
+        for (CoreSimpleFluids fluid : CoreSimpleFluids.values())
+        {
+            registerWaterFluid(event, fluid.getColor(), CoreFluids.SIMPLE_FLUIDS.get(fluid).getType());
+        }
     }
 
     private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
@@ -125,6 +121,7 @@ public class ClientEventHandler
                 ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout);
             }
         });
+
         CoreBlocks.DEAD_CROPS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
 
         CoreBlocks.DEAD_CROPS.values().forEach(reg -> ItemBlockRenderTypes.setRenderLayer(reg.get(), cutout));
@@ -264,13 +261,16 @@ public class ClientEventHandler
             event.register(new DynamicFluidContainerModel.Colors(), holder.getSource().getBucket());
         });
 
+        event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.CLEAR_GLASS.getSource().getBucket());
         CoreFluids.COLORED_GLASS.forEach((color, holder) ->
         {
             event.register(new DynamicFluidContainerModel.Colors(), holder.getSource().getBucket());
         });
 
-        event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.CLEAR_GLASS.getSource().getBucket());
-        event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.GARUM.getSource().getBucket());
+        for (CoreSimpleFluids fluid : CoreSimpleFluids.values())
+        {
+            event.register(new DynamicFluidContainerModel.Colors(), CoreFluids.SIMPLE_FLUIDS.get(fluid).getSource().getBucket());
+        }
     }
 
     public static void registerSpecialModels(ModelEvent.RegisterAdditional event)
@@ -312,5 +312,15 @@ public class ClientEventHandler
     private static <T> void registerSealedProperty(ItemLike item, Supplier<? extends DataComponentType<T>> type, Predicate<T> predicate)
     {
         ItemProperties.register(item.asItem(), SEALED, (stack, level, entity, unused) -> stack.has(type) && predicate.test(stack.get(type)) ? 1.0f : 0f);
+    }
+
+    private static void registerMoltenFluid(RegisterClientExtensionsEvent event, int colour, FluidType fluidType)
+    {
+        event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | colour, MOLTEN_STILL, MOLTEN_FLOW, null, null), fluidType);
+    }
+
+    private static void registerWaterFluid(RegisterClientExtensionsEvent event, int colour, FluidType fluidType)
+    {
+        event.registerFluidType(new FluidRendererExtension(TFCFluids.ALPHA_MASK | colour, WATER_STILL, WATER_FLOW, null, null), fluidType);
     }
 }

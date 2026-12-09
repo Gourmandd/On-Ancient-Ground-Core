@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "modpack:filtered_shale_clay_slurry",
+  "loader": "neoforge:fluid_container"
+}

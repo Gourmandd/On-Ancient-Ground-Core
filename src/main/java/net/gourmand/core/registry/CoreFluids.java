@@ -6,6 +6,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.registry.RegistrationHelpers;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.category.CoreMetals;
+import net.gourmand.core.registry.category.CoreSimpleFluids;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
@@ -71,17 +72,19 @@ public class CoreFluids
             MoltenFluid.Flowing::new
     ));
 
-    public static final FluidHolder<BaseFlowingFluid> GARUM = register(
-            "garum" ,
+    public static final Map<CoreSimpleFluids, FluidHolder<BaseFlowingFluid>> SIMPLE_FLUIDS = Helpers.mapOf(CoreSimpleFluids.class,
+        fluid -> register(
+                fluid.getSerializedName(),
             properties -> properties
-                    .block(CoreBlocks.GARUM_FLUID)
-                    .bucket(CoreItems.GARUM_FLUID_BUCKET)
+                    .block(CoreBlocks.SIMPLE_FLUIDS.get(fluid))
+                    .bucket(CoreItems.SIMPLE_FLUID_BUCKETS.get(fluid))
                     .explosionResistance(100),
-                    waterLike()
-                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + ".garum")
+            waterLike()
+                    .descriptionId("fluid." + AncientGroundCore.MOD_ID + "." + fluid.getSerializedName())
                     .rarity(Rarity.COMMON),
             MoltenFluid.Source::new,
             MoltenFluid.Flowing::new
+        )
     );
 
     private static FluidType.Properties lavaLike()

@@ -397,6 +397,10 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
         }
 
         this.dropOther(CoreBlocks.PRISMATIC_ICE.get(), Items.AIR);
+
+        this.dropSelf(CoreBlocks.ANDESITE_MACHINE.get());
+        this.dropSelf(CoreBlocks.COPPER_MACHINE.get());
+        this.dropSelf(CoreBlocks.BRASS_MACHINE.get());
     }
 
     //region methods to call from generate()

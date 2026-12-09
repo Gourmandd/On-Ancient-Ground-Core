@@ -328,6 +328,16 @@ public class CreativeTabs
         out.accept(Items.BUNDLE);
         out.accept(CoreBlocks.PRISMATIC_ICE.get());
         out.accept(CoreBlocks.LEAD_BULB_BLOCK.get());
+
+        for (CoreSimpleItems item : CoreSimpleItems.values())
+        {
+            out.accept(CoreItems.SIMPLE_ITEMS.get(item).get());
+        }
+
+        out.accept(CoreBlocks.ANDESITE_MACHINE.get());
+        out.accept(CoreBlocks.COPPER_MACHINE.get());
+        out.accept(CoreBlocks.BRASS_MACHINE.get());
+
     }
 
     private static void fillFood(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output out)

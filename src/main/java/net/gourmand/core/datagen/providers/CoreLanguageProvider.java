@@ -444,7 +444,6 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
             }
         }
 
-        add(CoreFluids.GARUM.type().get().getDescriptionId(), "Garum");
 
         for (CoreFoods.General foodType : CoreFoods.General.values())
         {
@@ -456,7 +455,20 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
             addItem(() -> CoreItems.SPECTRUM_FOODS.get(foodType).get(), getName(foodType));
         }
 
-        addItem(CoreItems.TORQUE_MECHANISM, "Torque Mechanism");
+        for (CoreSimpleFluids fluid : CoreSimpleFluids.values())
+        {
+            addItem(CoreItems.SIMPLE_FLUID_BUCKETS.get(fluid), getName(fluid) + " Bucket");
+            add(CoreFluids.SIMPLE_FLUIDS.get(fluid).type().get().getDescriptionId(), getName(fluid));
+        }
+
+        for (CoreSimpleItems item : CoreSimpleItems.values())
+        {
+            addItem(CoreItems.SIMPLE_ITEMS.get(item), getName(item));
+        }
+
+        addBlock(CoreBlocks.ANDESITE_MACHINE, "Steel Machine");
+        addBlock(CoreBlocks.COPPER_MACHINE, "Copper Machine");
+        addBlock(CoreBlocks.BRASS_MACHINE, "Brass Machine");
     }
 
     // region Methods

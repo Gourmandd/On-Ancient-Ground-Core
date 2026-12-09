@@ -16,6 +16,7 @@ import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CategoryUtil;
 import net.gourmand.core.registry.category.CoreOres;
+import net.gourmand.core.registry.category.CoreSimpleItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.DyeColor;
@@ -81,7 +82,7 @@ public class SequencedAssemblyRecipes extends SequencedAssemblyRecipeGen
                         .require(TFCItems.METAL_ITEMS.get(Metal.STEEL).get(Metal.ItemType.ROD))
                 )
                 .addStep(PressingRecipe::new, r -> r)
-                .addOutput(CoreItems.TORQUE_MECHANISM.get(), 1)
+                .addOutput(CoreItems.SIMPLE_ITEMS.get(CoreSimpleItems.TORQUE_MECHANISM).get(), 1)
         );
     }
 

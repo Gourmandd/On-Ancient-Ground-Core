@@ -13,6 +13,7 @@ import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.datagen.Accessors;
 import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.category.CoreMetals;
+import net.gourmand.core.registry.category.CoreSimpleFluids;
 import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -55,7 +56,7 @@ public class BuiltinFluidTags extends TagsProvider<Fluid> implements Accessors
         }
         tag(CoreTags.Fluids.GLASS_MOLD_ACCEPTABLE).add(CoreFluids.CLEAR_GLASS.source().getKey());
 
-        tag(TFCTags.Fluids.INGREDIENTS).add(getKey(CoreFluids.GARUM.getSource()));
+        tag(TFCTags.Fluids.INGREDIENTS).add(getKey(CoreFluids.SIMPLE_FLUIDS.get(CoreSimpleFluids.GARUM).getSource()));
 
         tag(TFCTags.Fluids.USABLE_IN_BLUE_STEEL_BUCKET)
                 .add(SpectrumFluids.MIDNIGHT_SOLUTION.getKey())

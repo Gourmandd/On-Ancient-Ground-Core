@@ -1,6 +1,8 @@
-// 1.21.1	2026-12-04T11:07:52.284704432	Loot Tables
+// 1.21.1	2026-12-07T19:27:49.991405239	Loot Tables
+9eeda9449e7fb35cfe0b207288c28b03fcddd59b data/modpack/loot_table/blocks/andesite_machine.json
 441a94935e7e8765627a73ade98cee060c624630 data/modpack/loot_table/blocks/anthracite.json
 4cb1ae8fe6f266d6a2c8fac66239a72751125613 data/modpack/loot_table/blocks/bauxite.json
+35d700ad67e6f86638e2551fc92120b993cc7d7e data/modpack/loot_table/blocks/brass_machine.json
 95c0e086c5a4357897fedaa782ec09fcb40ce68a data/modpack/loot_table/blocks/ceramic/bricks/earthenware.json
 4b2311eec9196c96a32a12dc0498b47078ae3206 data/modpack/loot_table/blocks/ceramic/bricks/earthenware_slab.json
 f1d089c21482a04601ad2d2eb66b43848f174c71 data/modpack/loot_table/blocks/ceramic/bricks/earthenware_stairs.json
@@ -30,6 +32,7 @@ f806f26ec2493b2fa6243b703b95f4f6772d8264 data/modpack/loot_table/blocks/ceramic/
 b034554edf9f2bc7c382719d4f3d0853d4e2b7b8 data/modpack/loot_table/blocks/ceramic/large_vessel/porcelain.json
 fbb2786993a2cf8ec5ae1f87a0ae658fd7e895a3 data/modpack/loot_table/blocks/ceramic/large_vessel/yellowware.json
 ce891222ec5377012067c0dde5748f19aa7815be data/modpack/loot_table/blocks/ceramic/large_vessel/yixing.json
+41c91062fdcf7852cfa2a672c43cd94a3821a3b3 data/modpack/loot_table/blocks/copper_machine.json
 42e110bf604b9132e4fc4a58f42a8229b080bf02 data/modpack/loot_table/blocks/crop/amaranth.json
 035825c6fa5202f474e4d75bf8530d94c745c27f data/modpack/loot_table/blocks/crop/coffee.json
 3103d63075c7a25b3d50534c832712d4d37d161b data/modpack/loot_table/blocks/crop/cotton.json

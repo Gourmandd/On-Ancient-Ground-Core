@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T11:17:11.753705758	Item Models: modpack
+// 1.21.1	2026-12-09T15:04:46.957926132	Item Models: modpack
 bd00db70bf08a3a52c0dd0fba39fc5ac210f13b5 assets/modpack/models/block/ceramic/earthenware/jug.json
 5f78b6d6705d56f37fc6437334eea83c67333b6e assets/modpack/models/block/ceramic/earthenware/unfired_jug.json
 95ad64be1ff9a8301e279d5ae5e885ecddf13ab5 assets/modpack/models/block/ceramic/earthenware/unfired_vessel.json
@@ -19,8 +19,11 @@ e37b85ffd68fea632feb6f1b280b67362912639d assets/modpack/models/block/ceramic/kao
 3c02d39109ce22710184c0201d063230e07a398c assets/modpack/models/block/ceramic/yixing/unfired_jug.json
 68a2bb8abda42c3dbeda4c3f2874c3de8326fdcf assets/modpack/models/block/ceramic/yixing/unfired_vessel.json
 6922029c2a53da7d4f8e50a2e84f69b27558fee0 assets/modpack/models/block/ceramic/yixing/vessel.json
+f7f4d942fe1abbbe5bb1f237a4646a1817232f12 assets/modpack/models/item/aluminium_nugget.json
+db2d4c31103986f8c2d47f1675f845e24bce4068 assets/modpack/models/item/andesite_machine.json
 b8df96e7282ff27ca42fd2f2aedbfcb8656f0161 assets/modpack/models/item/anthracite.json
 4e2038d7064ab69b0adf00e340ce04d8330265f5 assets/modpack/models/item/bauxite.json
+2f4c3851ef8967503f61fbc3cc2e108eab6b4cb5 assets/modpack/models/item/brass_machine.json
 da853f0345ed4092ee97340d668b33ef6f1f0e46 assets/modpack/models/item/brick/argillite.json
 76a266e02611f3f86e4b95c18be52e6e20c4c6e9 assets/modpack/models/item/brick/arkose.json
 8c20c35478a622589b39a16674f1ada335eb1fdd assets/modpack/models/item/brick/blackslag.json
@@ -39,6 +42,7 @@ d9c7f45c63c1d332eb0e05f48a8ec070fe1bc610 assets/modpack/models/item/brick/sandst
 0de7ea7b88d8b5d9c30533d2ba38279003d8610d assets/modpack/models/item/brick/soapstone.json
 499fc3ba74016796b314ff662c9cc7fccee95ddf assets/modpack/models/item/brick/suevite.json
 75bfe7b7ddc30afbf4383ca521f4e1ba4f59445e assets/modpack/models/item/brick/travertine.json
+13e67c12448ae5335be43d8207a06dc13a60af53 assets/modpack/models/item/bucket/filtered_shale_clay_slurry.json
 a5cc66da58d275a23b30409f59d94aa4c1bd9422 assets/modpack/models/item/bucket/garum.json
 5e1241b82da07ca3c27ab289244d3c7951556ee8 assets/modpack/models/item/bucket/glass/black.json
 358c1c48cc16b5053849272a1adcb147ec3c2014 assets/modpack/models/item/bucket/glass/blue.json
@@ -60,6 +64,7 @@ b220df8a3ead2c8fbcc461c44fa1afa89436af40 assets/modpack/models/item/bucket/glass
 022a15034470e32a50c4df5d23c3c83f41358c2a assets/modpack/models/item/bucket/metal/aluminium.json
 e16f332428bca97ae3c453865f20caedca30dfc7 assets/modpack/models/item/bucket/metal/electrum.json
 a71133d0dff5091168a4353aab367e4028d9ddc5 assets/modpack/models/item/bucket/metal/lead.json
+2f30dcd308c86d68100358c31e7f4de56bff77b7 assets/modpack/models/item/bucket/shale_clay_slurry.json
 b2178d62f43be1cdf5fc673b0af89794f6d5556b assets/modpack/models/item/ceramic/bricks/earthenware.json
 cd6c024acfd407c56cafb79c6b64ffbc1c6ecbfb assets/modpack/models/item/ceramic/bricks/earthenware_slab.json
 1f26a905d665eb7f9fec033e0338c38e8a58b98f assets/modpack/models/item/ceramic/bricks/earthenware_stairs.json
@@ -249,6 +254,7 @@ bacf5c00b3a3600205113769b4d66a891961a33a assets/modpack/models/item/ceramic/yixi
 68d065d3c8c353c567b43fd4ac9b0b654d5860e8 assets/modpack/models/item/ceramic/yixing/unfired_sword_blade_mold.json
 35f7a68a69cdbf5252b01c63d66c8cdf2b27bbb6 assets/modpack/models/item/ceramic/yixing/unfired_vessel.json
 7d8ec023208855fc3e7d135509beeb36a0fe20ea assets/modpack/models/item/ceramic/yixing/vessel.json
+2f45d7fd78b53c6cf15dff2a886e8d3aa12c0cbf assets/modpack/models/item/copper_machine.json
 5efd95cdeedc60fb629827c90da1096b89cc8e2a assets/modpack/models/item/deposit/cassiterite/argillite.json
 677a0ff6046623343c0d7194191f3f522117b643 assets/modpack/models/item/deposit/cassiterite/arkose.json
 3a6ca212c76f12ccdb9710a64d19ffe52a3a2f7c assets/modpack/models/item/deposit/cassiterite/blackslag.json
@@ -305,6 +311,7 @@ f69ca702db2b4a312a0a69ceb73c53d0b5a1fa12 assets/modpack/models/item/deposit/nati
 c100fba3f7b346dd786554fe2e314a99533c39a7 assets/modpack/models/item/deposit/native_silver/sandstone.json
 b76294469d8ccbd22d5fc92b5c8d33bed4063457 assets/modpack/models/item/deposit/native_silver/serpentine.json
 5c3653cac8a5167230c46080d8881faadec98fcd assets/modpack/models/item/deposit/native_silver/travertine.json
+9fe10b9779b16f339a1a276029e42ec51cd7f8c7 assets/modpack/models/item/dry_olive_pomace.json
 e4c928459499e88a895ddc7c782cdbae162e7a44 assets/modpack/models/item/food/amaranth_flour.json
 ed3c99342a24f3a282315d430c782956c72a1078 assets/modpack/models/item/food/brie.json
 1987a45224b005e9420b68a210519d1ee4e1043f assets/modpack/models/item/food/cake_base.json
@@ -335,6 +342,7 @@ ff38069ea0b023f5718f76786588b1cc0163dfd2 assets/modpack/models/item/food/spectru
 22590b19203c14f4255d4ed9afd7f42c7023dd17 assets/modpack/models/item/food/spectrum/raw_whispy_tart.json
 4860753928e5861c7b39938138b000ba643e601c assets/modpack/models/item/food/sweet_berry_cookie_dough.json
 2a06c855ec3c73406a7ec770b6f1e4579787d658 assets/modpack/models/item/food/syrup_cookie_dough.json
+f1e3f3f5e7b5002770f06970fe3cc8d2f2353211 assets/modpack/models/item/fried_halloumi.json
 8b796a141a79f48333fd02cb7a1868962c497cf6 assets/modpack/models/item/gemstone/block/aquamarine.json
 77eb55cfc7ddc0484037f7729512879dcf9ea4aa assets/modpack/models/item/gemstone/block/jade.json
 30107ae5b9c4e247c206faef6f64468c1a371690 assets/modpack/models/item/gemstone/block/spinel.json
@@ -365,6 +373,8 @@ e6b09b8bd8b47e7cefec98a0d84c4adb754a7615 assets/modpack/models/item/gemstone/pow
 a6355624a51882f05b6f33c33ccd3b8b94632d38 assets/modpack/models/item/gemstone/small_cluster/aquamarine.json
 53cc864d3d24b1600eaf1be4d1626594dd6c8297 assets/modpack/models/item/gemstone/small_cluster/jade.json
 0309e19c9b85c62cef79fcb86659f47572b14a3f assets/modpack/models/item/gemstone/small_cluster/spinel.json
+564666aaec9bf7aa6ba54f92cec7e6f9ff4b11aa assets/modpack/models/item/halloumi.json
+1118c83c6bdf1522c3d8d2b251f05555b213e3a9 assets/modpack/models/item/hard_chhurpi.json
 5648ab9668b327d224c4c5c50b5904b2fd291b93 assets/modpack/models/item/lead_glass/black.json
 da4d5d127bd7a2d3f1682b0116231185738b907a assets/modpack/models/item/lead_glass/blue.json
 9909d5b743868dbb1d42a20a94a154cf8a05114d assets/modpack/models/item/lead_glass/brown.json
@@ -490,6 +500,8 @@ e32d3a57be67069e4ae057f035590a7290381dbd assets/modpack/models/item/molten_glass
 90e1e6f49099b3bea364c648300685db6a76c3ae assets/modpack/models/item/molten_glass/red.json
 649740282955f8135382fc1a7093890a92ec2a2e assets/modpack/models/item/molten_glass/white.json
 67f09b7babbb4ef421da6a807596c8971709173c assets/modpack/models/item/molten_glass/yellow.json
+ab6c13165263999c1ac30e977012ad76e04174a8 assets/modpack/models/item/nettles.json
+3a121cae85df56d5e7ae1a0b4f2de1858527a9d6 assets/modpack/models/item/olive_pomace.json
 c2bab2c09b4d01498ad5ab410d3d668f3a65e345 assets/modpack/models/item/ore/amethyst/argillite.json
 da39e9fb8301b89c399c28f0a234b6a65bfc0fc1 assets/modpack/models/item/ore/amethyst/arkose.json
 5939ed94df4abfb11ccdfbc19434a5eeee81e683 assets/modpack/models/item/ore/amethyst/blackslag.json
@@ -1520,6 +1532,7 @@ a7c02ed5d12c7eda7df06773af3700063917f9bd assets/modpack/models/item/ore/topaz/br
 dbc39b54400a37e467aef353fd8ce1fa657d15ae assets/modpack/models/item/ore/topaz/sandstone.json
 d037d32bc1a99cbc0e5ed8c79d712d56b574303f assets/modpack/models/item/ore/topaz/serpentine.json
 48c7d6364056d1691e1126e95f1f50310719e3bc assets/modpack/models/item/ore/topaz/travertine.json
+2cbf8c1fff11eaae45be676d29aaeaa45027b0da assets/modpack/models/item/oscillating_mechanism.json
 f5149255baa566c1e16d542547ce2f6e1d6dc1be assets/modpack/models/item/pan/cassiterite/argillite_full.json
 8f03e214713fe34bbff14c2d9780b178e93bdff9 assets/modpack/models/item/pan/cassiterite/argillite_half.json
 2b7c9b93a3e60ace9c917beff19a0655bf9f2829 assets/modpack/models/item/pan/cassiterite/arkose_full.json
@@ -1634,6 +1647,7 @@ c5af98c725d5d101ce1c284cd16a0591afd61238 assets/modpack/models/item/pan/native_s
 f71f7e784320d3d1a39937d9f7c1cbf69c516382 assets/modpack/models/item/pan/native_silver/travertine_half.json
 41358c5b81b631a8940c2dd17e02f5bbbd80299b assets/modpack/models/item/prismatic_ice.json
 2f1cc70d237b99ddbeeb4ae11f0bc2c0ae4ac2f5 assets/modpack/models/item/quartz.json
+8473a6094bf1cb480e50bfba4252cc02de598c01 assets/modpack/models/item/raw_aluminium_mixture.json
 b8baa01ab63af8c468da6406c916bf89a061de47 assets/modpack/models/item/rock/aqueduct/argillite.json
 9771cc5067582704bd1fc2f033c498d7daa2c503 assets/modpack/models/item/rock/aqueduct/arkose.json
 88409ea99e61cd0a02dbcc6568f526f9e309c533 assets/modpack/models/item/rock/aqueduct/blackslag.json
@@ -2046,7 +2060,11 @@ e50bc4b9cf9d590c520a657ab607f3bf9e749250 assets/modpack/models/item/rock/spike/p
 3023a39c29c2c6cf9ec835005574eaa22c86478a assets/modpack/models/item/rock/spike/soapstone.json
 9b6a7306e8bf0358f4f9a98561a3f99dca5d6f42 assets/modpack/models/item/rock/spike/suevite.json
 baf032dd21cfaa44e85022c7d33f11237a3cccc4 assets/modpack/models/item/rock/spike/travertine.json
+cbc07980dd84fbf29072801038170cc801cc7ffa assets/modpack/models/item/saw.json
+cf7bc324f9a18218e7ce1d27d6dde2c0e8cab719 assets/modpack/models/item/soft_chhurpi.json
+768f6fb42ebe8e86f56d150245d045915187a529 assets/modpack/models/item/tool/brick_mold.json
 8b5853abf5d281f2660461ae4ef79dd82362ae46 assets/modpack/models/item/torque_mechanism.json
+9f8398f3b849735478efa571c635fae3389429a6 assets/modpack/models/item/unfired_shaft.json
 7939f481e85832c8420dc627747141cc2ab4c045 assets/modpack/models/item/wood/barrel/black.json
 aa4a8788255b2a1e41c349e08a2ffc2f69e9bf0f assets/modpack/models/item/wood/barrel/blue.json
 1405f4ba6b834adc8ad059da780dc6d8e435afe3 assets/modpack/models/item/wood/barrel/brown.json

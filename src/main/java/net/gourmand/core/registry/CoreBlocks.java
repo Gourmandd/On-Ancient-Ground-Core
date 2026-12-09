@@ -1,5 +1,6 @@
 package net.gourmand.core.registry;
 
+import com.simibubi.create.AllBlocks;
 import com.therighthon.afc.common.blocks.AFCWood;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
@@ -47,10 +48,6 @@ public class CoreBlocks
             Helpers.mapOf(Metal.BlockType.class, type -> type.has(metal.getLikeMetal()), type ->
                     register(type.createName(metal), type.create(metal), type.createBlockItem(new Item.Properties()))
             )
-    );
-
-    public static final Map<CoreMetals.MetalType, DeferredHolder<Block, LiquidBlock>> METAL_FLUIDS = Helpers.mapOf(CoreMetals.MetalType.class, metal -> !metal.hasOtherFluid(), metal ->
-            registerNoItem("fluid/metal/" + metal.name(), () -> new LiquidBlock(CoreFluids.METALS.get(metal).getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()))
     );
 
     public static final DeferredHolder<Block, CopperBulbBlock> LEAD_BULB_BLOCK = register("metal/bulb/lead", () -> new  CopperBulbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BULB).mapColor(MapColor.COLOR_PURPLE)));
@@ -207,11 +204,6 @@ public class CoreBlocks
     public static final Map<DyeColor, DeferredHolder<Block, Block>> COLOURED_LEAD_GLASS_PANE = Helpers.mapOf(DyeColor.class, color ->
             register("lead_glass_pane/" + color.getSerializedName(), () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).requiresCorrectToolForDrops().strength(4.5f)))
     );
-
-    public static final DeferredHolder<Block, LiquidBlock> CLEAR_GLASS_FLUID = registerNoItem("fluid/glass/clear", () -> new LiquidBlock(CoreFluids.CLEAR_GLASS.getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()));
-    public static final Map<DyeColor, DeferredHolder<Block, LiquidBlock>> COLORED_GLASS_FLUIDS = Helpers.mapOf(DyeColor.class, color ->
-            registerNoItem("fluid/glass/" + color.getSerializedName(), () -> new LiquidBlock(CoreFluids.COLORED_GLASS.get(color).getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()))
-    );
     //endregion
 
     //region Woods
@@ -268,14 +260,37 @@ public class CoreBlocks
     //endregion
 
     //region Misc
-    public static final DeferredHolder<Block, LiquidBlock> GARUM_FLUID = registerNoItem("fluid/garum", () -> new LiquidBlock(CoreFluids.GARUM.getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable()));
-
     public static final DeferredHolder<Block, Block> PRISMATIC_ICE = register("prismatic_ice", () -> new MeltableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ICE).mapColor(MapColor.COLOR_PINK), SpectrumBlocks.LIQUID_CRYSTAL.get().defaultBlockState()));
 
     public static final Map<CoreGemstones, Map<CoreGemstones.GemstoneBlocks, DeferredHolder<Block, Block>>> GEMSTONE_BLOCKS = Helpers.mapOf(CoreGemstones.class, gem ->
             Helpers.mapOf(CoreGemstones.GemstoneBlocks.class, blockType ->
                     register("gemstone/" + blockType.getSerializedName() + "/" + gem.getSerializedName(), () -> blockType.create(gem))
             )
+    );
+
+    public static final DeferredHolder<Block, Block> ANDESITE_MACHINE = register("andesite_machine", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AllBlocks.ANDESITE_CASING.get())));
+    public static final DeferredHolder<Block, Block> COPPER_MACHINE = register("copper_machine", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AllBlocks.COPPER_CASING.get())));
+    public static final DeferredHolder<Block, Block> BRASS_MACHINE = register("brass_machine", () -> new Block(BlockBehaviour.Properties.ofFullCopy(AllBlocks.BRASS_CASING.get())));
+    //endregion
+
+    //region Fluids
+    public static final Map<CoreSimpleFluids, DeferredHolder<Block, LiquidBlock>> SIMPLE_FLUIDS = Helpers.mapOf(CoreSimpleFluids.class,
+            fluid -> registerNoItem(
+                    "fluid/" + fluid.getSerializedName(),
+                    () -> new LiquidBlock(
+                            CoreFluids.SIMPLE_FLUIDS.get(fluid).getSource(),
+                            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable()
+                    )
+            )
+    );
+
+    public static final DeferredHolder<Block, LiquidBlock> CLEAR_GLASS_FLUID = registerNoItem("fluid/glass/clear", () -> new LiquidBlock(CoreFluids.CLEAR_GLASS.getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()));
+    public static final Map<DyeColor, DeferredHolder<Block, LiquidBlock>> COLORED_GLASS_FLUIDS = Helpers.mapOf(DyeColor.class, color ->
+            registerNoItem("fluid/glass/" + color.getSerializedName(), () -> new LiquidBlock(CoreFluids.COLORED_GLASS.get(color).getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()))
+    );
+
+    public static final Map<CoreMetals.MetalType, DeferredHolder<Block, LiquidBlock>> METAL_FLUIDS = Helpers.mapOf(CoreMetals.MetalType.class, metal -> !metal.hasOtherFluid(), metal ->
+            registerNoItem("fluid/metal/" + metal.name(), () -> new LiquidBlock(CoreFluids.METALS.get(metal).getSource(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()))
     );
     //endregion
 

@@ -1,5 +1,6 @@
 package net.gourmand.core.datagen.providers;
 
+import com.simibubi.create.Create;
 import de.dafuqs.spectrum.blocks.gemstone.SpectrumClusterBlock;
 import net.dries007.tfc.common.blocks.*;
 import net.dries007.tfc.common.blocks.devices.SluiceBlock;
@@ -344,6 +345,15 @@ public class BuiltinBlockStates extends BlockStateProvider
         }
 
         cubeAll(CoreBlocks.PRISMATIC_ICE, AncientGroundCore.location("block/prismatic_ice"));
+
+        for (CoreSimpleFluids fluid : CoreSimpleFluids.values())
+        {
+            fluidBlock(CoreBlocks.SIMPLE_FLUIDS.get(fluid));
+        }
+
+        createCasingMachine(CoreBlocks.ANDESITE_MACHINE, Create.asResource("block/andesite_casing"), Create.asResource("block/gearbox"));
+        createCasingMachine(CoreBlocks.COPPER_MACHINE, Create.asResource("block/copper_casing"), Create.asResource("block/encased_pipe"));
+        createCasingMachine(CoreBlocks.BRASS_MACHINE, Create.asResource("block/brass_casing"), Create.asResource("block/brass_gearbox"));
     }
 
     //region Generation Methods
@@ -1204,6 +1214,22 @@ public class BuiltinBlockStates extends BlockStateProvider
         ConfiguredModel altModel = new ConfiguredModel(this.models().cubeAll(namespace + ":block/" + path + "_alt", altTexture));
 
         this.getVariantBuilder(block.get()).partialState().addModels(model, altModel);
+    }
+
+    private void createCasingMachine(DeferredHolder<Block, Block> block, ResourceLocation texture, ResourceLocation sideTexture)
+    {
+        ConfiguredModel model = new ConfiguredModel(
+            models().withExistingParent("block/" + block.getId().getPath(), "block/cube")
+                .texture("west", sideTexture)
+                .texture("north", sideTexture)
+                .texture("south", sideTexture)
+                .texture("east", sideTexture)
+                .texture("up", texture)
+                .texture("down", texture)
+                .texture("particle", texture)
+        );
+
+        this.getVariantBuilder(block.get()).partialState().setModels(model);
     }
     //endregion
 }

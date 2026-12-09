@@ -33,10 +33,6 @@ public class CoreItems
             )
     );
 
-    public static final Map<CoreMetals.MetalType, DeferredHolder<Item, Item>> METAL_FLUID_BUCKETS = Helpers.mapOf(CoreMetals.MetalType.class, metal -> !metal.hasOtherFluid(), metal ->
-            register("bucket/metal/" + metal.name(), () -> new BucketItem(CoreFluids.METALS.get(metal).source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)))
-    );
-
     public static final DeferredHolder<Item, ToolItem> SNOW_SHOVEL = ITEMS.register("tool/snow_shovel", () -> new ToolItem(TFCTiers.STEEL, CoreTags.Blocks.SNOW_SHOVEL_MINEABLE, new Item.Properties().durability(3200).stacksTo(0).setNoRepair()));
     public static final DeferredHolder<Item, Item> SNOW_SHOVEL_HEAD = ITEMS.register("tool/snow_shovel_head", CoreItems::basicItem);
 
@@ -78,12 +74,6 @@ public class CoreItems
             register("lens/" + color.getSerializedName())
     );
 
-    public static final Map<DyeColor, DeferredHolder<Item, Item>> COLORED_GLASS_FLUID_BUCKETS = Helpers.mapOf(DyeColor.class, color ->
-            register("bucket/glass/" + color.getSerializedName(), () -> new BucketItem(CoreFluids.COLORED_GLASS.get(color).source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)))
-    );
-
-    public static final DeferredHolder<Item, Item> CLEAR_GLASS_FLUID_BUCKET = register("bucket/glass/clear", () -> new BucketItem(CoreFluids.CLEAR_GLASS.source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
-
     public static final DeferredHolder<Item, MoldItem> GLASS_MOLD = ITEMS.register("glass_mold", () -> new MoldItem(() -> 800, CoreTags.Fluids.GLASS_MOLD_ACCEPTABLE, new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item, MoldItem> GLASS_PANE_MOLD = ITEMS.register("glass_pane_mold", () -> new MoldItem(() -> 50, CoreTags.Fluids.GLASS_MOLD_ACCEPTABLE, new Item.Properties().stacksTo(16)));
     //endregion
@@ -116,8 +106,6 @@ public class CoreItems
             )
     );
 
-    public static final DeferredHolder<Item, Item> GARUM_FLUID_BUCKET = register("bucket/garum", () -> new BucketItem(CoreFluids.GARUM.source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
-
     public static final Map<CoreFoods.General, DeferredHolder<Item, Item>> FOODS = Helpers.mapOf(
             CoreFoods.General.class,
             food -> register("food/" + food.getSerializedName(), () -> new Item(new Item.Properties()))
@@ -128,10 +116,32 @@ public class CoreItems
             food -> register("food/spectrum/" + food.getSerializedName(), () -> new Item(new Item.Properties()))
     );
 
-    public static final DeferredHolder<Item, Item> TORQUE_MECHANISM = register("torque_mechanism", () -> new Item(new Item.Properties()));
+    public static final Map<CoreSimpleItems, DeferredHolder<Item, Item>> SIMPLE_ITEMS = Helpers.mapOf(
+            CoreSimpleItems.class,
+            item -> register(item.getSerializedName(), () -> new Item(new Item.Properties()))
+    );
+
+    public static final DeferredHolder<Item, Item> BRICK_MOLD = register("tool/brick_mold", () -> new Item(new Item.Properties().durability(1800)));
 
     public static final DeferredHolder<Item, Item> DEBUG_ITEM = register("influence_debug", () -> new InfluenceDebugItem(new Item.Properties()));
+    //endregion
 
+    //region Fluids
+    public static final Map<CoreSimpleFluids, DeferredHolder<Item, Item>> SIMPLE_FLUID_BUCKETS = Helpers.mapOf(CoreSimpleFluids.class,
+            fluid -> register(
+                    "bucket/" + fluid.getSerializedName(),
+                    () -> new BucketItem(CoreFluids.SIMPLE_FLUIDS.get(fluid).source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
+            )
+    );
+
+    public static final DeferredHolder<Item, Item> CLEAR_GLASS_FLUID_BUCKET = register("bucket/glass/clear", () -> new BucketItem(CoreFluids.CLEAR_GLASS.source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final Map<DyeColor, DeferredHolder<Item, Item>> COLORED_GLASS_FLUID_BUCKETS = Helpers.mapOf(DyeColor.class, color ->
+            register("bucket/glass/" + color.getSerializedName(), () -> new BucketItem(CoreFluids.COLORED_GLASS.get(color).source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)))
+    );
+
+    public static final Map<CoreMetals.MetalType, DeferredHolder<Item, Item>> METAL_FLUID_BUCKETS = Helpers.mapOf(CoreMetals.MetalType.class, metal -> !metal.hasOtherFluid(), metal ->
+            register("bucket/metal/" + metal.name(), () -> new BucketItem(CoreFluids.METALS.get(metal).source().get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)))
+    );
     //endregion
 
     private static Item basicItem()
