@@ -1,0 +1,13 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "item": "tfc:metal/chestplate/copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:copper_backtank"
+  },
+  "second_input": {
+    "item": "create:fluid_tank"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "item": "firmalife:food/butter"
+    },
+    {
+      "tag": "c:foods/flour"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "firmalife:food/pie_dough"
+    }
+  ]
+}

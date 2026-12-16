@@ -10,8 +10,6 @@ import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Helpers;
 import net.gourmand.core.util.CoreHelpers;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -65,12 +63,12 @@ public class CauponaData
 
         public Holder.Reference<Item> getAspicItem()
         {
-            return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, getSerializedName() + "_aspic")).builtInRegistryHolder();
+            return CoreHelpers.getItemReference(CPMain.MODID, getSerializedName() + "_aspic");
         }
 
         public Holder.Reference<Fluid> getAspicFluid()
         {
-            return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(CPMain.MODID, getSerializedName())).builtInRegistryHolder();
+            return CoreHelpers.getFluidReference(CPMain.MODID, getSerializedName());
         }
     }
 
@@ -194,6 +192,8 @@ public class CauponaData
 
         public static class Items
         {
+            public static final Holder.Reference<Item> LATERES = getItemReference("lateres");
+
             public static final Holder.Reference<Item> WOLFBERRIES = getItemReference("wolfberries");
             public static final Holder.Reference<Item> WALNUT = getItemReference("walnut");
             public static final Holder.Reference<Item> GARUM_SPICE_JAR = getItemReference("garum_spice_jar");

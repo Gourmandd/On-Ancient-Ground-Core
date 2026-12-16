@@ -1,0 +1,15 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "tfc:kaolin_clay"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.5,
+      "id": "tfc:powder/kaolinite"
+    }
+  ]
+}

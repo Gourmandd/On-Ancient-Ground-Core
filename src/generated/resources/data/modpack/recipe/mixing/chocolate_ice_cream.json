@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "firmalife:food/vanilla_ice_cream"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "firmalife:chocolate"
+    }
+  ],
+  "results": [
+    {
+      "id": "firmalife:food/chocolate_ice_cream"
+    }
+  ]
+}

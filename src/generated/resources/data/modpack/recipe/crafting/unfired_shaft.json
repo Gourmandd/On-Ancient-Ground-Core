@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "tfc:axles"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "tfc:powder/kaolinite"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "modpack:unfired_shaft"
+  }
+}

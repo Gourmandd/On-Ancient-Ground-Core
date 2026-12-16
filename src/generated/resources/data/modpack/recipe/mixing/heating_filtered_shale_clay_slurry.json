@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "modpack:filtered_shale_clay_slurry"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.2,
+      "id": "tfc:powder/kaolinite"
+    },
+    {
+      "chance": 0.1,
+      "id": "tfc:powder/kaolinite"
+    },
+    {
+      "chance": 0.2,
+      "id": "tfc:powder/flux"
+    },
+    {
+      "chance": 0.2,
+      "id": "tfc:powder/malachite"
+    }
+  ]
+}

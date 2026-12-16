@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "spectrum:shale_clay"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.5,
+      "id": "tfc:rock/loose/shale"
+    },
+    {
+      "amount": 1000,
+      "id": "modpack:shale_clay_slurry"
+    }
+  ]
+}

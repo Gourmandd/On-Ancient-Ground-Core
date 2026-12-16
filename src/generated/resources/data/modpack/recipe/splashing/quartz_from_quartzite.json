@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    [
+      {
+        "item": "tfc:rock/loose/quartzite"
+      },
+      {
+        "item": "tfc:rock/mossy_loose/quartzite"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "chance": 0.5,
+      "id": "minecraft:quartz"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfc:raw_sandstone/red"
+    }
+  ],
+  "results": [
+    {
+      "id": "quark:jasper"
+    }
+  ]
+}

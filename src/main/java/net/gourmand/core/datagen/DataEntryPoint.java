@@ -8,7 +8,9 @@ import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.datagen.book.CoreMultiblockProvider;
 import net.gourmand.core.datagen.book.guide.GuideBook;
 import net.gourmand.core.datagen.providers.*;
-import net.gourmand.core.datagen.recipes.*;
+import net.gourmand.core.datagen.recipes.create.*;
+import net.gourmand.core.datagen.recipes.createAddition.ChargingRecipes;
+import net.gourmand.core.datagen.recipes.createAddition.RollingRecipes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +31,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
-
+@SuppressWarnings("SameParameterValue")
 public final class DataEntryPoint
 {
     @SubscribeEvent
@@ -68,17 +70,25 @@ public final class DataEntryPoint
 
         final var knappingTypes = add(event, new BuiltInKnappingTypes(output, lookup)).output();
 
-        add(event, new BuiltinRecipes(output, lookup, CompletableFuture.allOf(fluidHeat, knappingTypes), itemHeat));
-        add(event, new CompactingRecipes(output, lookup));
+        //Create
+        add(event, new MixingRecipes(output, lookup));
         add(event, new CuttingRecipes(output, lookup));
-        add(event, new RollingRecipes(output, lookup));
-        add(event, new PressingRecipes(output, lookup));
-        add(event, new DeployingRecipes(output, lookup));
-        add(event, new CrushingRecipes(output, lookup));
-        add(event, new MillingRecipes(output, lookup));
-        add(event, new ItemApplicationRecipes(output, lookup));
         add(event, new FillingRecipes(output, lookup));
+        add(event, new MillingRecipes(output, lookup));
+        add(event, new PressingRecipes(output, lookup));
+        add(event, new HauntingRecipes(output, lookup));
+        add(event, new CrushingRecipes(output, lookup));
+        add(event, new DeployingRecipes(output, lookup));
+        add(event, new SplashingRecipes(output, lookup));
+        add(event, new CompactingRecipes(output, lookup));
+        add(event, new ItemApplicationRecipes(output, lookup));
         add(event, new SequencedAssemblyRecipes(output, lookup));
+
+        //create additions
+        add(event, new RollingRecipes(output, lookup));
+        add(event, new ChargingRecipes(output, lookup));
+
+        add(event, new BuiltinRecipes(output, lookup, CompletableFuture.allOf(fluidHeat, knappingTypes), itemHeat));
 
         addLoot(lookup, output, event, BuiltinBlockLootTables::new, LootContextParamSets.BLOCK);
 
@@ -97,13 +107,23 @@ public final class DataEntryPoint
         return event.getGenerator().addProvider(true, provider);
     }
 
-    private static void addLoot(CompletableFuture<HolderLookup.Provider> lookup, PackOutput output, GatherDataEvent event, Function<HolderLookup.Provider, LootTableSubProvider> provider, LootContextParamSet set)
+    private static void addLoot
+    (
+        CompletableFuture<HolderLookup.Provider> lookup,
+        PackOutput output,
+        GatherDataEvent event,
+        Function<HolderLookup.Provider, LootTableSubProvider> provider,
+        LootContextParamSet set
+    )
     {
         add(event,
                 new LootTableProvider(
                         output,
                         Collections.emptySet(),
-                        List.of(new LootTableProvider.SubProviderEntry(provider, set), new LootTableProvider.SubProviderEntry(BuiltinDepositLootTables::new, LootContextParamSets.EMPTY)),
+                        List.of(
+                                new LootTableProvider.SubProviderEntry(provider, set),
+                                new LootTableProvider.SubProviderEntry(BuiltinDepositLootTables::new, LootContextParamSets.EMPTY)
+                        ),
                         lookup
                 )
         );

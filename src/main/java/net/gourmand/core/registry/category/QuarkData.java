@@ -3,6 +3,7 @@ package net.gourmand.core.registry.category;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import org.violetmoon.quark.base.Quark;
+import org.violetmoon.quark.content.building.module.MidoriModule;
 import org.violetmoon.quark.content.building.module.MoreStoneVariantsModule;
 import org.violetmoon.quark.content.world.module.NewStoneTypesModule;
 
@@ -19,6 +20,8 @@ public class QuarkData {
             public static final Block LIMESTONE = NewStoneTypesModule.limestoneBlock;
             public static final Block JASPER = NewStoneTypesModule.jasperBlock;
             public static final Block SHALE = NewStoneTypesModule.shaleBlock;
+
+            public static final Block MIDORI_BLOCK = MidoriModule.blocks.getFirst();
 
             public static final ResourceLocation LIMESTONE_LOCATION = Quark.asResource("limestone");
             public static final ResourceLocation JASPER_LOCATION = Quark.asResource("jasper");

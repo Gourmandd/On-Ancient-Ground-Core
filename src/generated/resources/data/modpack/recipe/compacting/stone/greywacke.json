@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfc:raw_sandstone/black"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:smooth_basalt"
+    }
+  ]
+}

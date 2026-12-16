@@ -1,0 +1,17 @@
+{
+  "type": "tfc:glassworking",
+  "batch": {
+    "tag": "tfc:glass_batches"
+  },
+  "operations": [
+    "tfc:nickel",
+    "tfc:blow",
+    "tfc:stretch",
+    "tfc:roll",
+    "tfc:saw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "modpack:lens/brown"
+  }
+}

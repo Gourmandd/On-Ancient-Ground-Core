@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "firmalife:treated_wood"
+    },
+    {
+      "item": "tfc:metal/ingot/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:andesite_casing"
+    }
+  ]
+}

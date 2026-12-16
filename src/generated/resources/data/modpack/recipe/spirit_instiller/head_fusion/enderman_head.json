@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:neolith"
+  },
+  "experience": 4.0,
+  "ingredient1": {
+    "item": "minecraft:zombie_head"
+  },
+  "ingredient2": {
+    "count": 2,
+    "item": "spectrum:nightdew_sprout"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/nightdew_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:enderman_head"
+  },
+  "time": 800
+}

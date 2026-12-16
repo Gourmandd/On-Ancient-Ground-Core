@@ -2,7 +2,11 @@ package net.gourmand.core.datagen.providers;
 
 import com.mojang.serialization.Codec;
 import net.gourmand.core.AncientGroundCore;
-import net.gourmand.core.datagen.recipes.*;
+import net.gourmand.core.datagen.recipes.CraftingRecipes;
+import net.gourmand.core.datagen.recipes.firmalife.MixingBowlRecipes;
+import net.gourmand.core.datagen.recipes.firmalife.OvenRecipes;
+import net.gourmand.core.datagen.recipes.spectrum.*;
+import net.gourmand.core.datagen.recipes.tfc.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -21,11 +25,13 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class BuiltinRecipes extends RecipeProvider implements
-        WeldingRecipes, AnvilRecipes, HeatingRecipes,
-        CastingRecipes, CraftingRecipes, AlloyRecipes,
-        KnappingRecipes, CollapseRecipes, GlassworkingRecipes,
-        QuernRecipes, PotRecipes, MixingBowlRecipes,
-        OvenRecipes, LoomRecipes
+    WeldingRecipes, AnvilRecipes, HeatingRecipes,
+    CastingRecipes, CraftingRecipes, AlloyRecipes,
+    KnappingRecipes, CollapseRecipes, GlassworkingRecipes,
+    QuernRecipes, PotRecipes, MixingBowlRecipes,
+    OvenRecipes, LoomRecipes, CinderhearthRecipes,
+    LiquidCrystalConvertingRecipes, MidnightSolutionConvertingRecipes, SpiritInstillerRecipes,
+    TitrationBarrelRecipes
 {
 
     final Set<ResourceLocation> removedRecipes = new HashSet<>();
@@ -36,7 +42,9 @@ public class BuiltinRecipes extends RecipeProvider implements
     // we can ensure that the recipe will NEVER pass the condition - aka, if it is using a false condition. This is the most effective
     // way to remove recipes, that generates the least amount of log spam, but NeoForge's condition serializer won't let us not write
     // a real, actual recipe.
-    final Codec<Unit> emptyRecipeCodec = Codec.STRING.fieldOf("type").codec().listOf().fieldOf("neoforge:conditions").xmap(l -> Unit.INSTANCE, r -> List.of("neoforge:false")).codec();
+    final Codec<Unit> emptyRecipeCodec = Codec.STRING
+            .fieldOf("type").codec().listOf()
+            .fieldOf("neoforge:conditions").xmap(l -> Unit.INSTANCE, r -> List.of("neoforge:false")).codec();
     private final CompletableFuture<?> before;
     RecipeOutput output;
 
@@ -51,23 +59,30 @@ public class BuiltinRecipes extends RecipeProvider implements
     @Override
     protected void buildRecipes(@NotNull RecipeOutput recipeOutput)
     {
-
         this.output = recipeOutput;
 
-        weldingRecipes();
+        craftingRecipes();
+
+        potRecipes();
         anvilRecipes();
+        loomRecipes();
+        quernRecipes();
         heatingRecipes();
         castingRecipes();
-        craftingRecipes();
         alloyingRecipes();
+        weldingRecipes();
         knappingRecipes();
         collapseRecipes();
         glassworkingRecipes();
-        quernRecipes();
-        potRecipes();
-        mixingBowlRecipes();
+
         ovenRecipes();
-        loomRecipes();
+        mixingBowlRecipes();
+
+        cinderhearthRecipes();
+        spiritInstillerRecipes();
+        titrationBarrelRecipes();
+        liquidCrystalConvertingRecipes();
+        midnightSolutionConvertingRecipes();
     }
 
     @Override

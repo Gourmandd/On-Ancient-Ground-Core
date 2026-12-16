@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "tfc:limewater"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfc:glue"
+    }
+  ]
+}

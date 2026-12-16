@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "firmalife:spice/vanilla"
+    },
+    {
+      "item": "firmalife:food/butter"
+    },
+    {
+      "tag": "c:foods/flour"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "firmalife:food/cookie_dough"
+    }
+  ]
+}

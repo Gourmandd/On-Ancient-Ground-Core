@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "create:empty_blaze_burner"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "P#P",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:blaze_burner"
+  }
+}

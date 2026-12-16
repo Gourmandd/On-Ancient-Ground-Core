@@ -1,5 +1,6 @@
 package net.gourmand.core.registry.category;
 
+import com.redstoneguy10ls.lithiccoins.common.items.CoinMaterial;
 import net.dries007.tfc.common.LevelTier;
 import net.dries007.tfc.common.TFCArmorMaterials;
 import net.dries007.tfc.common.TFCTiers;
@@ -15,7 +16,10 @@ import net.gourmand.core.registry.CoreFluids;
 import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -103,13 +107,13 @@ public class CoreMetals
         }
 
         @Override
-        public Block getBlock(Metal.BlockType blockType)
+        public @NotNull Block getBlock(Metal.@NotNull BlockType blockType)
         {
             return CoreBlocks.METALS.get(this).get(blockType).get();
         }
 
         @Override
-        public MapColor mapColor()
+        public @NotNull MapColor mapColor()
         {
             return mapColor;
         }
@@ -120,7 +124,7 @@ public class CoreMetals
         }
 
         @Override
-        public Rarity rarity()
+        public @NotNull Rarity rarity()
         {
             return rarity;
         }
@@ -132,7 +136,7 @@ public class CoreMetals
         }
 
         @Override
-        public String getSerializedName()
+        public @NotNull String getSerializedName()
         {
             return serializedName;
         }
@@ -225,6 +229,17 @@ public class CoreMetals
                 case BASE_OXIDIZED -> Metal.ROSE_GOLD;
                 case EQUIPMENT_OXIDIZED -> Metal.COPPER;
                 default -> Metal.BISMUTH;
+            };
+        }
+
+        public CoinMaterial getCoinMaterial()
+        {
+            return switch (this)
+            {
+                case ALUMINIUM -> CoinMaterial.ALUMINUM;
+                case ELECTRUM -> CoinMaterial.ELECTRUM;
+                case LEAD -> CoinMaterial.LEAD;
+                default -> null;
             };
         }
 

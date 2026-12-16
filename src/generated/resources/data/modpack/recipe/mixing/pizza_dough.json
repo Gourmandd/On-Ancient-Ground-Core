@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "tfc:powder/salt"
+    },
+    {
+      "item": "firmalife:spice/basil_leaves"
+    },
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "tfc:olive_oil"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "firmalife:food/pizza_dough"
+    }
+  ]
+}

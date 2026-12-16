@@ -1,0 +1,12 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "createbigcannons:autocannon_barrel_cast_mould"
+    },
+    {
+      "tag": "c:tools/saw"
+    }
+  ],
+  "results": []
+}

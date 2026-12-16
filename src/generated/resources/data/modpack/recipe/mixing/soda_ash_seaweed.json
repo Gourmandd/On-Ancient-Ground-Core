@@ -1,0 +1,15 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "tfc:food/dried_seaweed"
+    }
+  ],
+  "results": [
+    {
+      "count": 3,
+      "id": "tfc:powder/soda_ash"
+    }
+  ]
+}

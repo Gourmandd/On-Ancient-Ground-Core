@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "caupona:scalded_milk"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "count": 4,
+      "tag": "c:sweet_spices"
+    }
+  ],
+  "min_fermentation_time_hours": 1,
+  "result": {
+    "count": 12,
+    "id": "create:builders_tea"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

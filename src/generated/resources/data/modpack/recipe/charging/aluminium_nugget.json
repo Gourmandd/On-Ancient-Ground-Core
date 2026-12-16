@@ -1,0 +1,15 @@
+{
+  "type": "createaddition:charging",
+  "energy": 1000,
+  "ingredients": [
+    {
+      "item": "modpack:raw_aluminium_mixture"
+    }
+  ],
+  "max_charge_rate": 200,
+  "results": [
+    {
+      "id": "modpack:aluminium_nugget"
+    }
+  ]
+}

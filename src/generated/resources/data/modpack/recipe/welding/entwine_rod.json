@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "item": "tfc:metal/ingot/wrought_iron"
+  },
+  "result": {
+    "count": 8,
+    "id": "architects_palette:entwine_rod"
+  },
+  "second_input": {
+    "item": "minecraft:ender_pearl"
+  },
+  "tier": 2
+}

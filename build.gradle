@@ -189,6 +189,7 @@ dependencies {
     implementation "curse.maven:precision-prospecting-700638:8672142"
     implementation "curse.maven:tfc-hammer-time-unofficial-port-1499600:8669437"
     implementation "curse.maven:arborfirmacraft-877545:8722148"
+    implementation "curse.maven:lithic-coins-993733:8055377"
 
     // Spectrum Dependencies
     implementation "curse.maven:spectrum-556967:9914283"

@@ -1,0 +1,18 @@
+{
+  "type": "tfc:glassworking",
+  "batch": {
+    "tag": "tfc:glass_batches"
+  },
+  "operations": [
+    "tfc:graphite",
+    "tfc:soda_ash",
+    "tfc:blow",
+    "tfc:stretch",
+    "tfc:roll",
+    "tfc:saw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "modpack:lens/gray"
+  }
+}

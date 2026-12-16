@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "item": "tfc:volcanic_glass_batch"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:blue_stained_glass"
+    }
+  ],
+  "time": 100
+}

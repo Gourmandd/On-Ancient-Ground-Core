@@ -1,0 +1,13 @@
+{
+  "type": "create:haunting",
+  "ingredients": [
+    {
+      "item": "tfc:food/tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "farmersdelight:rotten_tomato"
+    }
+  ]
+}

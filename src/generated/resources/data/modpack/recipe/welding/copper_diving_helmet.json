@@ -1,0 +1,13 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "item": "tfc:metal/helmet/copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:copper_diving_helmet"
+  },
+  "second_input": {
+    "tag": "c:glass_panes/cheap"
+  }
+}

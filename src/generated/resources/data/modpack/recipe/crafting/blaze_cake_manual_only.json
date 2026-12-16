@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:blaze_cake_base"
+    },
+    {
+      "type": "tfc:fluid_content",
+      "fluid": {
+        "amount": 250,
+        "fluid": "minecraft:lava"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:blaze_cake"
+  }
+}

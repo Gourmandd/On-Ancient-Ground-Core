@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "tfc:jute_net"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "modpack:shale_clay_slurry"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfc:dirty_jute_net"
+    },
+    {
+      "amount": 1000,
+      "id": "modpack:filtered_shale_clay_slurry"
+    }
+  ]
+}

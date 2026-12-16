@@ -1,0 +1,13 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "item": "tfc:metal/rod/copper"
+  },
+  "result": {
+    "count": 2,
+    "id": "create:transmitter"
+  },
+  "second_input": {
+    "item": "minecraft:redstone_torch"
+  }
+}

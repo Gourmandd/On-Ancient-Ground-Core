@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "caupona:sugar_spice_jar"
+  }
+}

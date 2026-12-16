@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T13:58:31.462603234	modpack's processing recipes: compacting
+// 1.21.1	2026-12-14T11:43:03.019986443	modpack's processing recipes: compacting
 8fe6061f2555bf788047b6dceaf5bbd9c0c802d9 data/modpack/recipe/compacting/dye/black.json
 767c6460fa18063623c48e6dd0d5aa076119af0d data/modpack/recipe/compacting/dye/blue.json
 3c7f0cffdc8b418f420d996be1dcee59020d8b07 data/modpack/recipe/compacting/dye/brown.json
@@ -106,6 +106,7 @@ c9ae53dbc028376dec6d592ea3abf1c6db009001 data/modpack/recipe/compacting/metal/sh
 88fd7babf47c7a10abb6a880672491f797ce5f8c data/modpack/recipe/compacting/metal/sheet/sterling_silver.json
 ee8cd7653c5df7af56a45d2986ed08cdb34065f1 data/modpack/recipe/compacting/metal/sheet/tin.json
 c0f61a7ef3645628683a7454687d68357201bad2 data/modpack/recipe/compacting/metal/sheet/zinc.json
+aca49bbbd4194077ac3be02530e5ce2da18ad3fe data/modpack/recipe/compacting/midori.json
 6ea9d9aacb1b222da288f25d77b5d3cab1fac417 data/modpack/recipe/compacting/molten_glass/black.json
 02fde58ffe1823c204884e163164431094d565aa data/modpack/recipe/compacting/molten_glass/blue.json
 a3b4b405e4758c77bc1a1cc35b89c5bcae6aad68 data/modpack/recipe/compacting/molten_glass/brown.json
@@ -130,3 +131,8 @@ a899a393efdb67c04782f6d8e6061fc5f0d7c00b data/modpack/recipe/compacting/sand/pin
 2f5231413061ddfc54db391e417ccf0a327a3b47 data/modpack/recipe/compacting/sand/red.json
 c8a1e2d13b581c2be948be4f3717a8a814b5b0bc data/modpack/recipe/compacting/sand/white.json
 2f749d4f52a33a5b372b21b8c32ab16e0552884f data/modpack/recipe/compacting/sand/yellow.json
+96b26dc11d4e68bf5a922f455c9d62f0fa178a99 data/modpack/recipe/compacting/stone/greywacke.json
+29d2faaae7231aeb9f95da5e0e8c9046310b906a data/modpack/recipe/compacting/stone/red_sandstone.json
+9b2473e7c5d9d3fcaa7e1d7eee7713be396a1468 data/modpack/recipe/compacting/stone/sandstone.json
+8fed60915fed184f8928031feb8932747b73cd43 data/modpack/recipe/compacting/stone/soapstone.json
+9d0ff30d5ed06691aa4bb4364565d9e587bb40ad data/modpack/recipe/compacting/stone/travertine.json

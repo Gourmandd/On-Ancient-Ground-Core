@@ -1,0 +1,13 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "item": "tfc:lens"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:goggles"
+  },
+  "second_input": {
+    "item": "tfc:lens"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "tfc:powder/salt"
+    },
+    {
+      "item": "tfc:food/tomato"
+    },
+    {
+      "item": "tfc:food/garlic"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "count": 5,
+      "id": "firmalife:food/tomato_sauce"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "tfc:glassworking",
+  "batch": {
+    "item": "tfc:silica_glass_batch"
+  },
+  "operations": [
+    "tfc:blow",
+    "tfc:iron",
+    "tfc:soda_ash",
+    "tfc:pinch",
+    "tfc:saw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  }
+}

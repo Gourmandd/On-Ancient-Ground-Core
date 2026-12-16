@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "createbigcannons:sliding_breech_cast_mould"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "results": [
+    {
+      "id": "createbigcannons:small_cast_mould"
+    }
+  ]
+}

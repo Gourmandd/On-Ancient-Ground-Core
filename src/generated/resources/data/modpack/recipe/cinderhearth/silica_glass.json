@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "item": "tfc:silica_glass_batch"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:glass"
+    }
+  ],
+  "time": 100
+}

@@ -1,0 +1,6 @@
+// 1.21.1	2026-12-15T11:28:10.729392258	modpack's processing recipes: splashing
+1e4ff3a8e1204ee8158c3b6d0e1f79e9bcc14248 data/modpack/recipe/splashing/jute_fiber.json
+75954e91ea45b100cbfd2d07e2573d339910cdcc data/modpack/recipe/splashing/jute_net.json
+63fa6747a5ea7c8124b00c98d4aaf05e7d5823e4 data/modpack/recipe/splashing/papyrus_strip.json
+a817bd034a0d9926ff9769733c123c0576cef94c data/modpack/recipe/splashing/quartz_from_granite.json
+8f094f71e3abf3f533349a49fd9da7487fd2e6bb data/modpack/recipe/splashing/quartz_from_quartzite.json

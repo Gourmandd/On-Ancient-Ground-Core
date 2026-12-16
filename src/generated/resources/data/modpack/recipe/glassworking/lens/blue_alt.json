@@ -1,0 +1,17 @@
+{
+  "type": "tfc:glassworking",
+  "batch": {
+    "item": "tfc:silica_glass_batch"
+  },
+  "operations": [
+    "tfc:copper",
+    "tfc:blow",
+    "tfc:stretch",
+    "tfc:roll",
+    "tfc:saw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "modpack:lens/blue"
+  }
+}

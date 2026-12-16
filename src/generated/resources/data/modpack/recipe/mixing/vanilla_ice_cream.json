@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "item": "firmalife:ice_shavings"
+    },
+    {
+      "item": "firmalife:spice/vanilla"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "firmalife:cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "firmalife:food/vanilla_ice_cream"
+    }
+  ]
+}

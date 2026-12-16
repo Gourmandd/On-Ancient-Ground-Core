@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:liquid_crystal_converting",
+  "ingredient": {
+    "item": "create:crushed_raw_uranium"
+  },
+  "required_advancement": "spectrum:midgame/enter_liquid_crystal",
+  "result": {
+    "count": 1,
+    "id": "minecraft:glowstone_dust"
+  }
+}

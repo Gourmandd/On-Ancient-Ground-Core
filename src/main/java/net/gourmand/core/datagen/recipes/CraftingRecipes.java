@@ -1,11 +1,21 @@
 package net.gourmand.core.datagen.recipes;
 
+import com.eerussianguy.firmalife.common.items.FLFood;
+import com.eerussianguy.firmalife.common.items.FLItems;
+import com.phantomwing.rusticdelight.item.ModItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.therighthon.afc.common.blocks.AFCWood;
 import com.therighthon.afc.common.items.AFCItems;
+import de.dafuqs.spectrum.registries.SpectrumBlocks;
+import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.wood.Wood;
+import net.dries007.tfc.common.items.HideItemType;
+import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
+import net.dries007.tfc.common.recipes.ingredients.FluidContentIngredient;
 import net.dries007.tfc.util.Metal;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
@@ -18,6 +28,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -27,6 +39,10 @@ import static net.dries007.tfc.util.DataGenerationHelpers.Builder;
 
 public interface CraftingRecipes extends Recipes
 {
+    String MANUAL_ONLY = "manual_only";
+    String SPECTRUM_EXTRA = "wood/spectrum_extras";
+    String BRICK_BLOCK_EXTRA = "rock/bricks/extra";
+
 
     default void craftingRecipes()
     {
@@ -34,6 +50,8 @@ public interface CraftingRecipes extends Recipes
         generateCeramic();
         generateWood();
         generateRock();
+        generateFood();
+        generateMisc();
     }
 
     private void generateMetal()
@@ -170,6 +188,32 @@ public interface CraftingRecipes extends Recipes
         });
          */
         //endregion
+
+        //region Misc
+        recipe()
+                .input(Ingredient.of(Tags.Items.RODS_WOODEN))
+                .input(Ingredient.of(CoreItems.SNOW_SHOVEL_HEAD.get()))
+                .copyForging()
+                .shapeless(CoreItems.SNOW_SHOVEL.get());
+
+        recipe()
+                .input('#', TFCItems.METAL_ITEMS.get(Metal.COPPER).get(Metal.ItemType.INGOT))
+                .pattern("###", "###", "###")
+                .shaped(Blocks.COPPER_BLOCK);
+
+        recipe()
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .input(Ingredient.of(Items.REDSTONE))
+                .shapeless(CoreItems.SIMPLE_ITEMS.get(CoreSimpleItems.RAW_ALUMINIUM_MIXTURE).get(), 4);
+
+        //endregion
     }
 
     private void generateCeramic()
@@ -230,13 +274,13 @@ public interface CraftingRecipes extends Recipes
             final var strippedLog = woodType.getStrippedLog();
 
             //region create recipes
-            recipe()
+            recipe(SPECTRUM_EXTRA, false)
                     .input('P', planks)
                     .input('L', lumber)
                     .pattern("PLP", "PLP")
                     .shaped(woodType.getPlankFence(), 8);
 
-            recipe()
+            recipe(SPECTRUM_EXTRA, false)
                     .input('P', planks)
                     .input('L', lumber)
                     .pattern("LPL", "LPL")
@@ -268,9 +312,9 @@ public interface CraftingRecipes extends Recipes
                     .damageInputs()
                     .shapeless(lumber, 2);
 
-            recipe().to2x2(lumber, planks, 1);
+            recipe(SPECTRUM_EXTRA, false).to2x2(lumber, planks, 1);
 
-            recipe()
+            recipe(SPECTRUM_EXTRA, false)
                     .input('L', lumber)
                     .pattern("LL")
                     .shaped(woodType.getPressurePlate());
@@ -298,12 +342,12 @@ public interface CraftingRecipes extends Recipes
                     .pattern("PPP", "L L", "S S")
                     .shaped(blocks.get(Wood.BlockType.SHELF).get(), 2);
 
-            recipe()
+            recipe(SPECTRUM_EXTRA, false)
                     .input('#', planks)
                     .pattern("###")
                     .shaped(woodType.getPlankSlab(), 6);
 
-            recipe()
+            recipe(SPECTRUM_EXTRA, false)
                     .input('#', planks)
                     .pattern("#  ", "## ", "###")
                     .shaped(woodType.getPlankStairs(), 8);
@@ -342,12 +386,12 @@ public interface CraftingRecipes extends Recipes
 
             if (woodType.isNoxfungi() || woodType == SpectrumWood.WEEPING_GALA)
             {
-                recipe()
+                recipe(SPECTRUM_EXTRA, false)
                         .input('L', lumber)
                         .pattern("LL", "LL", "LL")
                         .shaped(woodType.getDoor());
 
-                recipe()
+                recipe(SPECTRUM_EXTRA, false)
                         .input('L', lumber)
                         .pattern("LLL", "LLL")
                         .shaped(woodType.getTrapdoor(), 2);
@@ -429,6 +473,26 @@ public interface CraftingRecipes extends Recipes
                     .shaped(CoreBlocks.AFC_WOOD_SHUTTERS.get(wood).get(), 16);
         }
         //endregion
+
+        //region Misc
+        recipe()
+                .input(Ingredient.of(Blocks.BAMBOO_BLOCK))
+                .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                .damageInputs()
+                .shapeless(Blocks.BAMBOO_PLANKS);
+
+        recipe()
+                .input('#', Blocks.BAMBOO_PLANKS)
+                .input('S', Items.STICK)
+                .pattern(" S ", "###", "###")
+                .shaped(Items.BAMBOO_RAFT);
+
+        recipe()
+                .input(Ingredient.of(TFCTags.Items.WORKBENCHES))
+                .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                .damageInputs()
+                .shapeless(Blocks.CRAFTING_TABLE);
+        //endregion
     }
 
     private void generateRock()
@@ -451,7 +515,7 @@ public interface CraftingRecipes extends Recipes
                     .damageInputs()
                     .shapeless(BRICK_ITEM);
 
-            recipe().bricksWithMortar(BRICK_ITEM, CategoryUtil.CoreRock.TO_BRICK_BLOCK.get(rockType).value(), 4);
+            recipe(BRICK_BLOCK_EXTRA, false).bricksWithMortar(BRICK_ITEM, CategoryUtil.CoreRock.TO_BRICK_BLOCK.get(rockType).value(), 4);
 
             recipe()
                     .input(MAP.get(Rock.BlockType.COBBLE).get())
@@ -511,6 +575,109 @@ public interface CraftingRecipes extends Recipes
         }
     }
 
+    private void generateFood()
+    {
+        recipe()
+                .input(Ingredient.of(SpectrumBlocks.AMARANTH_BUSHEL.asItem()))
+                .inputIsPrimary(TFCTags.Items.TOOLS_KNIFE)
+                .damageInputs()
+                .copyFood()
+                .extraProduct(TFCItems.STRAW)
+                .shapeless(SpectrumItems.AMARANTH_GRAINS);
+
+        recipe(MANUAL_ONLY)
+                .input(Ingredient.of(FLItems.FOODS.get(FLFood.MILK_CURD)))
+                .inputIsPrimary(TFCItems.MOLDS.get(Metal.ItemType.INGOT))
+                .copyFood()
+                .shapeless(CoreItems.FOODS.get(CoreFoods.General.BRIE).get());
+
+        //region FirmaLife
+        recipe()
+                .input(Ingredient.of(FLItems.BEESWAX))
+                .input(Ingredient.of(FLItems.FOODS.get(FLFood.RAW_HONEY)))
+                .shapeless(Items.HONEYCOMB);
+
+        recipe("from_block")
+                .input(Ingredient.of(Blocks.HONEY_BLOCK))
+                .shapeless(FLItems.FOODS.get(FLFood.RAW_HONEY), 4);
+
+        recipe()
+                .input('#', FLItems.FOODS.get(FLFood.RAW_HONEY))
+                .pattern("##", "##")
+                .shaped(Blocks.HONEY_BLOCK);
+
+        recipe()
+                .input(Ingredient.of(Blocks.FLOWER_POT))
+                .input(Ingredient.of(TFCTags.Items.SWEETENERS))
+                .input(Ingredient.of(TFCTags.Items.SWEETENERS))
+                .input(Ingredient.of(TFCTags.Items.SWEETENERS))
+                .input(Ingredient.of(TFCTags.Items.SWEETENERS))
+                .shapeless(CauponaData.References.Items.SUGAR_SPICE_JAR.value());
+        //endregion
+    }
+
+    private void generateMisc()
+    {
+        recipe("from_cotton_boll")
+                .input(Ingredient.of(ModItems.COTTON_BOLL))
+                .inputIsPrimary(TFCItems.SPINDLE)
+                .damageInputs()
+                .shapeless(Items.STRING, 6);
+
+        recipe()
+                .input(Ingredient.of(Items.BRICK))
+                .inputIsPrimary(TFCTags.Items.TOOLS_CHISEL)
+                .damageInputs()
+                .shapeless(CauponaData.References.Items.LATERES.value());
+
+        recipe("small_hide")
+                .input(Ingredient.of(Tags.Items.STRINGS))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.SMALL)))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.SMALL)))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.SMALL)))
+                .shapeless(Items.BUNDLE);
+
+        recipe("mixed_hide")
+                .input(Ingredient.of(Tags.Items.STRINGS))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.MEDIUM)))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.SMALL)))
+                .shapeless(Items.BUNDLE);
+
+        recipe("large_hide")
+                .input(Ingredient.of(Tags.Items.STRINGS))
+                .input(Ingredient.of(TFCItems.HIDES.get(HideItemType.RAW).get(HideItemType.Size.LARGE)))
+                .shapeless(Items.BUNDLE);
+
+        recipe("leather")
+                .input(Ingredient.of(Tags.Items.STRINGS))
+                .input(Ingredient.of(Items.LEATHER))
+                .shapeless(Items.BUNDLE);
+
+        recipe(MANUAL_ONLY)
+                .input(Ingredient.of(TFCItems.MOLDS.get(Metal.ItemType.INGOT)))
+                .inputIsPrimary(TFCTags.Items.TOOLS_HAMMER)
+                .damageInputs()
+                .shapeless(CoreItems.BRICK_MOLD.get());
+
+        recipe(MANUAL_ONLY)
+                .input(Ingredient.of(AllItems.BLAZE_CAKE_BASE))
+                .input(FluidContentIngredient.of(Fluids.LAVA, 250))
+                .shapeless(AllItems.BLAZE_CAKE);
+
+        recipe()
+                .input('#', AllItems.EMPTY_BLAZE_BURNER)
+                .input('P', Items.BLAZE_POWDER)
+                .pattern("PPP", "P#P", "PPP")
+                .shaped(AllBlocks.BLAZE_BURNER);
+
+        recipe()
+                .input(Ingredient.of(TFCTags.Items.AXLES))
+                .input(Ingredient.of(Items.CLAY_BALL))
+                .input(Ingredient.of(Items.CLAY_BALL))
+                .input(Ingredient.of(TFCItems.POWDERS.get(Powder.KAOLINITE)))
+                .shapeless(CoreItems.SIMPLE_ITEMS.get(CoreSimpleItems.UNFIRED_SHAFT).get(), 4);
+    }
+
     private void addDecorations(ItemLike input, CoreDecorationBlockHolder output)
     {
         recipe().input('#', input).pattern("###").shaped(output.slab().get(), 6);
@@ -529,11 +696,24 @@ public interface CraftingRecipes extends Recipes
 
     private Builder recipe(String suffix)
     {
+        return recipe(suffix, true);
+    }
+
+    private Builder recipe(String addition, boolean after)
+    {
         return new Builder((name, r) ->
         {
-            assert !suffix.startsWith("_") : "recipe(String suffix) shouldn't start with an '_', it is added for you!";
             assert name == null : "Cannot use a named recipe and recipe(String suffix) at the same time!";
-            add(nameOf(r.getResultItem(lookup()).getItem()) + "_" + suffix, r);
+            if (after)
+            {
+                assert !addition.startsWith("_") : "recipe(String addition) shouldn't start with an '_' if its a suffix, it is added for you!";
+                add(nameOf(r.getResultItem(lookup()).getItem()) + "_" + addition, r);
+            }
+            else
+            {
+                assert !addition.endsWith("/") : "recipe(String addition) shouldn't end with an '/' if its a prefix, it is added for you!";
+                add(addition + "/" + nameOf(r.getResultItem(lookup()).getItem()) , r);
+            }
         });
     }
 }

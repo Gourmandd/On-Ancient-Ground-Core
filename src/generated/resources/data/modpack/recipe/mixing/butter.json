@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "tfc:powder/salt"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "firmalife:cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "firmalife:food/butter"
+    }
+  ]
+}

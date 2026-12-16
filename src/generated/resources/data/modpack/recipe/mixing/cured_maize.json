@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "tfc:food/maize_grain"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "tfc:limewater"
+    }
+  ],
+  "results": [
+    {
+      "id": "firmalife:food/cured_maize"
+    }
+  ]
+}
