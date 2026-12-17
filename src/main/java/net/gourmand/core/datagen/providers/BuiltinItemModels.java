@@ -2,7 +2,6 @@ package net.gourmand.core.datagen.providers;
 
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.common.blocks.OreDeposit;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
 import net.dries007.tfc.common.blocks.wood.Wood;
@@ -13,8 +12,8 @@ import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.*;
-import net.gourmand.core.util.data.DummyFluidContainerModel;
 import net.gourmand.core.util.TextureUtil;
+import net.gourmand.core.util.data.DummyFluidContainerModel;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
@@ -31,6 +30,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.Locale;
 import java.util.Objects;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinItemModels extends ItemModelProvider
 {
 
@@ -104,7 +104,7 @@ public class BuiltinItemModels extends ItemModelProvider
             }
         }
 
-        for (Ore oreType : Ore.values())
+        for (TFCOres oreType : TFCOres.values())
         {
             for (CoreRocks rockType : CoreRocks.values())
             {

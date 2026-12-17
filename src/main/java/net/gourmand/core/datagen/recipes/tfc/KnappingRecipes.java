@@ -5,7 +5,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.Metal;
 import net.dries007.tfc.util.data.KnappingPattern;
 import net.dries007.tfc.util.data.KnappingType;
-import net.gourmand.core.datagen.providers.BuiltInKnappingTypes;
+import net.gourmand.core.datagen.providers.tfcData.BuiltInKnappingTypes;
 import net.gourmand.core.datagen.recipes.Recipes;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CoreClay;
@@ -58,7 +58,7 @@ public interface KnappingRecipes extends Recipes
             clayKnapping(clayType, CoreClay.ItemType.SHOVEL_HEAD, "X   X", "X   X", "X   X", "X   X", "XX XX");
             clayKnapping(clayType, CoreClay.ItemType.SWORD_BLADE, "  XXX", "   XX", "X   X", "XX  X", "XXXX ");
             clayKnapping(clayType, CoreClay.ItemType.SCYTHE_BLADE, "XXXXX", "X    ", "    X", "  XXX", "XXXXX");
-            clayKnapping(clayType, MAP.get(CoreClay.ItemType.BELL).get(), 1, "XXXXX", "XX XX", "X   X", "X   X", "X   X");
+            clayKnapping(clayType, MAP.get(CoreClay.ItemType.BELL).get(), "XXXXX", "XX XX", "X   X", "X   X", "X   X");
         }
 
         fireClayKnapping(CoreItems.UNFIRED_FIRE_MOLDS.get(Metal.ItemType.AXE_HEAD).get(), "X XXX", "    X", "     ", "    X", "X XXX");

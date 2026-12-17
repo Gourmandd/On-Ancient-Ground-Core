@@ -1,9 +1,10 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.common.blocks.OreDeposit;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.data.Deposit;
 import net.gourmand.core.AncientGroundCore;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.category.CoreRocks;
 import net.minecraft.core.HolderLookup;

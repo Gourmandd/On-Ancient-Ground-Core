@@ -1,4 +1,4 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.common.blocks.SandstoneBlockType;
 import net.dries007.tfc.common.blocks.TFCBlocks;

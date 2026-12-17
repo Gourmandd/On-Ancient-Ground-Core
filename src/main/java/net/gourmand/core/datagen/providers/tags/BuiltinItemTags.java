@@ -1,4 +1,4 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tags;
 
 import architectspalette.core.registry.APBlocks;
 import architectspalette.core.registry.APTags;
@@ -29,12 +29,13 @@ import net.gourmand.core.datagen.Accessors;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.*;
+import net.gourmand.core.util.CoreHelpers;
+import net.gourmand.core.util.data.RegistryOre;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -43,7 +44,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
@@ -55,18 +55,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 {
     final TagKey<Item> SHIMMERSTONE_ORES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "shimmerstone_ores"));
     final TagKey<Item> AZURITE_ORES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "azurite_ores"));
     final TagKey<Item> UPRIGHT_ON_BELT = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("create", "upright_on_belt"));
 
-    private final ExistingFileHelper.IResourceType resourceType;
-
     public BuiltinItemTags(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup)
     {
         super(event.getGenerator().getPackOutput(), Registries.ITEM, lookup, AncientGroundCore.MOD_ID, event.getExistingFileHelper());
-        this.resourceType = new ExistingFileHelper.ResourceType(PackType.SERVER_DATA, ".json", Registries.tagsDirPath(registryKey));
     }
 
     @Override
@@ -155,7 +153,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         {
             if (rockType.hasOres())
             {
-                for (Ore oreType : Ore.values())
+                for (TFCOres oreType : TFCOres.values())
                 {
                     if (oreType.hasBlock())
                     {
@@ -1223,54 +1221,54 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     private void generateMultiblock()
     {
-        addMultiBlockOre(Ore.NATIVE_COPPER, List.of(Rock.ANDESITE, Rock.BASALT, Rock.RHYOLITE, Rock.DACITE, CoreRocks.PHONOLITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.MALACHITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.DOLOMITE, Rock.MARBLE));
-        addMultiBlockOre(Ore.TETRAHEDRITE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, Rock.PHYLLITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
+        addMultiBlockOre(TFCOres.NATIVE_COPPER, List.of(Rock.ANDESITE, Rock.BASALT, Rock.RHYOLITE, Rock.DACITE, CoreRocks.PHONOLITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.MALACHITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.DOLOMITE, Rock.MARBLE));
+        addMultiBlockOre(TFCOres.TETRAHEDRITE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, Rock.PHYLLITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
 
         addMultiBlockOre(CoreOres.GALENA, List.of(Rock.LIMESTONE, Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.BLUESCHIST, CoreRocks.PERIDOTITE, CoreRocks.PHONOLITE, CoreRocks.KOMATIITE));
 
-        addMultiBlockOre(Ore.NATIVE_GOLD, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE));
-        addMultiBlockOre(Ore.NATIVE_SILVER, List.of(Rock.GRANITE, Rock.DIORITE, Rock.SCHIST, Rock.GNEISS, CoreRocks.PERIDOTITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.NATIVE_GOLD, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE));
+        addMultiBlockOre(TFCOres.NATIVE_SILVER, List.of(Rock.GRANITE, Rock.DIORITE, Rock.SCHIST, Rock.GNEISS, CoreRocks.PERIDOTITE, CoreRocks.KOMATIITE));
 
-        addMultiBlockOre(Ore.CASSITERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.GARNIERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE));
+        addMultiBlockOre(TFCOres.CASSITERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.GARNIERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, CoreRocks.PERIDOTITE));
 
-        addMultiBlockOre(Ore.HEMATITE, List.of(Rock.ANDESITE, Rock.BASALT, Rock.RHYOLITE, Rock.DACITE, CoreRocks.PHONOLITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.MAGNETITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
-        addMultiBlockOre(Ore.LIMONITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
+        addMultiBlockOre(TFCOres.HEMATITE, List.of(Rock.ANDESITE, Rock.BASALT, Rock.RHYOLITE, Rock.DACITE, CoreRocks.PHONOLITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.MAGNETITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
+        addMultiBlockOre(TFCOres.LIMONITE, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
 
-        addMultiBlockOre(Ore.BISMUTHINITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE));
-        addMultiBlockOre(Ore.SPHALERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE, CoreRocks.BLUESCHIST, CoreRocks.PERIDOTITE));
+        addMultiBlockOre(TFCOres.BISMUTHINITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE));
+        addMultiBlockOre(TFCOres.SPHALERITE, List.of(Rock.GRANITE, Rock.DIORITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE, CoreRocks.BLUESCHIST, CoreRocks.PERIDOTITE));
 
-        addMultiBlockOre(Ore.LIGNITE, TFCBlocks.LIGNITE.get());
-        addMultiBlockOre(Ore.BITUMINOUS_COAL, TFCBlocks.BITUMINOUS_COAL.get());
+        addMultiBlockOre(TFCOres.LIGNITE, TFCBlocks.LIGNITE.get());
+        addMultiBlockOre(TFCOres.BITUMINOUS_COAL, TFCBlocks.BITUMINOUS_COAL.get());
         addMultiBlockOre(CoreOres.ANTHRACITE, CoreBlocks.BASIC_ORES.get(CoreOres.ANTHRACITE).get());
 
         addMultiBlockOre(CoreOres.BAUXITE, CoreBlocks.BASIC_ORES.get(CoreOres.BAUXITE).get());
         addMultiBlockOre(CoreOres.METEORIC_IRON, CoreBlocks.BASIC_ORES.get(CoreOres.METEORIC_IRON).get());
         addMultiBlockOre(CoreOres.QUARTZ, CoreBlocks.BASIC_ORES.get(CoreOres.QUARTZ).get());
 
-        addMultiBlockOre(Ore.SULFUR, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, Rock.PHYLLITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
-        addMultiBlockOre(Ore.SALTPETER, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
-        addMultiBlockOre(Ore.SYLVITE, List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE));
-        addMultiBlockOre(Ore.BORAX, List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE));
-        addMultiBlockOre(Ore.HALITE, TFCBlocks.HALITE.get());
+        addMultiBlockOre(TFCOres.SULFUR, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, Rock.PHYLLITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
+        addMultiBlockOre(TFCOres.SALTPETER, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
+        addMultiBlockOre(TFCOres.SYLVITE, List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE));
+        addMultiBlockOre(TFCOres.BORAX, List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE));
+        addMultiBlockOre(TFCOres.HALITE, TFCBlocks.HALITE.get());
 
-        addMultiBlockOre(Ore.CINNABAR, List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.SERPENTINE, CoreRocks.BLUESCHIST));
-        addMultiBlockOre(Ore.CRYOLITE, List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.BLUESCHIST, CoreRocks.PERIDOTITE));
-        addMultiBlockOre(Ore.GRAPHITE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
+        addMultiBlockOre(TFCOres.CINNABAR, List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.SERPENTINE, CoreRocks.BLUESCHIST));
+        addMultiBlockOre(TFCOres.CRYOLITE, List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.BLUESCHIST, CoreRocks.PERIDOTITE));
+        addMultiBlockOre(TFCOres.GRAPHITE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE, Rock.SCHIST, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE));
 
-        addMultiBlockOre(Ore.GYPSUM, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
+        addMultiBlockOre(TFCOres.GYPSUM, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
 
-        addMultiBlockOre(Ore.DIAMOND, List.of(Rock.GABBRO));
-        addMultiBlockOre(Ore.AMETHYST, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE, Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE));
-        addMultiBlockOre(Ore.TOPAZ, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, CoreRocks.SERPENTINE, Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.PYRITE, List.of(Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.EMERALD, List.of(Rock.GRANITE, Rock.GABBRO, Rock.DIORITE, CoreRocks.PERIDOTITE));
-        addMultiBlockOre(Ore.RUBY, List.of(Rock.GNEISS, Rock.SCHIST));
-        addMultiBlockOre(Ore.SAPPHIRE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, CoreRocks.SERPENTINE, Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
-        addMultiBlockOre(Ore.LAPIS_LAZULI, List.of(Rock.LIMESTONE, Rock.MARBLE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE));
-        addMultiBlockOre(Ore.OPAL, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
+        addMultiBlockOre(TFCOres.DIAMOND, List.of(Rock.GABBRO));
+        addMultiBlockOre(TFCOres.AMETHYST, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE, Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, Rock.QUARTZITE));
+        addMultiBlockOre(TFCOres.TOPAZ, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, CoreRocks.SERPENTINE, Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.PYRITE, List.of(Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.EMERALD, List.of(Rock.GRANITE, Rock.GABBRO, Rock.DIORITE, CoreRocks.PERIDOTITE));
+        addMultiBlockOre(TFCOres.RUBY, List.of(Rock.GNEISS, Rock.SCHIST));
+        addMultiBlockOre(TFCOres.SAPPHIRE, List.of(Rock.MARBLE, Rock.SCHIST, Rock.GNEISS, CoreRocks.SERPENTINE, Rock.GRANITE, Rock.GABBRO, Rock.BASALT, Rock.RHYOLITE, Rock.ANDESITE, CoreRocks.KOMATIITE));
+        addMultiBlockOre(TFCOres.LAPIS_LAZULI, List.of(Rock.LIMESTONE, Rock.MARBLE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE));
+        addMultiBlockOre(TFCOres.OPAL, List.of(Rock.LIMESTONE, Rock.CHALK, Rock.CHERT, Rock.TUFF, Rock.CLAYSTONE, Rock.CONGLOMERATE, Rock.DOLOMITE, CoreRocks.ARGILLITE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE, CoreRocks.SANDSTONE));
 
     }
 
@@ -1280,7 +1278,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
     }
 
-    protected void addMultiBlockOre(Ore ore, Block block)
+    protected void addMultiBlockOre(TFCOres ore, Block block)
     {
         this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
     }
@@ -1315,7 +1313,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         }
     }
 
-    protected void addMultiBlockOre(Ore ore, List<RegistryRock> rocks)
+    protected void addMultiBlockOre(TFCOres ore, List<RegistryRock> rocks)
     {
 
         for (RegistryRock rock : rocks)
@@ -1335,11 +1333,11 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             {
                 if (ore.isGraded())
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.GRADED_ORES.get(rock).get(ore).get(Ore.Grade.RICH).get()));
+                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.GRADED_ORES.get(rock).get(ore.getTFCOre()).get(Ore.Grade.RICH).get()));
                 }
                 else
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.ORES.get(rock).get(ore).get()));
+                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.ORES.get(rock).get(ore.getTFCOre()).get()));
                 }
             }
         }
@@ -1358,17 +1356,17 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     protected ResourceKey<Item> getKey(DeferredHolder<Block, ? extends Block> block)
     {
-        return block.get().asItem().builtInRegistryHolder().key();
+        return getKey(block.get());
     }
 
     protected ResourceKey<Item> getKey(Block block)
     {
-        return block.asItem().builtInRegistryHolder().key();
+        return CoreHelpers.getItemKey(block.asItem());
     }
 
     protected ResourceKey<Item> getKey(Item item)
     {
-        return item.builtInRegistryHolder().key();
+        return CoreHelpers.getItemKey(item);
     }
 
     private <T1 extends RegistryRock, T2> void addOreTags(Map<T1, Map<T2, DeferredHolder<Block, Block>>> map, T2 ore, T1 rock)
@@ -1377,7 +1375,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         this.tag(Tags.Items.ORES).add(getKey(block));
     }
 
-    private <T1 extends RegistryRock, T2, T3 extends CoreOres.Grade> void addGradedOreTags(Map<T1, Map<T2, Map<T3, DeferredHolder<Block, Block>>>> map, T2 ore, T1 rock)
+    private <T1 extends RegistryRock, T2 extends RegistryOre, T3 extends CoreOres.Grade> void addGradedOreTags(Map<T1, Map<T2, Map<T3, DeferredHolder<Block, Block>>>> map, T2 ore, T1 rock)
     {
 
         for (CoreOres.Grade grade : CoreOres.Grade.values())

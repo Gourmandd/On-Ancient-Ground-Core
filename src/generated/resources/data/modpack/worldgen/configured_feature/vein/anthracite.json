@@ -4,17 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:anthracite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/schist"
+          "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
@@ -34,37 +24,27 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/schist"
+        ],
+        "with": [
+          {
+            "block": "modpack:anthracite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "modpack:anthracite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "modpack:anthracite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "modpack:anthracite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
-        ],
-        "with": [
-          {
-            "block": "modpack:anthracite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scorchia"
         ],
         "with": [
           {
@@ -84,7 +64,7 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
+          "tfc:rock/raw/marble"
         ],
         "with": [
           {
@@ -94,7 +74,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
+          "modpack:rock/raw/serpentine"
         ],
         "with": [
           {

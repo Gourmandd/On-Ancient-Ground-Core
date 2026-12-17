@@ -4,21 +4,21 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/diorite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/cryolite/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/peridotite"
         ],
         "with": [
           {
             "block": "modpack:ore/cryolite/peridotite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/diorite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/cryolite/diorite"
           }
         ]
       },

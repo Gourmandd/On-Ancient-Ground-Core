@@ -4,44 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_tetrahedrite/blueschist",
-            "weight": 5.0
-          },
-          {
-            "block": "modpack:ore/normal_tetrahedrite/blueschist",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_tetrahedrite/blueschist",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/slate",
-            "weight": 5.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/slate",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/slate",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/phyllite"
         ],
         "with": [
@@ -55,6 +17,44 @@
           },
           {
             "block": "tfc:ore/poor_tetrahedrite/phyllite",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/marble",
+            "weight": 5.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/marble",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/marble",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_tetrahedrite/serpentine",
+            "weight": 5.0
+          },
+          {
+            "block": "modpack:ore/normal_tetrahedrite/serpentine",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_tetrahedrite/serpentine",
             "weight": 70.0
           }
         ]
@@ -99,76 +99,38 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
+          "tfc:rock/raw/slate"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_tetrahedrite/serpentine",
+            "block": "tfc:ore/rich_tetrahedrite/slate",
             "weight": 5.0
           },
           {
-            "block": "modpack:ore/normal_tetrahedrite/serpentine",
+            "block": "tfc:ore/normal_tetrahedrite/slate",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_tetrahedrite/serpentine",
+            "block": "tfc:ore/poor_tetrahedrite/slate",
             "weight": 70.0
           }
         ]
       },
       {
         "replace": [
-          "minecraft:calcite"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "minecraft:dirt",
+            "block": "modpack:ore/rich_tetrahedrite/blueschist",
             "weight": 5.0
           },
           {
-            "block": "minecraft:dirt",
+            "block": "modpack:ore/normal_tetrahedrite/blueschist",
             "weight": 25.0
           },
           {
-            "block": "minecraft:dirt",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scorchia"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt",
-            "weight": 5.0
-          },
-          {
-            "block": "minecraft:dirt",
-            "weight": 25.0
-          },
-          {
-            "block": "minecraft:dirt",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/marble",
-            "weight": 5.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/marble",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/marble",
+            "block": "modpack:ore/poor_tetrahedrite/blueschist",
             "weight": 70.0
           }
         ]

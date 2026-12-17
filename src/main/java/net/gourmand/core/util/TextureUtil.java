@@ -332,16 +332,13 @@ public class TextureUtil
 
     private static String getGravelTexture(CoreRocks rock)
     {
-        switch (rock)
+        if (rock == ARGILLITE)
         {
-            case ARGILLITE ->
-            {
-                return "minecraft:block/gravel";
-            }
-            default ->
-            {
-                return (AncientGroundCore.MOD_ID + ":block/rock/gravel/" + rock.getSerializedName());
-            }
+            return "minecraft:block/gravel";
+        }
+        else
+        {
+            return AncientGroundCore.MOD_ID + ":block/rock/gravel/" + rock.getSerializedName();
         }
     }
 
@@ -441,7 +438,7 @@ public class TextureUtil
 
         switch (type)
         {
-            case RAW, HARDENED, SPIKE ->
+            case RAW, HARDENED, SPIKE, ROPE_ANCHOR ->
             {
                 return ResourceLocation.parse(getRawRockTexture(rock));
             }
@@ -477,8 +474,11 @@ public class TextureUtil
             {
                 return ResourceLocation.parse(getCrackedBricksTexture(rock));
             }
+            default ->
+            {
+                return ResourceLocation.fromNamespaceAndPath("minecraft", "block/emerald_block");
+            }
         }
-        return null;
     }
 
     public static ResourceLocation getRockTexture(Rock rock, Rock.BlockType type)

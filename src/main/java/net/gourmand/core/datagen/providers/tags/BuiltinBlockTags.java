@@ -1,4 +1,4 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tags;
 
 
 import architectspalette.core.registry.APTags;
@@ -17,19 +17,18 @@ import net.dries007.tfc.util.registry.RegistryRock;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.category.*;
+import net.gourmand.core.util.CoreHelpers;
 import net.gourmand.core.util.data.RegistryOre;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
@@ -40,12 +39,10 @@ import java.util.concurrent.CompletableFuture;
 
 public class BuiltinBlockTags extends TagsProvider<Block>
 {
-    private final ExistingFileHelper.IResourceType resourceType;
 
     public BuiltinBlockTags(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup)
     {
         super(event.getGenerator().getPackOutput(), Registries.BLOCK, lookup, AncientGroundCore.MOD_ID, event.getExistingFileHelper());
-        this.resourceType = new ExistingFileHelper.ResourceType(PackType.SERVER_DATA, ".json", Registries.tagsDirPath(registryKey));
     }
 
     @Override
@@ -70,7 +67,7 @@ public class BuiltinBlockTags extends TagsProvider<Block>
         {
             if (rockType.hasOres())
             {
-                for (Ore oreType : Ore.values())
+                for (TFCOres oreType : TFCOres.values())
                 {
                     if (oreType.hasBlock())
                     {
@@ -411,7 +408,7 @@ public class BuiltinBlockTags extends TagsProvider<Block>
         //TODO: give our gemstones the proper tags. Like for clusters, budding blocks and so on.
 
         this.tag(CoreTags.Blocks.GEMSTONE_BLOCKS)
-                .add(Blocks.AMETHYST_BLOCK.builtInRegistryHolder().key())
+                .add(CoreHelpers.getBlockKey(Blocks.AMETHYST_BLOCK))
                 .add(SpectrumBlocks.TOPAZ_BLOCK.getKey())
                 .add(SpectrumBlocks.CITRINE_BLOCK.getKey())
                 .add(SpectrumBlocks.ONYX_BLOCK.getKey())
@@ -430,8 +427,8 @@ public class BuiltinBlockTags extends TagsProvider<Block>
         this.tag(TFCTags.Blocks.CHARCOAL_FORGE_INVISIBLE).add(AllBlocks.BASIN.getKey());
 
         this.tag(CoreTags.Blocks.SNOW_SHOVEL_MINEABLE).add(
-                Blocks.SNOW.builtInRegistryHolder().key(),
-                Blocks.SNOW_BLOCK.builtInRegistryHolder().key(),
+                CoreHelpers.getBlockKey(Blocks.SNOW),
+                CoreHelpers.getBlockKey(Blocks.SNOW_BLOCK),
                 TFCBlocks.SNOW_PILE.key(),
                 SpectrumBlocks.ASH.getKey(),
                 SpectrumBlocks.ASH_PILE.getKey()
@@ -526,9 +523,8 @@ public class BuiltinBlockTags extends TagsProvider<Block>
         this.tag(TFCTags.Blocks.PROSPECTABLE).add(key);
     }
 
-    private <T1 extends RegistryRock, T2 extends Enum, T3 extends CoreOres.Grade> void addGradedOreTags(Map<T1, Map<T2, Map<T3, DeferredHolder<Block, Block>>>> map, T2 ore, T1 rock)
+    private <T1 extends RegistryRock, T2 extends RegistryOre, T3 extends CoreOres.Grade> void addGradedOreTags(Map<T1, Map<T2, Map<T3, DeferredHolder<Block, Block>>>> map, T2 ore, T1 rock)
     {
-
         for (CoreOres.Grade grade : CoreOres.Grade.values())
         {
             ResourceKey<Block> key = map.get(rock).get(ore).get(grade).getKey();

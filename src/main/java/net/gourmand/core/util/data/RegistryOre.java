@@ -8,7 +8,6 @@ import org.jetbrains.annotations.Nullable;
 
 public interface RegistryOre extends StringRepresentable
 {
-
     boolean isGem();
 
     boolean isGraded();

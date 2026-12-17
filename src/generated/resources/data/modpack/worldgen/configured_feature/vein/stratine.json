@@ -4,71 +4,11 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/serpentine"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/blueschist"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/marble"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/schist"
         ],
         "with": [
           {
             "block": "modpack:ore/stratine/schist"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scorchia"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/slate"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/gneiss"
           }
         ]
       },
@@ -84,21 +24,61 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
+          "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
-            "block": "modpack:ore/stratine/quartzite"
+            "block": "modpack:ore/stratine/gneiss"
           }
         ]
       },
       {
         "replace": [
-          "minecraft:calcite"
+          "modpack:rock/raw/serpentine"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "modpack:ore/stratine/serpentine"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/slate"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/marble"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/blueschist"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/blueschist"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/quartzite"
           }
         ]
       }

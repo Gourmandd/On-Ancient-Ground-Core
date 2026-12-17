@@ -29,9 +29,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.Map;
 import java.util.stream.Stream;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinBlockStates extends BlockStateProvider
 {
-
     private final static ResourceLocation oreParent = Helpers.identifier("block/ore");
     private final static ResourceLocation aqueductBaseParent = Helpers.identifier("block/aqueduct/base");
     private final static ResourceLocation aqueductNorthParent = Helpers.identifier("block/aqueduct/north");
@@ -87,7 +87,6 @@ public class BuiltinBlockStates extends BlockStateProvider
             {
                 if (rockType.hasOres())
                 {
-
                     if (!oreType.isGraded() && oreType.hasBlock())
                     {
                         simpleOre(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(oreType), rockType, oreType);
@@ -104,7 +103,7 @@ public class BuiltinBlockStates extends BlockStateProvider
             }
         }
 
-        for (Ore oreType : Ore.values())
+        for (TFCOres oreType : TFCOres.values())
         {
             for (CoreRocks rockType : CoreRocks.values())
             {
@@ -112,14 +111,14 @@ public class BuiltinBlockStates extends BlockStateProvider
                 {
                     if (!oreType.isGraded() && oreType.hasBlock())
                     {
-                        simpleOre(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(oreType), rockType, oreType);
+                        simpleOre(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(oreType), rockType, oreType.getTFCOre());
                     }
 
                     Stream.of(CoreOres.Grade.values()).forEach(grade ->
                     {
                         if (oreType.isGraded())
                         {
-                            simpleOre(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rockType).get(oreType).get(grade), rockType, oreType, grade);
+                            simpleOre(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rockType).get(oreType).get(grade), rockType, oreType.getTFCOre(), grade);
                         }
                     });
                 }

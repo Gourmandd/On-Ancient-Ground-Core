@@ -1,9 +1,10 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.common.component.food.FoodCapability;
 import net.dries007.tfc.common.component.food.FoodData;
 import net.dries007.tfc.common.component.food.FoodDefinition;
 import net.gourmand.core.datagen.Accessors;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CoreFoods;
 import net.gourmand.core.registry.category.CoreTags;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinFoodData extends DataManagerProvider<FoodDefinition> implements Accessors
 {
 

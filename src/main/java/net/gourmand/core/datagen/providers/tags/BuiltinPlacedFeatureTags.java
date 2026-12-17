@@ -1,20 +1,21 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tags;
 
 import com.eerussianguy.firmalife.FirmaLife;
 import net.dries007.tfc.TerraFirmaCraft;
 import net.gourmand.core.AncientGroundCore;
+import net.gourmand.core.datagen.providers.BuiltinPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinPlacedFeatureTags extends TagsProvider<PlacedFeature>
 {
 
@@ -34,16 +35,13 @@ public class BuiltinPlacedFeatureTags extends TagsProvider<PlacedFeature>
     private static final TagKey<PlacedFeature> FEATURE_FRUIT_TREES = TagKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "feature/fruit_trees"));
     private static final TagKey<PlacedFeature> FEATURE_LAND_PLANTS = TagKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "feature/land_plants"));
 
-    private final ExistingFileHelper.IResourceType resourceType;
-
     public BuiltinPlacedFeatureTags(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup)
     {
         super(event.getGenerator().getPackOutput(), Registries.PLACED_FEATURE, lookup, AncientGroundCore.MOD_ID, event.getExistingFileHelper());
-        this.resourceType = new ExistingFileHelper.ResourceType(PackType.SERVER_DATA, ".json", Registries.tagsDirPath(registryKey));
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider provider)
+    protected void addTags(HolderLookup.@NotNull Provider provider)
     {
         tag(SOIL_DISCS_BUTTES).add(BuiltinPlacedFeatures.EARTHENWARE_PATCH);
         tag(SOIL_DISCS_CANYONS).add(BuiltinPlacedFeatures.EARTHENWARE_PATCH);
@@ -104,7 +102,7 @@ public class BuiltinPlacedFeatureTags extends TagsProvider<PlacedFeature>
                 .add(BuiltinPlacedFeatures.NATIVE_COPPER_DEEPER_DOWN)
                 .add(BuiltinPlacedFeatures.NATIVE_SILVER_DEEPER_DOWN)
                 .add(BuiltinPlacedFeatures.PALTAERIA_DEEPER_DOWN)
-                .add(BuiltinPlacedFeatures.SHIMERSTONE_DEEPER_DOWN)
+                .add(BuiltinPlacedFeatures.SHIMMERSTONE_DEEPER_DOWN)
                 .add(BuiltinPlacedFeatures.SPHALERITE_DEEPER_DOWN)
                 .add(BuiltinPlacedFeatures.STRATINE_DEEPER_DOWN)
                 .add(BuiltinPlacedFeatures.CINNABAR_DEEPER_DOWN)

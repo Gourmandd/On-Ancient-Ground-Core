@@ -1,7 +1,8 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.util.climate.ClimateRange;
 import net.dries007.tfc.util.data.DataManager;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 

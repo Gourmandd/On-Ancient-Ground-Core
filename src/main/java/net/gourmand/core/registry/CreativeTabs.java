@@ -1,7 +1,6 @@
 package net.gourmand.core.registry;
 
 import net.dries007.tfc.common.blocks.OreDeposit;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
 import net.dries007.tfc.common.blocks.wood.Wood;
@@ -22,10 +21,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Map;
 import java.util.function.Supplier;
 
+@SuppressWarnings("unused") // the holders are rarely used, but we keep them out of consistency.
 public class CreativeTabs
 {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AncientGroundCore.MOD_ID);
-
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METAL = register("metal", () -> new ItemStack(CoreItems.METAL_ITEMS.get(CoreMetals.MetalType.ALUMINIUM).get(Metal.ItemType.INGOT)), CreativeTabs::fillMetal);
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> NATURE = register("nature", () -> new ItemStack(CoreItems.CROP_SEEDS.get(CoreCrops.AMARANTH)), CreativeTabs::fillNature);
@@ -149,7 +148,7 @@ public class CreativeTabs
             }
         }
 
-        for (Ore ore : Ore.values())
+        for (TFCOres ore : TFCOres.values())
         {
             if (ore.isGraded())
             {

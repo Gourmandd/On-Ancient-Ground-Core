@@ -4,10 +4,12 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.util.registry.RegistryRock;
+import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.util.data.RegistryOre;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
@@ -79,10 +81,19 @@ public enum TFCOres implements RegistryOre
         return type != CoreOres.Type.ITEM_ONLY;
     }
 
+    public Ore getTFCOre()
+    {
+        return TFCOre;
+    }
+
+    public Block create(RegistryRock rock)
+    {
+        return TFCOre.create(rock);
+    }
+
     @Override
     public Block getOreBlock(RegistryRock rock, @Nullable CoreOres.Grade grade)
     {
-
         if (this.type == CoreOres.Type.ITEM_ONLY)
         {
             switch (this)
@@ -122,20 +133,21 @@ public enum TFCOres implements RegistryOre
             {
                 if (grade == null)
                 {
-                    return CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(this.TFCOre).get();
+                    return CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(this).get();
                 }
                 else
                 {
-                    return CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rock).get(this.TFCOre).get(grade).get();
+                    return CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rock).get(this).get(grade).get();
                 }
             }
         }
 
+        AncientGroundCore.LOGGER.error("invalid ore, rock and, grade: {} {} {}", this.serializedName, rock.getSerializedName(), grade);
         return Blocks.DIRT; //nicer than a null?
     }
 
     @Override
-    public String getSerializedName()
+    public @NotNull String getSerializedName()
     {
         return serializedName;
     }

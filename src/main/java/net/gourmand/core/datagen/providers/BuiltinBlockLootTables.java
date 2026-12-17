@@ -5,7 +5,6 @@ import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.dries007.tfc.common.blocks.OreDeposit;
 import net.dries007.tfc.common.blocks.TFCBlockStateProperties;
 import net.dries007.tfc.common.blocks.plant.fruit.Lifecycle;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
 import net.dries007.tfc.common.blocks.wood.Wood;
@@ -42,6 +41,7 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
     public BuiltinBlockLootTables(HolderLookup.Provider lookupProvider)
     {
         super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
+        LootTableBuilders.registries = this.registries;
     }
 
     @Override
@@ -140,18 +140,18 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
         {
             if (rockType.hasOres())
             {
-                for (Ore oreType : Ore.values())
+                for (TFCOres oreType : TFCOres.values())
                 {
                     if (!oreType.isGraded() && oreType.hasBlock())
                     {
-                        addOreTable(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(oreType).get(), TFCItems.ORES.get(oreType).get());
+                        addOreTable(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(oreType).get(), TFCItems.ORES.get(oreType.getTFCOre()).get());
                     }
 
                     if (oreType.isGraded())
                     {
                         for (CoreOres.Grade grade : CoreOres.Grade.values())
                         {
-                            addOreTable(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rockType).get(oreType).get(grade).get(), TFCItems.GRADED_ORES.get(oreType).get(CoreOres.getTFCgrade(grade)).get());
+                            addOreTable(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rockType).get(oreType).get(grade).get(), TFCItems.GRADED_ORES.get(oreType.getTFCOre()).get(CoreOres.getTFCgrade(grade)).get());
                         }
                     }
                 }
@@ -455,7 +455,7 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
     private void addSpreadingBushTable(CoreSpreadingBushes bush)
     {
         this.add(CoreBlocks.SPREADING_BUSHES.get(bush).get(), LootTableBuilders.createSpreadingBushTable(bush));
-        this.add(CoreBlocks.SPREADING_CANES.get(bush).get(), LootTableBuilders.createSpreadingBushCaneTable(bush));
+        this.add(CoreBlocks.SPREADING_CANES.get(bush).get(), LootTableBuilders.createSpreadingBushCaneTable());
     }
 
     private void addRockBlockTable(CoreRocks rock, Rock.BlockType type)

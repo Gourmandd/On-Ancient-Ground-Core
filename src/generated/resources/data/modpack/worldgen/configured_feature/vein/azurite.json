@@ -4,16 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/peridotite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/azurite/peridotite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/diorite"
         ],
         "with": [
@@ -24,11 +14,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/granite"
+          "modpack:rock/raw/peridotite"
         ],
         "with": [
           {
-            "block": "modpack:ore/azurite/granite"
+            "block": "modpack:ore/azurite/peridotite"
           }
         ]
       },
@@ -39,6 +29,16 @@
         "with": [
           {
             "block": "modpack:ore/azurite/gabbro"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/azurite/granite"
           }
         ]
       }

@@ -4,11 +4,41 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "modpack:rock/infested/serpentine"
+            "block": "modpack:rock/infested/blueschist"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/phyllite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:calcite"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/soapstone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/quartzite"
           }
         ]
       },
@@ -44,16 +74,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/quartzite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/slate"
         ],
         "with": [
@@ -64,41 +84,21 @@
       },
       {
         "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/serpentine"
+          }
+        ]
+      },
+      {
+        "replace": [
           "create:scorchia"
         ],
         "with": [
           {
             "block": "modpack:rock/infested/suevite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/soapstone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/phyllite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/phyllite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/blueschist"
           }
         ]
       }

@@ -13,6 +13,7 @@ import net.gourmand.core.datagen.book.guide.entries.OreEntry;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CoreOres;
 import net.gourmand.core.registry.category.CoreTags;
+import net.gourmand.core.registry.category.TFCOres;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -46,9 +47,9 @@ public class OresCategory extends CategoryProvider
     {
 
         // copper
-        var nativeCopperEntry = createOreEntry(
+        /*var nativeCopperEntry = */createOreEntry(
                 "native_copper",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.NATIVE_COPPER),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.NATIVE_COPPER),
                 TFCItems.GRADED_ORES.get(Ore.NATIVE_COPPER).get(Ore.Grade.RICH).get(),
                 "a",
                 """
@@ -60,9 +61,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var malachiteEntry = createOreEntry(
+        /*var malachiteEntry = */createOreEntry(
                 "malachite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.MALACHITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.MALACHITE),
                 TFCItems.GRADED_ORES.get(Ore.MALACHITE).get(Ore.Grade.RICH).get(),
                 "b",
                 """
@@ -73,9 +74,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var tetrahedriteEntry = createOreEntry(
+        /*var tetrahedriteEntry = */createOreEntry(
                 "tetrahedrite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.TETRAHEDRITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.TETRAHEDRITE),
                 TFCItems.GRADED_ORES.get(Ore.TETRAHEDRITE).get(Ore.Grade.RICH).get(),
                 "c",
                 """
@@ -88,9 +89,9 @@ public class OresCategory extends CategoryProvider
 
         // misc metals
 
-        var nativeGoldEntry = createOreEntry(
+        /*var nativeGoldEntry = */createOreEntry(
                 "native_gold",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.NATIVE_GOLD),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.NATIVE_GOLD),
                 TFCItems.GRADED_ORES.get(Ore.NATIVE_GOLD).get(Ore.Grade.RICH).get(),
                 "d",
                 """
@@ -103,9 +104,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var nativeSilverEntry = createOreEntry(
+        /*var nativeSilverEntry = */createOreEntry(
                 "native_silver",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.NATIVE_SILVER),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.NATIVE_SILVER),
                 TFCItems.GRADED_ORES.get(Ore.NATIVE_SILVER).get(Ore.Grade.RICH).get(),
                 "e",
                 """
@@ -118,9 +119,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var cassiteriteEntry = createOreEntry(
+        /*var cassiteriteEntry = */createOreEntry(
                 "cassiterite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.CASSITERITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.CASSITERITE),
                 TFCItems.GRADED_ORES.get(Ore.CASSITERITE).get(Ore.Grade.RICH).get(),
                 "f",
                 """
@@ -132,9 +133,9 @@ public class OresCategory extends CategoryProvider
                """
         );
 
-        var bismuthiniteEntry = createOreEntry(
+        /*var bismuthiniteEntry = */createOreEntry(
                 "bismuthinite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.BISMUTHINITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.BISMUTHINITE),
                 TFCItems.GRADED_ORES.get(Ore.BISMUTHINITE).get(Ore.Grade.RICH).get(),
                 "g",
                 """
@@ -144,9 +145,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var garnieriteEntry = createOreEntry(
+        /*var garnieriteEntry = */createOreEntry(
                 "garnierite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.GARNIERITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.GARNIERITE),
                 TFCItems.GRADED_ORES.get(Ore.GARNIERITE).get(Ore.Grade.RICH).get(),
                 "h",
                 """
@@ -158,7 +159,7 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var galenaEntry = createOreEntry(
+        /*var galenaEntry = */createOreEntry(
                 "galena",
                 CoreTags.Items.CORE_ORE_MULTIBLOCK.get(CoreOres.GALENA),
                 CoreItems.GRADED_ORES.get(CoreOres.GALENA).get(CoreOres.Grade.RICH).get(),
@@ -170,9 +171,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var sphaleriteEntry = createOreEntry(
+        /*var sphaleriteEntry = */createOreEntry(
                 "sphalerite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.SPHALERITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.SPHALERITE),
                 TFCItems.GRADED_ORES.get(Ore.SPHALERITE).get(Ore.Grade.RICH).get(),
                 "j",
                 """
@@ -183,9 +184,9 @@ public class OresCategory extends CategoryProvider
         );
 
         // iron
-        var magnetiteEntry = createOreEntry(
+        /*var magnetiteEntry = */createOreEntry(
                 "magnetite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.MAGNETITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.MAGNETITE),
                 TFCItems.GRADED_ORES.get(Ore.MAGNETITE).get(Ore.Grade.RICH).get(),
                 "k",
                 """
@@ -195,9 +196,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var limoniteEntry = createOreEntry(
+        /*var limoniteEntry = */createOreEntry(
                 "limonite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.LIMONITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.LIMONITE),
                 TFCItems.GRADED_ORES.get(Ore.LIMONITE).get(Ore.Grade.RICH).get(),
                 "l",
                 """
@@ -207,9 +208,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var hematiteEntry = createOreEntry(
+        /*var hematiteEntry = */createOreEntry(
                 "hematite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.HEMATITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.HEMATITE),
                 TFCItems.GRADED_ORES.get(Ore.HEMATITE).get(Ore.Grade.RICH).get(),
                 "m",
                 """
@@ -220,9 +221,9 @@ public class OresCategory extends CategoryProvider
         );
 
         // gems
-        var amethystEntry = createOreEntry(
+        /*var amethystEntry = */createOreEntry(
                 "garnet",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.AMETHYST),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.AMETHYST),
                 TFCItems.GEMS.get(Ore.AMETHYST).get(),
                 "n",
                 """
@@ -232,9 +233,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var diamondEntry = createOreEntry(
+        /*var diamondEntry = */createOreEntry(
                 "diamond",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.DIAMOND),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.DIAMOND),
                 TFCItems.GEMS.get(Ore.DIAMOND).get(),
                 "o",
                 """
@@ -245,9 +246,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var emeraldEntry = createOreEntry(
+        /*var emeraldEntry = */createOreEntry(
                 "emerald",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.EMERALD),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.EMERALD),
                 TFCItems.GEMS.get(Ore.EMERALD).get(),
                 "p",
                 """
@@ -259,9 +260,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var lapisLazuliEntry = createOreEntry(
+        /*var lapisLazuliEntry = */createOreEntry(
                 "lapis_lazuli",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.LAPIS_LAZULI),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.LAPIS_LAZULI),
                 TFCItems.GEMS.get(Ore.LAPIS_LAZULI).get(),
                 "q",
                 """
@@ -271,9 +272,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var opalEntry = createOreEntry(
+        /*var opalEntry = */createOreEntry(
                 "opal",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.OPAL),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.OPAL),
                 TFCItems.GEMS.get(Ore.OPAL).get(),
                 "r",
                 """
@@ -283,9 +284,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var pyriteEntry = createOreEntry(
+        /*var pyriteEntry = */createOreEntry(
                 "pyrite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.PYRITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.PYRITE),
                 TFCItems.GEMS.get(Ore.PYRITE).get(),
                 "s",
                 """
@@ -295,9 +296,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var rubyEntry = createOreEntry(
+        /*var rubyEntry = */createOreEntry(
                 "ruby",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.RUBY),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.RUBY),
                 TFCItems.GEMS.get(Ore.RUBY).get(),
                 "t",
                 """
@@ -307,9 +308,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var sapphireEntry = createOreEntry(
+        /*var sapphireEntry = */createOreEntry(
                 "sapphire",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.SAPPHIRE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.SAPPHIRE),
                 TFCItems.GEMS.get(Ore.SAPPHIRE).get(),
                 "u",
                 """
@@ -319,9 +320,9 @@ public class OresCategory extends CategoryProvider
                 \s"""
         );
 
-        var topazEntry = createOreEntry(
+        /*var topazEntry = */createOreEntry(
                 "maxixe",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.TOPAZ),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.TOPAZ),
                 TFCItems.GEMS.get(Ore.TOPAZ).get(),
                 "v",
                 """
@@ -332,9 +333,9 @@ public class OresCategory extends CategoryProvider
         );
 
         // coal
-        var ligniteEntry = createOreEntry(
+        /*var ligniteEntry = */createOreEntry(
                 "lignite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.LIGNITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.LIGNITE),
                 TFCItems.ORES.get(Ore.LIGNITE).get(),
                 "w",
                 """
@@ -344,9 +345,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var bituminousCoalEntry = createOreEntry(
+        /*var bituminousCoalEntry = */createOreEntry(
                 "bituminous_coal",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.BITUMINOUS_COAL),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.BITUMINOUS_COAL),
                 TFCItems.ORES.get(Ore.BITUMINOUS_COAL).get(),
                 "x",
                 """
@@ -356,7 +357,7 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var anthraciteEntry = createOreEntry(
+        /*var anthraciteEntry = */createOreEntry(
                 "anthracite",
                 CoreTags.Items.CORE_ORE_MULTIBLOCK.get(CoreOres.ANTHRACITE),
                 SpectrumItems.PURE_COAL.get(),
@@ -370,7 +371,7 @@ public class OresCategory extends CategoryProvider
 
         // other minerals
 
-        var kaoliniteEntry = createOreEntry(
+        /*var kaoliniteEntry = */createOreEntry(
                 "kaolinite",
                 CoreTags.Items.KAOLIN_CLAYS,
                 TFCItems.KAOLIN_CLAY.get(),
@@ -383,7 +384,7 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var bauxiteEntry = createOreEntry(
+        /*var bauxiteEntry = */createOreEntry(
                 "bauxite",
                 CoreTags.Items.CORE_ORE_MULTIBLOCK.get(CoreOres.BAUXITE),
                 CoreItems.ORES.get(CoreOres.BAUXITE).get(),
@@ -395,9 +396,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var graphiteEntry = createOreEntry(
+        /*var graphiteEntry = */createOreEntry(
                 "graphite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.GRAPHITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.GRAPHITE),
                 TFCItems.ORES.get(Ore.GRAPHITE).get(),
                 "B",
                 """
@@ -407,9 +408,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var cinnabarEntry = createOreEntry(
+        /*var cinnabarEntry = */createOreEntry(
                 "cinnabar",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.CINNABAR),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.CINNABAR),
                 TFCItems.ORES.get(Ore.CINNABAR).get(),
                 "C",
                 """
@@ -419,9 +420,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var cryoliteEntry = createOreEntry(
+        /*var cryoliteEntry = */createOreEntry(
                 "cryolite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.CRYOLITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.CRYOLITE),
                 TFCItems.ORES.get(Ore.CRYOLITE).get(),
                 "D",
                 """
@@ -431,9 +432,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var saltpeterEntry = createOreEntry(
+        /*var saltpeterEntry = */createOreEntry(
                 "saltpeter",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.SALTPETER),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.SALTPETER),
                 TFCItems.ORES.get(Ore.SALTPETER).get(),
                 "E",
                 """
@@ -443,9 +444,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var sulfurEntry = createOreEntry(
+        /*var sulfurEntry = */createOreEntry(
                 "sulfur",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.SULFUR),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.SULFUR),
                 TFCItems.ORES.get(Ore.SULFUR).get(),
                 "F",
                 """
@@ -455,9 +456,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var sylviteEntry = createOreEntry(
+        /*var sylviteEntry = */createOreEntry(
                 "sylvite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.SYLVITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.SYLVITE),
                 TFCItems.ORES.get(Ore.SYLVITE).get(),
                 "G",
                 """
@@ -467,9 +468,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var boraxEntry = createOreEntry(
+        /*var boraxEntry = */createOreEntry(
                 "borax",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.BORAX),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.BORAX),
                 TFCItems.ORES.get(Ore.BORAX).get(),
                 "H",
                 """
@@ -479,9 +480,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var gypsumEntry = createOreEntry(
+        /*var gypsumEntry = */createOreEntry(
                 "gypsum",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.GYPSUM),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.GYPSUM),
                 TFCItems.ORES.get(Ore.GYPSUM).get(),
                 "I",
                 """
@@ -491,9 +492,9 @@ public class OresCategory extends CategoryProvider
                 """
         );
 
-        var haliteEntry = createOreEntry(
+        /*var haliteEntry = */createOreEntry(
                 "halite",
-                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(Ore.HALITE),
+                CoreTags.Items.TFC_ORE_MULTIBLOCK.get(TFCOres.HALITE),
                 TFCItems.ORES.get(Ore.HALITE).get(),
                 "J",
                 """
@@ -503,7 +504,7 @@ public class OresCategory extends CategoryProvider
                \s"""
         );
 
-        var meteoricIronEntry = createOreEntry(
+        /*var meteoricIronEntry = */createOreEntry(
                 "meteoric_iron",
                 CoreTags.Items.CORE_ORE_MULTIBLOCK.get(CoreOres.METEORIC_IRON),
                 CoreItems.ORES.get(CoreOres.METEORIC_IRON).get(),
@@ -515,7 +516,7 @@ public class OresCategory extends CategoryProvider
                \s"""
         );
 
-        var quartzEntry = createOreEntry(
+        /*var quartzEntry = */createOreEntry(
                 "quartz",
                 CoreTags.Items.CORE_ORE_MULTIBLOCK.get(CoreOres.QUARTZ),
                 Items.QUARTZ.asItem(),
@@ -548,6 +549,7 @@ public class OresCategory extends CategoryProvider
         return ID;
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     public BookEntryModel createOreEntry(String id, TagKey<Item> tag, Item item, String symbol, String text)
     {
         return this.add(new OreEntry(

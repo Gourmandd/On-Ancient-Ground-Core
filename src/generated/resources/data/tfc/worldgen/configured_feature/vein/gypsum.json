@@ -4,51 +4,11 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/conglomerate"
+          "quark:limestone"
         ],
         "with": [
           {
-            "block": "tfc:ore/gypsum/conglomerate"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/gypsum/shale"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/gypsum/tuff"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/gypsum/dolomite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:ochrum"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/gypsum/sandstone"
+            "block": "modpack:ore/gypsum/arkose"
           }
         ]
       },
@@ -84,11 +44,21 @@
       },
       {
         "replace": [
-          "minecraft:smooth_basalt"
+          "tfc:rock/raw/chalk"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "tfc:ore/gypsum/chalk"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/conglomerate"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/gypsum/conglomerate"
           }
         ]
       },
@@ -104,31 +74,41 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/shale"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/gypsum/shale"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/gypsum/dolomite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/gypsum/sandstone"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/limestone"
         ],
         "with": [
           {
             "block": "tfc:ore/gypsum/limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chalk"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/gypsum/chalk"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/gypsum/chert"
           }
         ]
       },
@@ -144,21 +124,21 @@
       },
       {
         "replace": [
-          "create:limestone"
+          "tfc:rock/raw/chert"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "tfc:ore/gypsum/chert"
           }
         ]
       },
       {
         "replace": [
-          "quark:limestone"
+          "tfc:rock/raw/tuff"
         ],
         "with": [
           {
-            "block": "modpack:ore/gypsum/arkose"
+            "block": "tfc:ore/gypsum/tuff"
           }
         ]
       }

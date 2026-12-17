@@ -2,6 +2,7 @@ package net.gourmand.core.datagen.providers;
 
 import com.mojang.serialization.Codec;
 import net.gourmand.core.AncientGroundCore;
+import net.gourmand.core.datagen.providers.tfcData.BuiltinItemHeats;
 import net.gourmand.core.datagen.recipes.CraftingRecipes;
 import net.gourmand.core.datagen.recipes.firmalife.MixingBowlRecipes;
 import net.gourmand.core.datagen.recipes.firmalife.OvenRecipes;

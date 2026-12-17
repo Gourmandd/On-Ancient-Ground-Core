@@ -4,47 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/limestone"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:smooth_basalt"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chalk"
+          "minecraft:stone"
         ],
         "with": [
           {
@@ -64,7 +24,7 @@
       },
       {
         "replace": [
-          "create:limestone"
+          "tfc:rock/raw/limestone"
         ],
         "with": [
           {
@@ -74,37 +34,7 @@
       },
       {
         "replace": [
-          "quark:limestone"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:jasper"
-        ],
-        "with": [
-          {
-            "block": "create:limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "caupona:felsic_tuff"
+          "tfc:rock/raw/dolomite"
         ],
         "with": [
           {
@@ -134,7 +64,67 @@
       },
       {
         "replace": [
-          "minecraft:stone"
+          "quark:limestone"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chert"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:limestone"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/shale"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chalk"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:jasper"
         ],
         "with": [
           {
@@ -155,6 +145,16 @@
       {
         "replace": [
           "tfc:rock/raw/tuff"
+        ],
+        "with": [
+          {
+            "block": "create:limestone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:smooth_basalt"
         ],
         "with": [
           {

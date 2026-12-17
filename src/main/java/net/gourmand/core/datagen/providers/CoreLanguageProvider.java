@@ -4,7 +4,6 @@ import com.klikli_dev.modonomicon.api.datagen.AbstractModonomiconLanguageProvide
 import com.klikli_dev.modonomicon.api.datagen.ModonomiconLanguageProvider;
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.common.blocks.OreDeposit;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
 import net.dries007.tfc.common.blocks.wood.Wood;
@@ -329,7 +328,7 @@ public class CoreLanguageProvider extends AbstractModonomiconLanguageProvider
         }
 
         // tfc ores.
-        for (Ore oreType : Ore.values())
+        for (TFCOres oreType : TFCOres.values())
         {
             if (oreType.hasBlock())
             {

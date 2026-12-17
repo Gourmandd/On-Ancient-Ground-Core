@@ -2,7 +2,6 @@ package net.gourmand.core.registry.category;
 
 import com.teammoeg.caupona.CPMain;
 import de.dafuqs.spectrum.SpectrumCommon;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.Metal;
 import net.gourmand.core.AncientGroundCore;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.Locale;
 import java.util.Map;
 
+@SuppressWarnings("SameParameterValue")
 public class CoreTags
 {
     public static class Fluids
@@ -77,42 +77,42 @@ public class CoreTags
     {
         //region Metal
         public static final Map<CoreMetals.MetalType, TagKey<Item>> METAL_DOUBLE_INGOTS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("double_ingots/" + metal.getSerializedName())
+            CoreMetals.MetalType.class,
+            metal -> tag("double_ingots/" + metal.getSerializedName())
         );
         public static final Map<CoreMetals.MetalType, TagKey<Item>> METAL_SHEETS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("sheets/" + metal.getSerializedName())
+            CoreMetals.MetalType.class,
+            metal -> tag("sheets/" + metal.getSerializedName())
         );
         public static final Map<CoreMetals.MetalType, TagKey<Item>> METAL_DOUBLE_SHEETS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("double_sheets/" + metal.getSerializedName())
+            CoreMetals.MetalType.class,
+            metal -> tag("double_sheets/" + metal.getSerializedName())
         );
         public static final Map<Metal.ItemType, TagKey<Item>> TOOL_HEADS = Helpers.mapOf(
-                Metal.ItemType.class,
-                tool -> (tool.hasMold() && tool != Metal.ItemType.INGOT),
-                tool -> tag(AncientGroundCore.MOD_ID, "tool_heads/" + tool.name().toLowerCase(Locale.ROOT))
+            Metal.ItemType.class,
+            tool -> (tool.hasMold() && tool != Metal.ItemType.INGOT),
+            tool -> tag(AncientGroundCore.MOD_ID, "tool_heads/" + tool.name().toLowerCase(Locale.ROOT))
         );
         public static final Map<Metal, TagKey<Item>> TFC_METAL_INGOTS = Helpers.mapOf(
-                Metal.class,
-                metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
-                metal -> tag("ingots/" + metal.getSerializedName())
+            Metal.class,
+            metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
+            metal -> tag("ingots/" + metal.getSerializedName())
         );
 
         public static final Map<CoreMetals.MetalType, TagKey<Item>> CORE_METAL_INGOTS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("ingots/" + metal.getSerializedName())
+            CoreMetals.MetalType.class,
+            metal -> tag("ingots/" + metal.getSerializedName())
         );
 
         public static final Map<Metal, TagKey<Item>> TFC_METAL_RODS = Helpers.mapOf(
-                Metal.class,
-                metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
-                metal -> tag("rods/" + metal.getSerializedName())
+            Metal.class,
+            metalType -> Metal.ItemType.INGOT.has(metalType) && Metal.ItemType.ROD.has(metalType),
+            metal -> tag("rods/" + metal.getSerializedName())
         );
 
         public static final Map<CoreMetals.MetalType, TagKey<Item>> CORE_METAL_RODS = Helpers.mapOf(
-                CoreMetals.MetalType.class,
-                metal -> tag("rods/" + metal.getSerializedName())
+            CoreMetals.MetalType.class,
+            metal -> tag("rods/" + metal.getSerializedName())
         );
         public static final TagKey<Item> STORAGE_BLOCKS_CAST_IRON = tag( "storage_blocks/cast_iron");
         public static final TagKey<Item> STORAGE_BLOCKS_ZINC = tag( "storage_blocks/zinc");
@@ -128,12 +128,12 @@ public class CoreTags
 
         //region Ceramic
         public static final Map<CoreClay, TagKey<Item>> CLAY_RECYCLING_5 = Helpers.mapOf(
-                CoreClay.class,
-                clay -> tag(AncientGroundCore.MOD_ID, "clay/" + clay.getSerializedName() + "/recycling_5")
+            CoreClay.class,
+            clay -> tag(AncientGroundCore.MOD_ID, "clay/" + clay.getSerializedName() + "/recycling_5")
         );
         public static final Map<CoreClay, TagKey<Item>> CLAY_RECYCLING_1 = Helpers.mapOf(
-                CoreClay.class,
-                clay -> tag(AncientGroundCore.MOD_ID, "clay/" + clay.getSerializedName() + "/recycling_1")
+            CoreClay.class,
+            clay -> tag(AncientGroundCore.MOD_ID, "clay/" + clay.getSerializedName() + "/recycling_1")
         );
         public static final TagKey<Item> UNFIRED_VESSELS = tag(AncientGroundCore.MOD_ID, "unfired_vessels");
         public static final TagKey<Item> CLAY_BALLS = tag("clay_balls");
@@ -144,9 +144,9 @@ public class CoreTags
 
         //region Wood
         public static final Map<SpectrumWood, TagKey<Item>> SPECTRUM_COLORED_LOGS = Helpers.mapOf(
-                SpectrumWood.class,
-                wood -> (!wood.isNoxfungi() && wood != SpectrumWood.WEEPING_GALA),
-                color -> tag(SpectrumCommon.MOD_ID, color.getSerializedName() + "_logs")
+            SpectrumWood.class,
+            wood -> (!wood.isNoxfungi() && wood != SpectrumWood.WEEPING_GALA),
+            color -> tag(SpectrumCommon.MOD_ID, color.getSerializedName() + "_logs")
         );
         public static final TagKey<Item> WEEPING_GALA_LOGS = tag(SpectrumCommon.MOD_ID, "weeping_gala_logs");
         public static final TagKey<Item> SLATE_NOXCAP_STEMS = tag(SpectrumCommon.MOD_ID, "slate_noxcap_stems");
@@ -158,13 +158,13 @@ public class CoreTags
         //region Ores
         public static final TagKey<Item> DUSTS_SULFUR = tag( "dusts/sulfur");
         public static final TagKey<Item> GEMS = tag( "gems");
-        public static final Map<Ore, TagKey<Item>> TFC_ORE_MULTIBLOCK = Helpers.mapOf(
-                Ore.class,
-                ore -> tag("do_not_use_in_recipes/ore/" + ore.name().toLowerCase(Locale.ROOT))
+        public static final Map<TFCOres, TagKey<Item>> TFC_ORE_MULTIBLOCK = Helpers.mapOf(
+            TFCOres.class,
+            ore -> tag("do_not_use_in_recipes/ore/" + ore.name().toLowerCase(Locale.ROOT))
         );
         public static final Map<CoreOres, TagKey<Item>> CORE_ORE_MULTIBLOCK = Helpers.mapOf(
-                CoreOres.class,
-                ore -> tag("do_not_use_in_recipes/ore/" + ore.getSerializedName())
+            CoreOres.class,
+            ore -> tag("do_not_use_in_recipes/ore/" + ore.getSerializedName())
         );
         //endregion
 
@@ -304,8 +304,8 @@ public class CoreTags
         //endregion
 
         public static final Map<DyeColor, TagKey<Item>> MAKES_DYE = Helpers.mapOf(
-                DyeColor.class,
-                dyeColor -> tag("dyes/makes_" + dyeColor)
+            DyeColor.class,
+            dyeColor -> tag("dyes/makes_" + dyeColor)
         );
 
         private static TagKey<Item> tag(String name)

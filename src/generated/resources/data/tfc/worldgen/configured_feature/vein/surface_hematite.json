@@ -4,76 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "spectrum:blackslag"
+          "tfc:rock/raw/rhyolite"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_hematite/blackslag",
+            "block": "tfc:ore/rich_hematite/rhyolite",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_hematite/blackslag",
+            "block": "tfc:ore/poor_hematite/rhyolite",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_hematite/blackslag",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scoria"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_hematite/komatiite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_hematite/komatiite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_hematite/komatiite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/andesite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_hematite/andesite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_hematite/andesite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_hematite/andesite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:deepslate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_hematite/nephelinite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_hematite/nephelinite",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_hematite/nephelinite",
+            "block": "tfc:ore/normal_hematite/rhyolite",
             "weight": 40.0
           }
         ]
@@ -99,19 +42,19 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "minecraft:deepslate"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_hematite/dacite",
+            "block": "modpack:ore/rich_hematite/nephelinite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_hematite/dacite",
+            "block": "modpack:ore/poor_hematite/nephelinite",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_hematite/dacite",
+            "block": "modpack:ore/normal_hematite/nephelinite",
             "weight": 40.0
           }
         ]
@@ -137,19 +80,57 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
+          "spectrum:blackslag"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_hematite/rhyolite",
+            "block": "modpack:ore/rich_hematite/blackslag",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_hematite/rhyolite",
+            "block": "modpack:ore/poor_hematite/blackslag",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_hematite/rhyolite",
+            "block": "modpack:ore/normal_hematite/blackslag",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_hematite/dacite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_hematite/dacite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_hematite/dacite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scoria"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_hematite/komatiite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_hematite/komatiite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_hematite/komatiite",
             "weight": 40.0
           }
         ]
@@ -169,6 +150,25 @@
           },
           {
             "block": "modpack:ore/normal_hematite/phonolite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/andesite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_hematite/andesite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_hematite/andesite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_hematite/andesite",
             "weight": 40.0
           }
         ]

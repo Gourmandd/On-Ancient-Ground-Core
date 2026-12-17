@@ -1,9 +1,10 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.component.heat.HeatDefinition;
 import net.dries007.tfc.util.Metal;
 import net.gourmand.core.datagen.Accessors;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.*;
@@ -14,15 +15,16 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinItemHeats extends DataManagerProvider<HeatDefinition> implements Accessors
 {
 
-    private final CompletableFuture<?> lookup;
+    //private final CompletableFuture<?> lookup;
 
     public BuiltinItemHeats(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup)
     {
         super(HeatCapability.MANAGER, output, lookup);
-        this.lookup = lookup;
+        //this.lookup = lookup;
     }
 
     @Override

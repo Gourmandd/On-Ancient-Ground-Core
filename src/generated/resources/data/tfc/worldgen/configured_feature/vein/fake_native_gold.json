@@ -4,31 +4,11 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/dacite"
+          "tfc:rock/raw/diorite"
         ],
         "with": [
           {
-            "block": "tfc:ore/pyrite/dacite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/pyrite/granite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:blackslag"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/pyrite/blackslag"
+            "block": "tfc:ore/pyrite/diorite"
           }
         ]
       },
@@ -44,11 +24,21 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/peridotite"
+          "tfc:rock/raw/rhyolite"
         ],
         "with": [
           {
-            "block": "modpack:ore/pyrite/peridotite"
+            "block": "tfc:ore/pyrite/rhyolite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/pyrite/gabbro"
           }
         ]
       },
@@ -64,11 +54,51 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/andesite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/pyrite/andesite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/peridotite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/pyrite/peridotite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/pyrite/dacite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "spectrum:basal_marble"
         ],
         "with": [
           {
             "block": "modpack:ore/pyrite/picrite_basalt"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/pyrite/granite"
           }
         ]
       },
@@ -84,36 +114,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/andesite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/pyrite/andesite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/pyrite/rhyolite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/diorite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/pyrite/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "quark:shale"
         ],
         "with": [
@@ -124,11 +124,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
+          "spectrum:blackslag"
         ],
         "with": [
           {
-            "block": "tfc:ore/pyrite/gabbro"
+            "block": "modpack:ore/pyrite/blackslag"
           }
         ]
       }

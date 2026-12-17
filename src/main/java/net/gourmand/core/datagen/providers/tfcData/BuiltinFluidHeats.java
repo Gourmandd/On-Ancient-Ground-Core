@@ -1,6 +1,7 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.util.data.FluidHeat;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.category.CoreMetals;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.material.Fluid;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinFluidHeats extends DataManagerProvider<FluidHeat>
 {
 

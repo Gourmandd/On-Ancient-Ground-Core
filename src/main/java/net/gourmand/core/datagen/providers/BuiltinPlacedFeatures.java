@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinPlacedFeatures
 {
 
@@ -61,7 +62,7 @@ public class BuiltinPlacedFeatures
     public static final ResourceKey<PlacedFeature> RUBY_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/ruby");
     public static final ResourceKey<PlacedFeature> SALTPETER_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/saltpeter");
     public static final ResourceKey<PlacedFeature> SAPPHIRE_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/sapphite");
-    public static final ResourceKey<PlacedFeature> SHIMERSTONE_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/shimmerstone");
+    public static final ResourceKey<PlacedFeature> SHIMMERSTONE_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/shimmerstone");
     public static final ResourceKey<PlacedFeature> SPHALERITE_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/sphalerite");
     public static final ResourceKey<PlacedFeature> STRATINE_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/stratine");
     public static final ResourceKey<PlacedFeature> SULFUR_DEEPER_DOWN = createKey(AncientGroundCore.MOD_ID, "vein/deeper_down/sulfur");
@@ -138,7 +139,7 @@ public class BuiltinPlacedFeatures
         createDeeperDownGeode(RUBY_DEEPER_DOWN, BuiltinConfiguredFeatures.RUBY_DEEPER_DOWN);
         createDeeperDownGeode(SALTPETER_DEEPER_DOWN, BuiltinConfiguredFeatures.SALTPETER_DEEPER_DOWN);
         createDeeperDownGeode(SAPPHIRE_DEEPER_DOWN, BuiltinConfiguredFeatures.SAPPHIRE_DEEPER_DOWN);
-        createDeeperDownGeode(SHIMERSTONE_DEEPER_DOWN, BuiltinConfiguredFeatures.SHIMERSTONE_DEEPER_DOWN);
+        createDeeperDownGeode(SHIMMERSTONE_DEEPER_DOWN, BuiltinConfiguredFeatures.SHIMMERSTONE_DEEPER_DOWN);
         createDeeperDownGeode(SPHALERITE_DEEPER_DOWN, BuiltinConfiguredFeatures.SPHALERITE_DEEPER_DOWN);
         createDeeperDownGeode(STRATINE_DEEPER_DOWN, BuiltinConfiguredFeatures.STRATINE_DEEPER_DOWN);
         createDeeperDownGeode(SULFUR_DEEPER_DOWN, BuiltinConfiguredFeatures.SULFUR_DEEPER_DOWN);

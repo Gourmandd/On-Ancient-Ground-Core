@@ -15,6 +15,7 @@ import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.category.CategoryUtil;
 import net.gourmand.core.registry.category.CoreOres;
 import net.gourmand.core.registry.category.CoreRocks;
+import net.gourmand.core.registry.category.TFCOres;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
@@ -63,7 +64,7 @@ public class CoreMultiblockProvider extends MultiblockProvider
             .put(GRAPHITE, TFCBlocks.ORES.get(Rock.MARBLE).get(GRAPHITE).holder())
             .put(SALTPETER, TFCBlocks.ORES.get(Rock.DOLOMITE).get(SALTPETER).holder())
             .put(SULFUR, TFCBlocks.ORES.get(Rock.SCHIST).get(SULFUR).holder())
-            .put(SYLVITE, CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(CoreRocks.SANDSTONE).get(SYLVITE))
+            .put(SYLVITE, CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(CoreRocks.SANDSTONE).get(TFCOres.SYLVITE))
             .put(AMETHYST, TFCBlocks.ORES.get(Rock.LIMESTONE).get(AMETHYST).holder())
             .put(DIAMOND, TFCBlocks.ORES.get(Rock.GABBRO).get(DIAMOND).holder())
             .put(EMERALD, TFCBlocks.ORES.get(Rock.DIORITE).get(EMERALD).holder())
@@ -78,10 +79,10 @@ public class CoreMultiblockProvider extends MultiblockProvider
             .put(HALITE, TFCBlocks.HALITE.holder())
             .build();
 
+    @SuppressWarnings("CodeBlock2Expr") // don't want to replace statement lambda with expression lambda
     @Override
     public void buildMultiblocks()
     {
-
         CORE_ORES.forEach((ore, block) -> {
             this.add(this.modLoc("ore_preview/" + ore.getSerializedName()), new DenseMultiblockBuilder()
                     .layer("BBB")

@@ -1,8 +1,9 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.recipes.ingredients.BlockIngredient;
 import net.dries007.tfc.util.data.Support;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.category.SpectrumWood;
 import net.minecraft.core.HolderLookup;

@@ -7,7 +7,6 @@ import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.GroundcoverBlock;
 import net.dries007.tfc.common.blocks.OreDeposit;
 import net.dries007.tfc.common.blocks.TFCMagmaBlock;
-import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
 import net.dries007.tfc.common.blocks.wood.Wood;
@@ -164,14 +163,14 @@ public class CoreBlocks
             )
     );
 
-    public static final Map<CoreRocks, Map<Ore, DeferredHolder<Block, Block>>> CUSTOM_ROCK_TFC_ORES = Helpers.mapOf(CoreRocks.class, CoreRocks::hasOres, rock ->
-            Helpers.mapOf(Ore.class, ore -> (!ore.isGraded() && ore.hasBlock()), ore ->
+    public static final Map<CoreRocks, Map<TFCOres, DeferredHolder<Block, Block>>> CUSTOM_ROCK_TFC_ORES = Helpers.mapOf(CoreRocks.class, CoreRocks::hasOres, rock ->
+            Helpers.mapOf(TFCOres.class, ore -> (!ore.isGraded() && ore.hasBlock()), ore ->
                     register(("ore/" + ore.name() + "/" + rock.name()), () -> ore.create(rock))
             )
     );
 
-    public static final Map<CoreRocks, Map<Ore, Map<CoreOres.Grade, DeferredHolder<Block, Block>>>> CUSTOM_ROCK_TFC_GRADED_ORES = Helpers.mapOf(CoreRocks.class, CoreRocks::hasOres, rock ->
-            Helpers.mapOf(Ore.class, Ore::isGraded, ore ->
+    public static final Map<CoreRocks, Map<TFCOres, Map<CoreOres.Grade, DeferredHolder<Block, Block>>>> CUSTOM_ROCK_TFC_GRADED_ORES = Helpers.mapOf(CoreRocks.class, CoreRocks::hasOres, rock ->
+            Helpers.mapOf(TFCOres.class, TFCOres::isGraded, ore ->
                     Helpers.mapOf(CoreOres.Grade.class, grade ->
                             register(("ore/" + grade.name() + "_" + ore.name() + "/" + rock.name()), () -> ore.create(rock))
                     )

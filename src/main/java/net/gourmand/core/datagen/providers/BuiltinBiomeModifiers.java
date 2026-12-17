@@ -2,6 +2,7 @@ package net.gourmand.core.datagen.providers;
 
 import de.dafuqs.spectrum.registries.SpectrumBiomeKeys;
 import net.gourmand.core.AncientGroundCore;
+import net.gourmand.core.datagen.providers.tags.BuiltinPlacedFeatureTags;
 import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -16,9 +17,9 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltinBiomeModifiers
 {
-
     public static final ResourceKey<BiomeModifier> ADD_DEEPER_DOWN_ORES = createKey(AncientGroundCore.MOD_ID, "add_deeper_down_ores");
     public static final ResourceKey<BiomeModifier> ADD_WILD_AMARANTH = createKey(AncientGroundCore.MOD_ID, "add_wild_amaranth");
     public static final ResourceKey<BiomeModifier> ADD_DEEPER_DOWN_HARDENING = createKey(AncientGroundCore.MOD_ID, "add_deeper_down_hardening");

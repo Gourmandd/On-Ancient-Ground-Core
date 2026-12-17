@@ -4,6 +4,7 @@ import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
 import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -31,6 +32,24 @@ public class CoreHelpers
     public static Holder.Reference<Fluid> getFluidReference(String name, String path)
     {
         return BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(name, path)).builtInRegistryHolder();
+    }
+
+    @SuppressWarnings("deprecation")
+    public static ResourceKey<Fluid> getFluidKey(Fluid fluid)
+    {
+        return fluid.builtInRegistryHolder().getKey();
+    }
+
+    @SuppressWarnings("deprecation")
+    public static ResourceKey<Item> getItemKey(Item item)
+    {
+        return item.builtInRegistryHolder().getKey();
+    }
+
+    @SuppressWarnings("deprecation")
+    public static ResourceKey<Block> getBlockKey(Block block)
+    {
+        return block.builtInRegistryHolder().getKey();
     }
 
     public static Ingredient notRotten(Ingredient ingredient)

@@ -1,4 +1,4 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tfcData;
 
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.client.TFCSounds;
@@ -7,6 +7,7 @@ import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.data.KnappingType;
 import net.dries007.tfc.util.registry.HolderHolder;
+import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.category.CoreClay;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public class BuiltInKnappingTypes extends DataManagerProvider<KnappingType>
 {
     public static final ResourceLocation FIRE_CLAY = Helpers.identifier("fire_clay");

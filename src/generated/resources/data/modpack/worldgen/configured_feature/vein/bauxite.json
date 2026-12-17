@@ -4,26 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "modpack:bauxite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/basalt"
-        ],
-        "with": [
-          {
-            "block": "modpack:bauxite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/blueschist"
         ],
         "with": [
@@ -44,6 +24,26 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/rhyolite"
+        ],
+        "with": [
+          {
+            "block": "modpack:bauxite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gneiss"
+        ],
+        "with": [
+          {
+            "block": "modpack:bauxite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/granite"
         ],
         "with": [
@@ -54,7 +54,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dolomite"
+          "tfc:rock/raw/chalk"
         ],
         "with": [
           {
@@ -74,7 +74,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
+          "tfc:rock/raw/basalt"
         ],
         "with": [
           {
@@ -84,7 +84,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/chalk"
+          "tfc:rock/raw/dolomite"
         ],
         "with": [
           {

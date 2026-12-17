@@ -14,21 +14,11 @@
       },
       {
         "replace": [
-          "quark:limestone"
+          "tfc:rock/raw/conglomerate"
         ],
         "with": [
           {
-            "block": "modpack:ore/saltpeter/arkose"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:jasper"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/saltpeter/red_sandstone"
+            "block": "tfc:ore/saltpeter/conglomerate"
           }
         ]
       },
@@ -44,56 +34,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/saltpeter/tuff"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/limestone"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/saltpeter/limestone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:limestone"
-        ],
-        "with": [
-          {
-            "block": "minecraft:dirt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:ochrum"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/saltpeter/sandstone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/saltpeter/dolomite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "minecraft:dripstone_block"
         ],
         "with": [
@@ -104,21 +44,11 @@
       },
       {
         "replace": [
-          "caupona:felsic_tuff"
+          "tfc:rock/raw/tuff"
         ],
         "with": [
           {
-            "block": "modpack:ore/saltpeter/breccia"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/conglomerate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/saltpeter/conglomerate"
+            "block": "tfc:ore/saltpeter/tuff"
           }
         ]
       },
@@ -134,11 +64,61 @@
       },
       {
         "replace": [
-          "minecraft:smooth_basalt"
+          "quark:limestone"
         ],
         "with": [
           {
-            "block": "minecraft:dirt"
+            "block": "modpack:ore/saltpeter/arkose"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/chert"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/saltpeter/chert"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/saltpeter/sandstone"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/saltpeter/breccia"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/saltpeter/dolomite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/limestone"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/saltpeter/limestone"
           }
         ]
       },
@@ -154,11 +134,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/chert"
+          "quark:jasper"
         ],
         "with": [
           {
-            "block": "tfc:ore/saltpeter/chert"
+            "block": "modpack:ore/saltpeter/red_sandstone"
           }
         ]
       }

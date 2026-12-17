@@ -7,56 +7,14 @@
     "replaces_on_fluid_contact": [
       {
         "replace": [
-          "tfc:rock/raw/rhyolite"
+          "spectrum:blackslag"
         ],
         "with": [
           {
-            "block": "tfc:rock/magma/rhyolite"
+            "block": "modpack:rock/magma/blackslag"
           },
           {
-            "block": "tfc:rock/hardened/rhyolite",
-            "weight": 2.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:deepslate"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/magma/nephelinite"
-          },
-          {
-            "block": "modpack:rock/hardened/nephelinite",
-            "weight": 2.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/andesite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/magma/andesite"
-          },
-          {
-            "block": "tfc:rock/hardened/andesite",
-            "weight": 2.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:basal_marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/magma/picrite_basalt"
-          },
-          {
-            "block": "modpack:rock/hardened/picrite_basalt",
+            "block": "modpack:rock/hardened/blackslag",
             "weight": 2.0
           }
         ]
@@ -77,14 +35,42 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/diorite"
+          "quark:shale"
         ],
         "with": [
           {
-            "block": "tfc:rock/magma/diorite"
+            "block": "modpack:rock/magma/phonolite"
           },
           {
-            "block": "tfc:rock/hardened/diorite",
+            "block": "modpack:rock/hardened/phonolite",
+            "weight": 2.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:basal_marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/magma/picrite_basalt"
+          },
+          {
+            "block": "modpack:rock/hardened/picrite_basalt",
+            "weight": 2.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/rhyolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/magma/rhyolite"
+          },
+          {
+            "block": "tfc:rock/hardened/rhyolite",
             "weight": 2.0
           }
         ]
@@ -105,42 +91,42 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/granite"
+          "tfc:rock/raw/gabbro"
         ],
         "with": [
           {
-            "block": "tfc:rock/magma/granite"
+            "block": "tfc:rock/magma/gabbro"
           },
           {
-            "block": "tfc:rock/hardened/granite",
+            "block": "tfc:rock/hardened/gabbro",
             "weight": 2.0
           }
         ]
       },
       {
         "replace": [
-          "create:scoria"
+          "tfc:rock/raw/diorite"
         ],
         "with": [
           {
-            "block": "modpack:rock/magma/komatiite"
+            "block": "tfc:rock/magma/diorite"
           },
           {
-            "block": "modpack:rock/hardened/komatiite",
+            "block": "tfc:rock/hardened/diorite",
             "weight": 2.0
           }
         ]
       },
       {
         "replace": [
-          "spectrum:blackslag"
+          "minecraft:deepslate"
         ],
         "with": [
           {
-            "block": "modpack:rock/magma/blackslag"
+            "block": "modpack:rock/magma/nephelinite"
           },
           {
-            "block": "modpack:rock/hardened/blackslag",
+            "block": "modpack:rock/hardened/nephelinite",
             "weight": 2.0
           }
         ]
@@ -161,28 +147,42 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
+          "create:scoria"
         ],
         "with": [
           {
-            "block": "tfc:rock/magma/gabbro"
+            "block": "modpack:rock/magma/komatiite"
           },
           {
-            "block": "tfc:rock/hardened/gabbro",
+            "block": "modpack:rock/hardened/komatiite",
             "weight": 2.0
           }
         ]
       },
       {
         "replace": [
-          "quark:shale"
+          "tfc:rock/raw/andesite"
         ],
         "with": [
           {
-            "block": "modpack:rock/magma/phonolite"
+            "block": "tfc:rock/magma/andesite"
           },
           {
-            "block": "modpack:rock/hardened/phonolite",
+            "block": "tfc:rock/hardened/andesite",
+            "weight": 2.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/magma/granite"
+          },
+          {
+            "block": "tfc:rock/hardened/granite",
             "weight": 2.0
           }
         ]

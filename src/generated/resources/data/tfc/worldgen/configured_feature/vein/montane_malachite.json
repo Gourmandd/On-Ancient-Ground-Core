@@ -4,19 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/limestone"
+          "tfc:rock/raw/chalk"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_malachite/limestone",
+            "block": "tfc:ore/rich_malachite/chalk",
             "weight": 5.0
           },
           {
-            "block": "tfc:ore/normal_malachite/limestone",
+            "block": "tfc:ore/normal_malachite/chalk",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_malachite/limestone",
+            "block": "tfc:ore/poor_malachite/chalk",
             "weight": 70.0
           }
         ]
@@ -42,19 +42,38 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/marble"
+          "quark:jasper"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_malachite/marble",
+            "block": "modpack:ore/rich_malachite/red_sandstone",
             "weight": 5.0
           },
           {
-            "block": "tfc:ore/normal_malachite/marble",
+            "block": "modpack:ore/normal_malachite/red_sandstone",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_malachite/marble",
+            "block": "modpack:ore/poor_malachite/red_sandstone",
+            "weight": 70.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:stone"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_malachite/argillite",
+            "weight": 5.0
+          },
+          {
+            "block": "modpack:ore/normal_malachite/argillite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_malachite/argillite",
             "weight": 70.0
           }
         ]
@@ -80,38 +99,38 @@
       },
       {
         "replace": [
-          "quark:jasper"
+          "tfc:rock/raw/marble"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_malachite/red_sandstone",
+            "block": "tfc:ore/rich_malachite/marble",
             "weight": 5.0
           },
           {
-            "block": "modpack:ore/normal_malachite/red_sandstone",
+            "block": "tfc:ore/normal_malachite/marble",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_malachite/red_sandstone",
+            "block": "tfc:ore/poor_malachite/marble",
             "weight": 70.0
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/chalk"
+          "tfc:rock/raw/limestone"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_malachite/chalk",
+            "block": "tfc:ore/rich_malachite/limestone",
             "weight": 5.0
           },
           {
-            "block": "tfc:ore/normal_malachite/chalk",
+            "block": "tfc:ore/normal_malachite/limestone",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_malachite/chalk",
+            "block": "tfc:ore/poor_malachite/limestone",
             "weight": 70.0
           }
         ]
@@ -150,25 +169,6 @@
           },
           {
             "block": "modpack:ore/poor_malachite/sandstone",
-            "weight": 70.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:stone"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_malachite/argillite",
-            "weight": 5.0
-          },
-          {
-            "block": "modpack:ore/normal_malachite/argillite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_malachite/argillite",
             "weight": 70.0
           }
         ]

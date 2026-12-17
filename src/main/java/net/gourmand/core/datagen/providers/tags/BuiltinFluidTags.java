@@ -1,4 +1,4 @@
-package net.gourmand.core.datagen.providers;
+package net.gourmand.core.datagen.providers.tags;
 
 
 import com.eerussianguy.firmalife.common.blocks.FLFluids;
@@ -15,17 +15,17 @@ import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.category.CoreMetals;
 import net.gourmand.core.registry.category.CoreSimpleFluids;
 import net.gourmand.core.registry.category.CoreTags;
+import net.gourmand.core.util.CoreHelpers;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.jetbrains.annotations.NotNull;
 import rbasamoyai.createbigcannons.index.CBCFluids;
 
 import java.util.List;
@@ -34,16 +34,14 @@ import java.util.concurrent.CompletableFuture;
 
 public class BuiltinFluidTags extends TagsProvider<Fluid> implements Accessors
 {
-    private final ExistingFileHelper.IResourceType resourceType;
 
     public BuiltinFluidTags(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup)
     {
         super(event.getGenerator().getPackOutput(), Registries.FLUID, lookup, AncientGroundCore.MOD_ID, event.getExistingFileHelper());
-        this.resourceType = new ExistingFileHelper.ResourceType(PackType.SERVER_DATA, ".json", Registries.tagsDirPath(registryKey));
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider provider)
+    protected void addTags(HolderLookup.@NotNull Provider provider)
     {
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
@@ -113,6 +111,6 @@ public class BuiltinFluidTags extends TagsProvider<Fluid> implements Accessors
 
     protected ResourceKey<Fluid> getKey(Fluid fluid)
     {
-        return fluid.builtInRegistryHolder().getKey();
+        return CoreHelpers.getFluidKey(fluid);
     }
 }

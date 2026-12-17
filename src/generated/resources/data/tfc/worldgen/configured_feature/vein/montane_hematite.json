@@ -4,25 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_hematite/gabbro",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_hematite/gabbro",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_hematite/gabbro",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/peridotite"
         ],
         "with": [
@@ -74,6 +55,25 @@
           },
           {
             "block": "tfc:ore/normal_hematite/diorite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_hematite/gabbro",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_hematite/gabbro",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_hematite/gabbro",
             "weight": 40.0
           }
         ]

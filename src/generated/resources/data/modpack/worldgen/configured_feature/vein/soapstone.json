@@ -4,26 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/phyllite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/raw/serpentine"
         ],
         "with": [
@@ -44,7 +24,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/slate"
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
@@ -64,6 +44,16 @@
       },
       {
         "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "minecraft:calcite"
         ],
         "with": [
@@ -74,7 +64,17 @@
       },
       {
         "replace": [
-          "create:scorchia"
+          "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
@@ -94,7 +94,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/quartzite"
+          "tfc:rock/raw/slate"
         ],
         "with": [
           {

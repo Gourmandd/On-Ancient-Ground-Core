@@ -8,6 +8,8 @@ import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.datagen.book.CoreMultiblockProvider;
 import net.gourmand.core.datagen.book.guide.GuideBook;
 import net.gourmand.core.datagen.providers.*;
+import net.gourmand.core.datagen.providers.tags.*;
+import net.gourmand.core.datagen.providers.tfcData.*;
 import net.gourmand.core.datagen.recipes.create.*;
 import net.gourmand.core.datagen.recipes.createAddition.ChargingRecipes;
 import net.gourmand.core.datagen.recipes.createAddition.RollingRecipes;
