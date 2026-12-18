@@ -23,6 +23,25 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/poor_galena/granite",
+            "weight": 15.0
+          },
+          {
+            "block": "modpack:ore/normal_galena/granite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/rich_galena/granite",
+            "weight": 60.0
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/gabbro"
         ],
         "with": [
@@ -55,25 +74,6 @@
           },
           {
             "block": "modpack:ore/rich_galena/diorite",
-            "weight": 60.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/poor_galena/granite",
-            "weight": 15.0
-          },
-          {
-            "block": "modpack:ore/normal_galena/granite",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/rich_galena/granite",
             "weight": 60.0
           }
         ]

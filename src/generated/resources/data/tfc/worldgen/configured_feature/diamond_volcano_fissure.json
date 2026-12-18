@@ -6,51 +6,21 @@
       "blocks": [
         {
           "replace": [
+            "tfc:rock/raw/granite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/granite"
+            }
+          ]
+        },
+        {
+          "replace": [
             "tfc:rock/raw/schist"
           ],
           "with": [
             {
               "block": "tfc:ore/diamond/schist"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/diorite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/diamond/diorite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "create:scoria"
-          ],
-          "with": [
-            {
-              "block": "modpack:ore/diamond/komatiite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "spectrum:blackslag"
-          ],
-          "with": [
-            {
-              "block": "modpack:ore/diamond/blackslag"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/slate"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/diamond/slate"
             }
           ]
         },
@@ -66,21 +36,11 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/gneiss"
+            "tfc:rock/raw/dacite"
           ],
           "with": [
             {
-              "block": "tfc:ore/diamond/gneiss"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/quartzite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/diamond/quartzite"
+              "block": "tfc:ore/diamond/dacite"
             }
           ]
         },
@@ -96,41 +56,31 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/gabbro"
+            "modpack:rock/raw/serpentine"
           ],
           "with": [
             {
-              "block": "tfc:ore/diamond/gabbro"
+              "block": "modpack:ore/diamond/serpentine"
             }
           ]
         },
         {
           "replace": [
-            "tfc:rock/raw/basalt"
+            "spectrum:blackslag"
           ],
           "with": [
             {
-              "block": "tfc:ore/diamond/basalt"
+              "block": "modpack:ore/diamond/blackslag"
             }
           ]
         },
         {
           "replace": [
-            "tfc:rock/raw/phyllite"
+            "tfc:rock/raw/gneiss"
           ],
           "with": [
             {
-              "block": "tfc:ore/diamond/phyllite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/rhyolite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/diamond/rhyolite"
+              "block": "tfc:ore/diamond/gneiss"
             }
           ]
         },
@@ -146,21 +96,81 @@
         },
         {
           "replace": [
-            "quark:shale"
+            "modpack:rock/raw/blueschist"
           ],
           "with": [
             {
-              "block": "modpack:ore/diamond/phonolite"
+              "block": "modpack:ore/diamond/blueschist"
             }
           ]
         },
         {
           "replace": [
-            "modpack:rock/raw/serpentine"
+            "tfc:rock/raw/slate"
           ],
           "with": [
             {
-              "block": "modpack:ore/diamond/serpentine"
+              "block": "tfc:ore/diamond/slate"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/quartzite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/quartzite"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/basalt"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/basalt"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/diorite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/diorite"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/gabbro"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/gabbro"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/rhyolite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/rhyolite"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "create:scoria"
+          ],
+          "with": [
+            {
+              "block": "modpack:ore/diamond/komatiite"
             }
           ]
         },
@@ -176,6 +186,16 @@
         },
         {
           "replace": [
+            "tfc:rock/raw/phyllite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/diamond/phyllite"
+            }
+          ]
+        },
+        {
+          "replace": [
             "minecraft:deepslate"
           ],
           "with": [
@@ -186,31 +206,11 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/dacite"
+            "quark:shale"
           ],
           "with": [
             {
-              "block": "tfc:ore/diamond/dacite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/granite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/diamond/granite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "modpack:rock/raw/blueschist"
-          ],
-          "with": [
-            {
-              "block": "modpack:ore/diamond/blueschist"
+              "block": "modpack:ore/diamond/phonolite"
             }
           ]
         }

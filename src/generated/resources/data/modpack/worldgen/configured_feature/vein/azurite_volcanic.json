@@ -4,46 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "spectrum:blackslag"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/azurite/blackslag"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dacite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/azurite/dacite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:basal_marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/azurite/picrite_basalt"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:shale"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/azurite/phonolite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/basalt"
         ],
         "with": [
@@ -74,6 +34,46 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/andesite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/azurite/andesite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:blackslag"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/azurite/blackslag"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dacite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/azurite/dacite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:basal_marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/azurite/picrite_basalt"
+          }
+        ]
+      },
+      {
+        "replace": [
           "minecraft:deepslate"
         ],
         "with": [
@@ -84,11 +84,11 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/andesite"
+          "quark:shale"
         ],
         "with": [
           {
-            "block": "modpack:ore/azurite/andesite"
+            "block": "modpack:ore/azurite/phonolite"
           }
         ]
       }

@@ -4,6 +4,16 @@
     "blocks": [
       {
         "replace": [
+          "tfc:rock/raw/limestone"
+        ],
+        "with": [
+          {
+            "block": "tfc:lignite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/dolomite"
         ],
         "with": [
@@ -14,7 +24,27 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/limestone"
+          "quark:jasper"
+        ],
+        "with": [
+          {
+            "block": "tfc:lignite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/claystone"
+        ],
+        "with": [
+          {
+            "block": "tfc:lignite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:ochrum"
         ],
         "with": [
           {
@@ -34,7 +64,17 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/conglomerate"
+          "minecraft:stone"
+        ],
+        "with": [
+          {
+            "block": "tfc:lignite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:limestone"
         ],
         "with": [
           {
@@ -64,56 +104,6 @@
       },
       {
         "replace": [
-          "create:ochrum"
-        ],
-        "with": [
-          {
-            "block": "tfc:lignite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:limestone"
-        ],
-        "with": [
-          {
-            "block": "tfc:lignite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "caupona:felsic_tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:lignite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:lignite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:stone"
-        ],
-        "with": [
-          {
-            "block": "tfc:lignite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/chert"
         ],
         "with": [
@@ -134,7 +124,17 @@
       },
       {
         "replace": [
-          "quark:jasper"
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:lignite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/conglomerate"
         ],
         "with": [
           {

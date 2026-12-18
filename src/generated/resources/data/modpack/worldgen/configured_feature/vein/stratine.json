@@ -4,11 +4,31 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/schist"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "modpack:ore/stratine/schist"
+            "block": "modpack:ore/stratine/blueschist"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/marble"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/quartzite"
           }
         ]
       },
@@ -19,6 +39,26 @@
         "with": [
           {
             "block": "modpack:ore/stratine/phyllite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/slate"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/schist"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/stratine/schist"
           }
         ]
       },
@@ -39,46 +79,6 @@
         "with": [
           {
             "block": "modpack:ore/stratine/serpentine"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/slate"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/marble"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/blueschist"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/blueschist"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/stratine/quartzite"
           }
         ]
       }

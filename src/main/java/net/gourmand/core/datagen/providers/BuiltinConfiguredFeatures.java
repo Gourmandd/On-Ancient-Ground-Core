@@ -198,7 +198,6 @@ public class BuiltinConfiguredFeatures  {
     //endregion
 
     //region Wild Crops
-
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMARANTH = createKey(AncientGroundCore.MOD_ID, "plant/wild_crop/amaranth");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMARANTH_PATCH = createKey(AncientGroundCore.MOD_ID, "plant/wild_crop/amaranth_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COFFEE = createKey(AncientGroundCore.MOD_ID, "plant/wild_crop/coffee");
@@ -225,7 +224,6 @@ public class BuiltinConfiguredFeatures  {
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> ctx)
     {
-
         CTX = ctx;
         REGISTRY = ctx.lookup(Registries.PLACED_FEATURE);
 
@@ -250,368 +248,368 @@ public class BuiltinConfiguredFeatures  {
         createGeode(MOONSTONE_GEODE, SpectrumBlocks.MOONSTONE_BLOCK.get(), Blocks.CALCITE, Blocks.SMOOTH_BASALT, SpectrumBlocks.BUDDING_MOONSTONE.get(), 0.1);
 
         createOreGeode(BISMUTH_DEEPER_DOWN, CoreRocks.ARGILLITE, TFCOres.BISMUTHINITE,
-                CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.ARGILLITE).get(TFCOres.BISMUTHINITE).get(CoreOres.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.ARGILLITE).get(TFCOres.BISMUTHINITE).get(CoreOres.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(BORAX_DEEPER_DOWN, Rock.SHALE, TFCOres.BORAX,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SHALE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SHALE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(CASSITERITE_DEEPER_DOWN, Rock.DIORITE, TFCOres.CASSITERITE,
-                TFCBlocks.GRADED_ORES.get(Rock.DIORITE).get(Ore.CASSITERITE).get(Ore.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.GRADED_ORES.get(Rock.DIORITE).get(Ore.CASSITERITE).get(Ore.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(CINNABAR_DEEPER_DOWN, Rock.GNEISS, TFCOres.CINNABAR,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.GNEISS).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.GNEISS).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(CRYOLITE_DEEPER_DOWN, Rock.GRANITE, TFCOres.CRYOLITE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.GRANITE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.GRANITE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(GARNIERITE_DEEPER_DOWN, Rock.GABBRO, TFCOres.GARNIERITE,
-                TFCBlocks.GRADED_ORES.get(Rock.GABBRO).get(Ore.GARNIERITE).get(Ore.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.GRADED_ORES.get(Rock.GABBRO).get(Ore.GARNIERITE).get(Ore.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(GRAPHITE_DEEPER_DOWN, Rock.MARBLE, TFCOres.GRAPHITE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.MARBLE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.MARBLE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(GYPSUM_DEEPER_DOWN, Rock.CLAYSTONE, TFCOres.GYPSUM,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.CLAYSTONE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.CLAYSTONE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(HALITE_DEEPER_DOWN, Rock.CLAYSTONE, TFCOres.HALITE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.CLAYSTONE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.CLAYSTONE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(HEMATITE_DEEPER_DOWN, Rock.ANDESITE, TFCOres.HEMATITE,
-                TFCBlocks.GRADED_ORES.get(Rock.ANDESITE).get(Ore.HEMATITE).get(Ore.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.GNEISS).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.GRADED_ORES.get(Rock.ANDESITE).get(Ore.HEMATITE).get(Ore.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.GNEISS).get(Rock.BlockType.HARDENED).get()
         );
 
         createGeode(KAOLINITE_DEEPER_DOWN,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
-                CoreBlocks.BASIC_ORES.get(CoreOres.BAUXITE).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get(),
-                CoreBlocks.BASIC_ORES.get(CoreOres.BAUXITE).get(),
-                0.25
+            TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
+            CoreBlocks.BASIC_ORES.get(CoreOres.BAUXITE).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get(),
+            CoreBlocks.BASIC_ORES.get(CoreOres.BAUXITE).get(),
+            0.25
         );
 
         createOreGeode(LIGNITE_DEEPER_DOWN, Rock.DOLOMITE, TFCOres.LIGNITE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.DOLOMITE).get(Rock.BlockType.HARDENED).get(),
-                CoreBlocks.BASIC_ORES.get(CoreOres.ANTHRACITE).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.DOLOMITE).get(Rock.BlockType.HARDENED).get(),
+            CoreBlocks.BASIC_ORES.get(CoreOres.ANTHRACITE).get()
         );
 
         createOreGeode(LIMONITE_DEEPER_DOWN, CoreRocks.ARKOSE, TFCOres.LIMONITE,
-                CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.ARKOSE).get(TFCOres.LIMONITE).get(CoreOres.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.ARKOSE).get(TFCOres.LIMONITE).get(CoreOres.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(MALACHITE_DEEPER_DOWN, CoreRocks.PICRITE_BASALT, CoreOres.MALACHITE,
-                CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.PICRITE_BASALT).get(CoreOres.MALACHITE).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.PICRITE_BASALT).get(CoreOres.MALACHITE).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(NATIVE_COPPER_DEEPER_DOWN, Rock.ANDESITE, TFCOres.NATIVE_COPPER,
-                TFCBlocks.GRADED_ORES.get(Rock.ANDESITE).get(Ore.NATIVE_COPPER).get(Ore.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.GRADED_ORES.get(Rock.ANDESITE).get(Ore.NATIVE_COPPER).get(Ore.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(NATIVE_SILVER_DEEPER_DOWN, Rock.GRANITE, TFCOres.NATIVE_SILVER,
-                TFCBlocks.GRADED_ORES.get(Rock.GRANITE).get(Ore.NATIVE_SILVER).get(Ore.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.GRADED_ORES.get(Rock.GRANITE).get(Ore.NATIVE_SILVER).get(Ore.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(OPAL_DEEPER_DOWN, Rock.DOLOMITE, TFCOres.OPAL,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.DOLOMITE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.DOLOMITE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(PALTAERIA_DEEPER_DOWN, CoreRocks.TRAVERTINE, CoreOres.PALTAERIA,
-                CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.TRAVERTINE).get(CoreOres.PALTAERIA).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.TRAVERTINE).get(CoreOres.PALTAERIA).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(RUBY_DEEPER_DOWN, Rock.CHERT, TFCOres.RUBY,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SALTPETER_DEEPER_DOWN, Rock.SHALE, TFCOres.SALTPETER,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SHALE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SLATE).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SHALE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SLATE).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SAPPHIRE_DEEPER_DOWN, Rock.MARBLE, TFCOres.SAPPHIRE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.MARBLE).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
+        TFCBlocks.ROCK_BLOCKS.get(Rock.MARBLE).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.SCHIST).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SHIMMERSTONE_DEEPER_DOWN, CoreRocks.KOMATIITE, CoreOres.SHIMMERSTONE,
-                CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.KOMATIITE).get(CoreOres.SHIMMERSTONE).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.KOMATIITE).get(CoreOres.SHIMMERSTONE).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SULFUR_DEEPER_DOWN, Rock.GABBRO, TFCOres.SULFUR,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.GABBRO).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.GABBRO).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SPHALERITE_DEEPER_DOWN, CoreRocks.BLACKSLAG, TFCOres.SPHALERITE,
-                CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.BLACKSLAG).get(TFCOres.SPHALERITE).get(CoreOres.Grade.POOR).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(CoreRocks.BLACKSLAG).get(TFCOres.SPHALERITE).get(CoreOres.Grade.POOR).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.BASALT).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(STRATINE_DEEPER_DOWN, CoreRocks.ARGILLITE, CoreOres.STRATINE,
-                CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.ARGILLITE).get(CoreOres.STRATINE).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
+            CoreBlocks.CUSTOM_ROCK_ORES.get(CoreRocks.ARGILLITE).get(CoreOres.STRATINE).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
         );
 
         createOreGeode(SYLVITE_DEEPER_DOWN, Rock.CHERT, TFCOres.SYLVITE,
-                TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.CHERT).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ROCK_BLOCKS.get(Rock.PHYLLITE).get(Rock.BlockType.HARDENED).get()
         );
         //endregion
 
         //region Ore Veins
         createDiscVein(ANTHRACITE, 30, 3, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), CoreOres.ANTHRACITE),
-                Optional.empty(),
-                80,
-                0.9f,
-                -64,
-                0,
-                false,
-                false,
-                hash("anthracite"),
-                false
+            createOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), CoreOres.ANTHRACITE),
+            Optional.empty(),
+            80,
+            0.9f,
+            -64,
+            0,
+            false,
+            false,
+            hash("anthracite"),
+            false
         ));
 
         createPipeVein(AZURITE, 10, 5, 2, 20, 2, 20, 1, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.AZURITE),
-                Optional.empty(),
-                50,
-                0.1f,
-                -64,
-                70,
-                false,
-                false,
-                hash("azurite_ore"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.AZURITE),
+            Optional.empty(),
+            50,
+            0.1f,
+            -64,
+            70,
+            false,
+            false,
+            hash("azurite_ore"),
+            false
         ));
 
         createClusterVein(AZURITE_VOLCANIC, 10, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), CoreOres.AZURITE),
-                Optional.empty(),
-                50,
-                0.1f,
-                0,
-                100,
-                false,
-                false,
-                hash("azurite_ore_volcanic"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), CoreOres.AZURITE),
+            Optional.empty(),
+            50,
+            0.1f,
+            0,
+            100,
+            false,
+            false,
+            hash("azurite_ore_volcanic"),
+            false
         ));
 
         createDiscVein(BAUXITE, 50, 1, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(
-                        Rock.DOLOMITE, Rock.CHALK, Rock.LIMESTONE,
-                        Rock.BASALT, Rock.RHYOLITE, Rock.GRANITE,
-                        Rock.GNEISS, CoreRocks.SERPENTINE, CoreRocks.BLUESCHIST),
-                        CoreOres.BAUXITE
-                ),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(Rock.GRANITE.getBlock(Rock.BlockType.LOOSE).get().defaultBlockState(), 1d)))
-                )),
-                600,
-                0.8f,
-                0,
-                120,
-                false,
-                false,
-                hash("bauxite"),
-                false
+            createOreVeinMap(List.of(), List.of(
+                Rock.DOLOMITE, Rock.CHALK, Rock.LIMESTONE,
+                Rock.BASALT, Rock.RHYOLITE, Rock.GRANITE,
+                Rock.GNEISS, CoreRocks.SERPENTINE, CoreRocks.BLUESCHIST),
+                CoreOres.BAUXITE
+            ),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(Rock.GRANITE.getBlock(Rock.BlockType.LOOSE).get().defaultBlockState(), 1d)))
+            )),
+            600,
+            0.8f,
+            0,
+            120,
+            false,
+            false,
+            hash("bauxite"),
+            false
         ));
 
         createClusterVein(METEORIC_IRON, 14, new VeinConfig(
-                createMeteorOreVeinMap(),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.LOOSE).get().defaultBlockState(), 1d)))
-                )),
-                800,
-                1f,
-                30,
-                200,
-                false,
-                false,
-                hash("meteoric_iron"),
-                false
+            createMeteorOreVeinMap(),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.LOOSE).get().defaultBlockState(), 1d)))
+            )),
+            800,
+            1f,
+            30,
+            200,
+            false,
+            false,
+            hash("meteoric_iron"),
+            false
         ));
 
         createClusterVein(NORMAL_GALENA, 40, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.GALENA, 15, 25, 60),
-                Optional.of(new Indicator(35, 12, 1, 5,
-                        new DataWeighted<>(List.of(Pair.of(CoreBlocks.SMALL_ORES.get(CoreOres.GALENA).get().defaultBlockState(), 1d)))
-                )),
-                300,
-                0.6f,
-                -30,
-                20,
-                false,
-                false,
-                hash("normal_galena"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.GALENA, 15, 25, 60),
+            Optional.of(new Indicator(35, 12, 1, 5,
+                new DataWeighted<>(List.of(Pair.of(CoreBlocks.SMALL_ORES.get(CoreOres.GALENA).get().defaultBlockState(), 1d)))
+            )),
+            300,
+            0.6f,
+            -30,
+            20,
+            false,
+            false,
+            hash("normal_galena"),
+            false
         ));
 
         createClusterVein(PALTAERIA, 20, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.PALTAERIA),
-                Optional.empty(),
-                80,
-                0.3f,
-                60,
-                200,
-                false,
-                false,
-                hash("paltaeria_ore"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), CoreOres.PALTAERIA),
+            Optional.empty(),
+            80,
+            0.3f,
+            60,
+            200,
+            false,
+            false,
+            hash("paltaeria_ore"),
+            false
         ));
 
         createPipeVein(QUARTZ, 30, 2, 6, 16, 0, 2, 0, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.RHYOLITE, Rock.DACITE, Rock.SCHIST, Rock.QUARTZITE), CoreOres.QUARTZ),
-                Optional.empty(),
-                40,
-                0.5f,
-                -64,
-                100,
-                false,
-                false,
-                hash("quartz_ore"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.RHYOLITE, Rock.DACITE, Rock.SCHIST, Rock.QUARTZITE), CoreOres.QUARTZ),
+            Optional.empty(),
+            40,
+            0.5f,
+            -64,
+            100,
+            false,
+            false,
+            hash("quartz_ore"),
+            false
         ));
 
         createPipeVein(QUARTZ_SEDIMENTARY, 15, 6, 2, 20, 0, 10, 0, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), CoreOres.QUARTZ),
-                Optional.empty(),
-                80,
-                0.1f,
-                0,
-                100,
-                false,
-                false,
-                hash("quartz_sedimentary"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), CoreOres.QUARTZ),
+            Optional.empty(),
+            80,
+            0.1f,
+            0,
+            100,
+            false,
+            false,
+            hash("quartz_sedimentary"),
+            false
         ));
 
         createDiscVein(SHIMMERSTONE, 50, 3, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), CoreOres.SHIMMERSTONE),
-                Optional.empty(),
-                180,
-                0.1f,
-                -35,
-                -12,
-                true,
-                true,
-                hash("shimmerstone_ore"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), CoreOres.SHIMMERSTONE),
+            Optional.empty(),
+            180,
+            0.1f,
+            -35,
+            -12,
+            true,
+            true,
+            hash("shimmerstone_ore"),
+            false
         ));
 
         createClusterVein(SHIMMERSTONE_VOLCANIC, 20, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), CoreOres.SHIMMERSTONE),
-                Optional.empty(),
-                50,
-                0.3f,
-                0,
-                100,
-                false,
-                false,
-                hash("shimmerstone_volcanic_ore"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), CoreOres.SHIMMERSTONE),
+            Optional.empty(),
+            50,
+            0.3f,
+            0,
+            100,
+            false,
+            false,
+            hash("shimmerstone_volcanic_ore"),
+            false
         ));
         createDiscVein(MARLSTONE, 30, 3, new VeinConfig(
-                createMarlstoneOreVeinMap(),
-                Optional.empty(),
-                80,
-                0.9f,
-                -64,
-                80,
-                false,
-                false,
-                hash("marlstone_ore"),
-                false
+            createMarlstoneOreVeinMap(),
+            Optional.empty(),
+            80,
+            0.9f,
+            -64,
+            80,
+            false,
+            false,
+            hash("marlstone_ore"),
+            false
         ));
         createClusterVein(STRATINE, 27, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), CoreOres.STRATINE),
-                Optional.empty(),
-                80,
-                0.1f,
-                -60,
-                30,
-                false,
-                false,
-                hash("stratine_ore"),
-                false
+            createOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), CoreOres.STRATINE),
+            Optional.empty(),
+            80,
+            0.1f,
+            -60,
+            30,
+            false,
+            false,
+            hash("stratine_ore"),
+            false
         ));
 
         createClusterVein(SURFACE_GALENA, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(Rock.LIMESTONE, Rock.DOLOMITE), CoreOres.GALENA, 70, 25, 5),
-                Optional.empty(),
-                200,
-                0.3f,
-                40,
-                130,
-                false,
-                false,
-                hash("surface_galena"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(Rock.LIMESTONE, Rock.DOLOMITE), CoreOres.GALENA, 70, 25, 5),
+            Optional.empty(),
+            200,
+            0.3f,
+            40,
+            130,
+            false,
+            false,
+            hash("surface_galena"),
+            false
         ));
 
         createClusterVein(TERRACOTTA, 20, new VeinConfig(
-                createTerracottaOreVeinMap(),
-                Optional.empty(),
-                80,
-                0.9f,
-                0,
-                128,
-                false,
-                false,
-                hash("terracotta_ore"),
-                false
+            createTerracottaOreVeinMap(),
+            Optional.empty(),
+            80,
+            0.9f,
+            0,
+            128,
+            false,
+            false,
+            hash("terracotta_ore"),
+            false
         ));
 
         createDiscVein(SOAPSTONE, 30, 3, new VeinConfig(
-                createSoapstoneOreVeinMap(),
-                Optional.empty(),
-                80,
-                0.9f,
-                -64,
-                80,
-                false,
-                false,
-                hash("soapstone_ore"),
-                false
+            createSoapstoneOreVeinMap(),
+            Optional.empty(),
+            80,
+            0.9f,
+            -64,
+            80,
+            false,
+            false,
+            hash("soapstone_ore"),
+            false
         ));
 
         createClusterVein(INFESTED_STONE, 7, new VeinConfig(
-                createInfestedStoneVeinMap(),
-                Optional.empty(),
-                60,
-                0.9f,
-                -64,
-                0,
-                false,
-                false,
-                hash("infested_stone"),
-                false
+            createInfestedStoneVeinMap(),
+            Optional.empty(),
+            60,
+            0.9f,
+            -64,
+            0,
+            false,
+            false,
+            hash("infested_stone"),
+            false
         ));
         //endregion
 
@@ -629,12 +627,10 @@ public class BuiltinConfiguredFeatures  {
         createSoilDisc(EARTHENWARE_PATCH, createClayDiscMap(CoreClay.EARTHENWARE), 3, 5, 4, 1);
         createSoilDisc(YELLOWWARE_PATCH, createClayDiscMap(CoreClay.YELLOWWARE), 3, 5, 4, 1);
         createSoilDisc(YIXING_PATCH, createClayDiscMap(CoreClay.YIXING), 3, 5, 4, 1);
-
     }
 
     private static void bootstrapTFCFeatures()
     {
-
         //region Non-Vein
         createSoilDisc(CASSITERITE_DEEP_DEPOSIT, createDepositMap(OreDeposit.CASSITERITE), 3, 10, 3, 0.9f);
         createSoilDisc(CASSITERITE_DEPOSIT, createDepositMap(OreDeposit.CASSITERITE), 1, 3, 2, 0.9f);
@@ -659,16 +655,80 @@ public class BuiltinConfiguredFeatures  {
         createBoulder(RAW_BOULDER, List.of(Rock.BlockType.RAW), false);
         createBoulder(RAW_BOULDER_SMALL, List.of(Rock.BlockType.RAW), true);
 
-        createFissure(DIAMOND_VOLCANO_FISSURE, TFCOres.DIAMOND, Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), Blocks.LAVA.defaultBlockState(), 3, 6, 3, 6, 3);
-        createFissure(TOPAZ_VOLCANO_FISSURE, TFCOres.TOPAZ, Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), Blocks.LAVA.defaultBlockState(), 3, 6, 3, 6, 3);
-        createFissure(EMERALD_VOLCANO_SPRING_WATER_FISSURE, TFCOres.EMERALD, Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), TFCBlocks.SPRING_WATER.get().defaultBlockState(), 3, 6, 3, 6, 3);
-        createFissure(SAPPHIRE_VOLCANO_SPRING_WATER_FISSURE, TFCOres.SAPPHIRE, Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), TFCBlocks.SPRING_WATER.get().defaultBlockState(), 3, 6, 3, 6, 3);
+        createFissure(DIAMOND_VOLCANO_FISSURE, TFCOres.DIAMOND,
+            Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(),
+            Blocks.LAVA.defaultBlockState(),
+            3,
+            6,
+            3,
+            6,
+            3
+        );
+        createFissure(TOPAZ_VOLCANO_FISSURE, TFCOres.TOPAZ,
+            Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(),
+            Blocks.LAVA.defaultBlockState(),
+            3,
+            6,
+            3,
+            6,
+            3
+        );
+        createFissure(EMERALD_VOLCANO_SPRING_WATER_FISSURE, TFCOres.EMERALD,
+            Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(),
+            TFCBlocks.SPRING_WATER.get().defaultBlockState(),
+            3,
+            6,
+            3,
+            6,
+            3
+        );
+        createFissure(SAPPHIRE_VOLCANO_SPRING_WATER_FISSURE, TFCOres.SAPPHIRE,
+            Rock.BASALT.getBlock(Rock.BlockType.RAW).get().defaultBlockState(),
+            TFCBlocks.SPRING_WATER.get().defaultBlockState(),
+            3,
+            6,
+            3,
+            6,
+            3
+        );
 
-        createHotSpring(EMERALD_EMPTY_HOT_SPRING, TFCOres.EMERALD, null, Blocks.AIR.defaultBlockState(), 14, 5, 2, 3);
-        createHotSpring(EMERALD_HOT_SPRING, TFCOres.EMERALD, null, TFCBlocks.SPRING_WATER.get().defaultBlockState(), 14, 5, 5, 3);
-        createHotSpring(LAVA_HOT_SPRING, null, null, Blocks.LAVA.defaultBlockState(), 10, 0, 0, 0, true, createLavaHotSpringMap());
-        createHotSpring(SAPPHIRE_EMPTY_HOT_SPRING, TFCOres.SAPPHIRE, null, Blocks.AIR.defaultBlockState(), 14, 5, 5, 3);
-        createHotSpring(SAPPHIRE_HOT_SPRING, TFCOres.SAPPHIRE, null, TFCBlocks.SPRING_WATER.get().defaultBlockState(), 14, 5, 2, 3);
+        createHotSpring(EMERALD_EMPTY_HOT_SPRING, TFCOres.EMERALD,
+            null, Blocks.AIR.defaultBlockState(),
+            14,
+            5,
+            2,
+            3
+        );
+        createHotSpring(EMERALD_HOT_SPRING, TFCOres.EMERALD,
+            null, TFCBlocks.SPRING_WATER.get().defaultBlockState(),
+            14,
+            5,
+            5,
+            3
+        );
+        createHotSpring(LAVA_HOT_SPRING, null,
+            null, Blocks.LAVA.defaultBlockState(),
+            10,
+            0,
+            0,
+            0,
+            true,
+            createLavaHotSpringMap()
+        );
+        createHotSpring(SAPPHIRE_EMPTY_HOT_SPRING, TFCOres.SAPPHIRE,
+            null, Blocks.AIR.defaultBlockState(),
+            14,
+            5,
+            5,
+            3
+        );
+        createHotSpring(SAPPHIRE_HOT_SPRING, TFCOres.SAPPHIRE,
+            null, TFCBlocks.SPRING_WATER.get().defaultBlockState(),
+            14,
+            5,
+            2,
+            3
+        );
 
         createSpring(EXTRA_WATER_SURFACE_SPRING, Fluids.WATER.defaultFluidState());
         createSpring(LAVA_SPRING, Fluids.LAVA.defaultFluidState());
@@ -679,669 +739,680 @@ public class BuiltinConfiguredFeatures  {
         createSulfurRivulet(SULFUR_RIVULET);
         //endregion Features
 
-        List<RegistryRock> malachiteFoundIn = List.of(Rock.MARBLE, Rock.LIMESTONE, Rock.DOLOMITE, Rock.CHALK, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARKOSE, CoreRocks.BRECCIA, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE);
+        List<RegistryRock> malachiteFoundIn = List.of(
+            Rock.MARBLE,
+            Rock.LIMESTONE,
+            Rock.DOLOMITE,
+            Rock.CHALK,
+            CoreRocks.SANDSTONE,
+            CoreRocks.RED_SANDSTONE,
+            CoreRocks.ARKOSE,
+            CoreRocks.BRECCIA,
+            CoreRocks.ARGILLITE,
+            CoreRocks.TRAVERTINE
+        );
 
 
         //region Ore Vein Features
         createDiscVein(AMETHYST, 8, 4, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY, RockCategory.METAMORPHIC), List.of(), TFCOres.AMETHYST),
-                Optional.empty(),
-                25,
-                0.2f,
-                40,
-                60,
-                false,
-                false,
-                hash("amethyst"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY, RockCategory.METAMORPHIC), List.of(), TFCOres.AMETHYST),
+            Optional.empty(),
+            25,
+            0.2f,
+            40,
+            60,
+            false,
+            false,
+            hash("amethyst"),
+            false
         ));
 
         createDiscVein(BITUMINOUS_COAL, 50, 3, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BITUMINOUS_COAL),
-                Optional.empty(),
-                210,
-                0.9f,
-                -35,
-                -12,
-                true,
-                true,
-                hash("bituminous_coal"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BITUMINOUS_COAL),
+            Optional.empty(),
+            210,
+            0.9f,
+            -35,
+            -12,
+            true,
+            true,
+            hash("bituminous_coal"),
+            false
         ));
 
         createDiscVein(BORAX, 23, 3, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE), TFCOres.BORAX),
-                Optional.empty(),
-                40,
-                0.2f,
-                40,
-                100,
-                false,
-                false,
-                hash("borax"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.CHERT, Rock.CLAYSTONE, Rock.SHALE, CoreRocks.ARKOSE, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.TRAVERTINE), TFCOres.BORAX),
+            Optional.empty(),
+            40,
+            0.2f,
+            40,
+            100,
+            false,
+            false,
+            hash("borax"),
+            false
         ));
 
         createClusterVein(CRYOLITE, 18, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.PERIDOTITE), TFCOres.CRYOLITE),
-                Optional.empty(),
-                16,
-                0.7f,
-                -70,
-                -10,
-                false,
-                false,
-                hash("cryolite"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.PERIDOTITE), TFCOres.CRYOLITE),
+            Optional.empty(),
+            16,
+            0.7f,
+            -70,
+            -10,
+            false,
+            false,
+            hash("cryolite"),
+            false
         ));
 
         createPipeVein(DIORITE_DIKE, 150, 18, 7, 20, 2, 5, 0, new VeinConfig(
-                createDikeVeinMap(Rock.DIORITE),
-                Optional.empty(),
-                300,
-                0.98f,
-                -64,
-                180,
-                false,
-                false,
-                hash("diorite"),
-                false
+            createDikeVeinMap(Rock.DIORITE),
+            Optional.empty(),
+            300,
+            0.98f,
+            -64,
+            180,
+            false,
+            false,
+            hash("diorite"),
+            false
         ));
 
         createPipeVein(EMERALD, 60, 5, 5, 13, 0, 2, 0, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.EMERALD),
-                Optional.empty(),
-                80,
-                0.15f,
-                -64,
-                100,
-                false,
-                false,
-                hash("emerald"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.EMERALD),
+            Optional.empty(),
+            80,
+            0.15f,
+            -64,
+            100,
+            false,
+            false,
+            hash("emerald"),
+            false
         ));
 
         createClusterVein(FAKE_NATIVE_GOLD, 15, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.PYRITE),
-                Optional.empty(),
-                16,
-                0.35f,
-                -50,
-                70,
-                false,
-                false,
-                hash("fake_native_gold"),
-                false
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.PYRITE),
+            Optional.empty(),
+            16,
+            0.35f,
+            -50,
+            70,
+            false,
+            false,
+            hash("fake_native_gold"),
+            false
         ));
 
         createPipeVein(GABBRO_DIKE, 150, 18, 7, 20, 2, 5, 0, new VeinConfig(
-                createDikeVeinMap(Rock.GABBRO),
-                Optional.empty(),
-                300,
-                0.98f,
-                -64,
-                180,
-                false,
-                false,
-                hash("gabbro"),
-                false
+            createDikeVeinMap(Rock.GABBRO),
+            Optional.empty(),
+            300,
+            0.98f,
+            -64,
+            180,
+            false,
+            false,
+            hash("gabbro"),
+            false
         ));
 
         createPipeVein(GRANITE_DIKE, 150, 18, 7, 20, 2, 5, 0, new VeinConfig(
-                createDikeVeinMap(Rock.GRANITE),
-                Optional.empty(),
-                300,
-                0.98f,
-                -64,
-                180,
-                false,
-                false,
-                hash("granite"),
-                false
+            createDikeVeinMap(Rock.GRANITE),
+            Optional.empty(),
+            300,
+            0.98f,
+            -64,
+            180,
+            false,
+            false,
+            hash("granite"),
+            false
         ));
 
         createClusterVein(GRAPHITE, 20, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.MARBLE, Rock.QUARTZITE, Rock.SCHIST, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.GRAPHITE),
-                Optional.empty(),
-                20,
-                0.4f,
-                -30,
-                60,
-                false,
-                false,
-                hash("graphite"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.MARBLE, Rock.QUARTZITE, Rock.SCHIST, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.GRAPHITE),
+            Optional.empty(),
+            20,
+            0.4f,
+            -30,
+            60,
+            false,
+            false,
+            hash("graphite"),
+            false
         ));
 
         createDiscVein(GRAVEL, 44, 2, new VeinConfig(
-                createGravelVeinMap(),
-                Optional.empty(),
-                30,
-                0.98f,
-                -64,
-                100,
-                false,
-                false,
-                hash("gravel"),
-                false
+            createGravelVeinMap(),
+            Optional.empty(),
+            30,
+            0.98f,
+            -64,
+            100,
+            false,
+            false,
+            hash("gravel"),
+            false
         ));
 
         createDiscVein(GYPSUM, 25, 5, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.GYPSUM),
-                Optional.empty(),
-                70,
-                0.3f,
-                40,
-                100,
-                false,
-                false,
-                hash("gypsum"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.GYPSUM),
+            Optional.empty(),
+            70,
+            0.3f,
+            40,
+            100,
+            false,
+            false,
+            hash("gypsum"),
+            false
         ));
 
         createDiscVein(HALITE, 35, 4, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.HALITE),
-                Optional.empty(),
-                110,
-                0.85f,
-                -45,
-                -12,
-                true,
-                true,
-                hash("halite"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.HALITE),
+            Optional.empty(),
+            110,
+            0.85f,
+            -45,
+            -12,
+            true,
+            true,
+            hash("halite"),
+            false
         ));
 
         createClusterVein(LAPIS_LAZULI, 30, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.LIMESTONE, Rock.MARBLE, CoreRocks.SANDSTONE, CoreRocks.ARKOSE, CoreRocks.RED_SANDSTONE), TFCOres.LAPIS_LAZULI),
-                Optional.empty(),
-                30,
-                0.12f,
-                -20,
-                80,
-                false,
-                false,
-                hash("lapis_lazuli"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.LIMESTONE, Rock.MARBLE, CoreRocks.SANDSTONE, CoreRocks.ARKOSE, CoreRocks.RED_SANDSTONE), TFCOres.LAPIS_LAZULI),
+            Optional.empty(),
+            30,
+            0.12f,
+            -20,
+            80,
+            false,
+            false,
+            hash("lapis_lazuli"),
+            false
         ));
 
         createDiscVein(LIGNITE, 40, 2, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIGNITE),
-                Optional.empty(),
-                160,
-                0.85f,
-                -20,
-                -8,
-                true,
-                true,
-                hash("lignite"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIGNITE),
+            Optional.empty(),
+            160,
+            0.85f,
+            -20,
+            -8,
+            true,
+            true,
+            hash("lignite"),
+            false
         ));
 
         createClusterVein(MONTANE_BISMUTHINITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BISMUTHINITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
-                )),
-                24,
-                0.3f,
-                100,
-                220,
-                false,
-                false,
-                hash("montane_bismuthinite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BISMUTHINITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
+            )),
+            24,
+            0.3f,
+            100,
+            220,
+            false,
+            false,
+            hash("montane_bismuthinite"),
+            false
         ));
 
         createClusterVein(MONTANE_CASSITERITE, 15, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.CASSITERITE, OreDeposit.CASSITERITE, 35, 40, 25, 10),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.CASSITERITE).get().defaultBlockState(), 1d)))
-                )),
-                2,
-                0.4f,
-                80,
-                300,
-                false,
-                false,
-                hash("montane_cassiterite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.CASSITERITE, OreDeposit.CASSITERITE, 35, 40, 25, 10),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.CASSITERITE).get().defaultBlockState(), 1d)))
+            )),
+            2,
+            0.4f,
+            80,
+            300,
+            false,
+            false,
+            hash("montane_cassiterite"),
+            false
         ));
 
         createClusterVein(MONTANE_CINNABAR, 14, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.CINNABAR),
-                Optional.empty(),
-                14,
-                0.6f,
-                120,
-                280,
-                false,
-                false,
-                hash("montane_cinnabar"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.CINNABAR),
+            Optional.empty(),
+            14,
+            0.6f,
+            120,
+            280,
+            false,
+            false,
+            hash("montane_cinnabar"),
+            false
         ));
 
         createClusterVein(MONTANE_HEMATITE, 25, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.HEMATITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.HEMATITE).get().defaultBlockState(), 1d)))
-                )),
-                25,
-                0.4f,
-                90,
-                250,
-                false,
-                false,
-                hash("montane_hematite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.HEMATITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.HEMATITE).get().defaultBlockState(), 1d)))
+            )),
+            25,
+            0.4f,
+            90,
+            250,
+            false,
+            false,
+            hash("montane_hematite"),
+            false
         ));
 
         createClusterVein(MONTANE_LIMONITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIMONITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.LIMONITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.4f,
-                90,
-                250,
-                false,
-                false,
-                hash("montane_limonite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIMONITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.LIMONITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.4f,
+            90,
+            250,
+            false,
+            false,
+            hash("montane_limonite"),
+            false
         ));
 
         createClusterVein(MONTANE_MAGNETITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.MAGNETITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MAGNETITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.4f,
-                90,
-                250,
-                false,
-                false,
-                hash("montane_magnetite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.MAGNETITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MAGNETITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.4f,
+            90,
+            250,
+            false,
+            false,
+            hash("montane_magnetite"),
+            false
         ));
 
         createClusterVein(MONTANE_MALACHITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
-                )),
-                11,
-                0.25f,
-                40,
-                300,
-                false,
-                false,
-                hash("montane_malachite"),
-                false
+            createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
+            )),
+            11,
+            0.25f,
+            40,
+            300,
+            false,
+            false,
+            hash("montane_malachite"),
+            false
         ));
 
         createClusterVein(MONTANE_NATIVE_COPPER, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.NATIVE_COPPER, OreDeposit.NATIVE_COPPER, 70, 25, 5, 10),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_COPPER).get().defaultBlockState(), 1d)))
-                )),
-                16,
-                0.25f,
-                100,
-                300,
-                false,
-                false,
-                hash("montane_native_copper"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.NATIVE_COPPER, OreDeposit.NATIVE_COPPER, 70, 25, 5, 10),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_COPPER).get().defaultBlockState(), 1d)))
+            )),
+            16,
+            0.25f,
+            100,
+            300,
+            false,
+            false,
+            hash("montane_native_copper"),
+            false
         ));
 
         createClusterVein(MONTANE_NATIVE_SILVER, 10, new VeinConfig(
-                createGradedOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.PERIDOTITE), TFCOres.NATIVE_SILVER, 70, 25, 5),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_SILVER).get().defaultBlockState(), 1d)))
-                )),
-                7,
-                0.2f,
-                90,
-                280,
-                false,
-                false,
-                hash("montane_native_silver"),
-                false
+            createGradedOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, CoreRocks.PERIDOTITE), TFCOres.NATIVE_SILVER, 70, 25, 5),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_SILVER).get().defaultBlockState(), 1d)))
+            )),
+            7,
+            0.2f,
+            90,
+            280,
+            false,
+            false,
+            hash("montane_native_silver"),
+            false
         ));
 
         createClusterVein(MONTANE_SPHALERITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.SPHALERITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
-                )),
-                20,
-                0.3f,
-                100,
-                220,
-                false,
-                false,
-                hash("montane_sphalerite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.SPHALERITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
+            )),
+            20,
+            0.3f,
+            100,
+            220,
+            false,
+            false,
+            hash("montane_sphalerite"),
+            false
         ));
 
         createClusterVein(MONTANE_TETRAHEDRITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), TFCOres.TETRAHEDRITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 8, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.TETRAHEDRITE).get().defaultBlockState(), 1d)))
-                )),
-                3,
-                0.25f,
-                90,
-                270,
-                false,
-                false,
-                hash("montane_tetrahedrite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), TFCOres.TETRAHEDRITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 8, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.TETRAHEDRITE).get().defaultBlockState(), 1d)))
+            )),
+            3,
+            0.25f,
+            90,
+            270,
+            false,
+            false,
+            hash("montane_tetrahedrite"),
+            false
         ));
 
         createClusterVein(NORMAL_BISMUTHINITE, 40, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.BISMUTHINITE, 15, 25, 60),
-                Optional.of(new Indicator(35, 0, 1, 4,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.6f,
-                -80,
-                20,
-                false,
-                false,
-                hash("normal_bismuthinite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.BISMUTHINITE, 15, 25, 60),
+            Optional.of(new Indicator(35, 0, 1, 4,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.6f,
+            -80,
+            20,
+            false,
+            false,
+            hash("normal_bismuthinite"),
+            false
         ));
 
         createClusterVein(NORMAL_CINNABAR, 18, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.CINNABAR),
-                Optional.empty(),
-                14,
-                0.6f,
-                -70,
-                10,
-                false,
-                false,
-                hash("normal_cinnabar"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.GNEISS, Rock.SCHIST, Rock.PHYLLITE, Rock.QUARTZITE, CoreRocks.BLUESCHIST, CoreRocks.SERPENTINE), TFCOres.CINNABAR),
+            Optional.empty(),
+            14,
+            0.6f,
+            -70,
+            10,
+            false,
+            false,
+            hash("normal_cinnabar"),
+            false
         ));
 
         createClusterVein(NORMAL_GARNIERITE, 18, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.GARNIERITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.GARNIERITE).get().defaultBlockState(), 1d)))
-                )),
-                25,
-                0.3f,
-                -80,
-                0,
-                false,
-                false,
-                hash("normal_garnierite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.GARNIERITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.GARNIERITE).get().defaultBlockState(), 1d)))
+            )),
+            25,
+            0.3f,
+            -80,
+            0,
+            false,
+            false,
+            hash("normal_garnierite"),
+            false
         ));
 
         createClusterVein(NORMAL_MALACHITE, 30, new VeinConfig(
-                createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 25, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.5f,
-                -30,
-                70,
-                false,
-                false,
-                hash("normal_malachite"),
-                false
+            createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 25, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.5f,
+            -30,
+            70,
+            false,
+            false,
+            hash("normal_malachite"),
+            false
         ));
 
         createClusterVein(NORMAL_NATIVE_GOLD, 15, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.NATIVE_GOLD, 35, 40, 25),
-                Optional.of(new Indicator(35, 40, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_GOLD).get().defaultBlockState(), 1d)))
-                )),
-                90,
-                0.25f,
-                0,
-                70,
-                false,
-                false,
-                hash("normal_native_gold"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE, RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.NATIVE_GOLD, 35, 40, 25),
+            Optional.of(new Indicator(35, 40, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_GOLD).get().defaultBlockState(), 1d)))
+            )),
+            90,
+            0.25f,
+            0,
+            70,
+            false,
+            false,
+            hash("normal_native_gold"),
+            false
         ));
 
         createClusterVein(NORMAL_NATIVE_SILVER, 25, new VeinConfig(
-                createGradedOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, Rock.GNEISS, Rock.SCHIST, CoreRocks.PERIDOTITE), TFCOres.NATIVE_SILVER, 15, 25, 60),
-                Optional.of(new Indicator(35, 0, 1, 9,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_SILVER).get().defaultBlockState(), 1d)))
-                )),
-                25,
-                0.6f,
-                -80,
-                20,
-                false,
-                false,
-                hash("normal_native_silver"),
-                false
+            createGradedOreVeinMap(List.of(), List.of(Rock.GRANITE, Rock.DIORITE, Rock.GNEISS, Rock.SCHIST, CoreRocks.PERIDOTITE), TFCOres.NATIVE_SILVER, 15, 25, 60),
+            Optional.of(new Indicator(35, 0, 1, 9,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_SILVER).get().defaultBlockState(), 1d)))
+            )),
+            25,
+            0.6f,
+            -80,
+            20,
+            false,
+            false,
+            hash("normal_native_silver"),
+            false
         ));
 
         createClusterVein(NORMAL_SPHALERITE, 40, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.SPHALERITE, 15, 25, 60),
-                Optional.of(new Indicator(35, 0, 1, 5,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.6f,
-                -80,
-                20,
-                false,
-                false,
-                hash("normal_sphalerite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.SPHALERITE, 15, 25, 60),
+            Optional.of(new Indicator(35, 0, 1, 5,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.6f,
+            -80,
+            20,
+            false,
+            false,
+            hash("normal_sphalerite"),
+            false
         ));
 
         createClusterVein(NORMAL_TETRAHEDRITE, 40, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), TFCOres.TETRAHEDRITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 25, 1, 5,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.TETRAHEDRITE).get().defaultBlockState(), 1d)))
-                )),
-                40,
-                0.5f,
-                -30,
-                30,
-                false,
-                false,
-                hash("normal_tetrahedrite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.METAMORPHIC), List.of(), TFCOres.TETRAHEDRITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 25, 1, 5,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.TETRAHEDRITE).get().defaultBlockState(), 1d)))
+            )),
+            40,
+            0.5f,
+            -30,
+            30,
+            false,
+            false,
+            hash("normal_tetrahedrite"),
+            false
         ));
 
         createDiscVein(OPAL, 8, 4, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY, RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.OPAL),
-                Optional.empty(),
-                25,
-                0.2f,
-                40,
-                60,
-                false,
-                false,
-                hash("opal"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY, RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.OPAL),
+            Optional.empty(),
+            25,
+            0.2f,
+            40,
+            60,
+            false,
+            false,
+            hash("opal"),
+            false
         ));
 
         createClusterVein(RICH_NATIVE_GOLD, 40, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.NATIVE_GOLD, 15, 35, 60),
-                Optional.of(new Indicator(35, 0, 1, 4,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_GOLD).get().defaultBlockState(), 1d)))
-                )),
-                50,
-                0.5f,
-                -80,
-                20,
-                false,
-                false,
-                hash("rich_native_gold"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE), List.of(), TFCOres.NATIVE_GOLD, 15, 35, 60),
+            Optional.of(new Indicator(35, 0, 1, 4,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_GOLD).get().defaultBlockState(), 1d)))
+            )),
+            50,
+            0.5f,
+            -80,
+            20,
+            false,
+            false,
+            hash("rich_native_gold"),
+            false
         ));
 
         createDiscVein(RUBY_MARBLE_BELT, 50, 5, new VeinConfig(
-                createRubyMarbleBeltVeinMapChance(),
-                Optional.empty(),
-                16,
-                1f,
-                -40,
-                -4,
-                true,
-                true,
-                hash("ruby_marble_belt"),
-                false
+            createRubyMarbleBeltVeinMapChance(),
+            Optional.empty(),
+            16,
+            1f,
+            -40,
+            -4,
+            true,
+            true,
+            hash("ruby_marble_belt"),
+            false
         ));
 
         createDiscVein(SALTPETER, 35, 5, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.SALTPETER),
-                Optional.empty(),
-                110,
-                0.4f,
-                40,
-                100,
-                false,
-                false,
-                hash("saltpeter"),
-                false
+            createOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.SALTPETER),
+            Optional.empty(),
+            110,
+            0.4f,
+            40,
+            100,
+            false,
+            false,
+            hash("saltpeter"),
+            false
         ));
 
         createDiscVein(SULFUR, 18, 5, new VeinConfig(
-                createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE, RockCategory.METAMORPHIC), List.of(), TFCOres.SULFUR),
-                Optional.empty(),
-                4,
-                0.25f,
-                -64,
-                -45,
-                false,
-                false,
-                hash("sulfur"),
-                true
+            createOreVeinMap(List.of(RockCategory.IGNEOUS_INTRUSIVE, RockCategory.METAMORPHIC), List.of(), TFCOres.SULFUR),
+            Optional.empty(),
+            4,
+            0.25f,
+            -64,
+            -45,
+            false,
+            false,
+            hash("sulfur"),
+            true
         ));
 
         createClusterVein(SURFACE_BISMUTHINITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BISMUTHINITE, 70d, 25d, 5d),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
-                )),
-                48,
-                0.3f,
-                40,
-                100,
-                false,
-                false,
-                hash("surface_bismuthinite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.BISMUTHINITE, 70d, 25d, 5d),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.BISMUTHINITE).get().defaultBlockState(), 1d)))
+            )),
+            48,
+            0.3f,
+            40,
+            100,
+            false,
+            false,
+            hash("surface_bismuthinite"),
+            false
         ));
 
         createClusterVein(SURFACE_HEMATITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.HEMATITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.HEMATITE).get().defaultBlockState(), 1d)))
-                )),
-                45,
-                0.4f,
-                10,
-                90,
-                false,
-                false,
-                hash("surface_hematite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.HEMATITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.HEMATITE).get().defaultBlockState(), 1d)))
+            )),
+            45,
+            0.4f,
+            10,
+            90,
+            false,
+            false,
+            hash("surface_hematite"),
+            false
         ));
 
         createClusterVein(SURFACE_LIMONITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIMONITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.LIMONITE).get().defaultBlockState(), 1d)))
-                )),
-                90,
-                0.4f,
-                10,
-                90,
-                false,
-                false,
-                hash("surface_limonite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.LIMONITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.LIMONITE).get().defaultBlockState(), 1d)))
+            )),
+            90,
+            0.4f,
+            10,
+            90,
+            false,
+            false,
+            hash("surface_limonite"),
+            false
         ));
 
         createClusterVein(SURFACE_MAGNETITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.MAGNETITE, 35, 40, 25),
-                Optional.of(new Indicator(35, 24, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MAGNETITE).get().defaultBlockState(), 1d)))
-                )),
-                90,
-                0.4f,
-                10,
-                90,
-                false,
-                false,
-                hash("surface_magnetite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.SEDIMENTARY), List.of(), TFCOres.MAGNETITE, 35, 40, 25),
+            Optional.of(new Indicator(35, 24, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MAGNETITE).get().defaultBlockState(), 1d)))
+            )),
+            90,
+            0.4f,
+            10,
+            90,
+            false,
+            false,
+            hash("surface_magnetite"),
+            false
         ));
 
         createClusterVein(SURFACE_MALACHITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
-                )),
-                48,
-                0.25f,
-                40,
-                100,
-                false,
-                false,
-                hash("surface_malachite"),
-                false
+            createGradedOreVeinMap(List.of(), malachiteFoundIn, TFCOres.MALACHITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.MALACHITE).get().defaultBlockState(), 1d)))
+            )),
+            48,
+            0.25f,
+            40,
+            100,
+            false,
+            false,
+            hash("surface_malachite"),
+            false
         ));
 
         createClusterVein(SURFACE_NATIVE_COPPER, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.NATIVE_COPPER, OreDeposit.NATIVE_COPPER, 70, 25, 5, 10),
-                Optional.of(new Indicator(35, 14, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_COPPER).get().defaultBlockState(), 1d)))
-                )),
-                36,
-                0.25f,
-                40,
-                100,
-                false,
-                false,
-                hash("surface_native_copper"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.NATIVE_COPPER, OreDeposit.NATIVE_COPPER, 70, 25, 5, 10),
+            Optional.of(new Indicator(35, 14, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.NATIVE_COPPER).get().defaultBlockState(), 1d)))
+            )),
+            36,
+            0.25f,
+            40,
+            100,
+            false,
+            false,
+            hash("surface_native_copper"),
+            false
         ));
 
         createClusterVein(SURFACE_SPHALERITE, 20, new VeinConfig(
-                createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.SPHALERITE, 70, 25, 5),
-                Optional.of(new Indicator(35, 12, 1, 0,
-                        new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
-                )),
-                40,
-                0.3f,
-                40,
-                100,
-                false,
-                false,
-                hash("surface_sphalerite"),
-                false
+            createGradedOreVeinMap(List.of(RockCategory.IGNEOUS_EXTRUSIVE), List.of(), TFCOres.SPHALERITE, 70, 25, 5),
+            Optional.of(new Indicator(35, 12, 1, 0,
+                new DataWeighted<>(List.of(Pair.of(TFCBlocks.SMALL_ORES.get(Ore.SPHALERITE).get().defaultBlockState(), 1d)))
+            )),
+            40,
+            0.3f,
+            40,
+            100,
+            false,
+            false,
+            hash("surface_sphalerite"),
+            false
         ));
 
         createDiscVein(SYLVITE, 35, 5, new VeinConfig(
-                createOreVeinMap(List.of(), List.of(Rock.SHALE, Rock.CLAYSTONE, Rock.CHERT, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.ARKOSE, CoreRocks.TRAVERTINE), TFCOres.SYLVITE),
-                Optional.empty(),
-                60,
-                0.35f,
-                40,
-                100,
-                false,
-                false,
-                hash("sylvite"),
-                false
+            createOreVeinMap(List.of(), List.of(Rock.SHALE, Rock.CLAYSTONE, Rock.CHERT, CoreRocks.SANDSTONE, CoreRocks.RED_SANDSTONE, CoreRocks.ARGILLITE, CoreRocks.ARKOSE, CoreRocks.TRAVERTINE), TFCOres.SYLVITE),
+            Optional.empty(),
+            60,
+            0.35f,
+            40,
+            100,
+            false,
+            false,
+            hash("sylvite"),
+            false
         ));
         //endregion
 
@@ -1351,10 +1422,10 @@ public class BuiltinConfiguredFeatures  {
     private static void createSoilDisc(ResourceKey<ConfiguredFeature<?, ?>> key, Map<Block, BlockState> map, int minRadius, int maxRadius, int height, float integrity)
     {
         CTX.register(
-                key,
-                new ConfiguredFeature<>(TFCFeatures.SOIL_DISC.get(),
-                        new SoilDiscConfig(map, minRadius, maxRadius, height, integrity)
-                )
+            key,
+            new ConfiguredFeature<>(TFCFeatures.SOIL_DISC.get(),
+                new SoilDiscConfig(map, minRadius, maxRadius, height, integrity)
+            )
         );
     }
 
@@ -1364,29 +1435,31 @@ public class BuiltinConfiguredFeatures  {
 
         for (Rock rock : Rock.values())
         {
-            map.putLast(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
-                            Pair.of(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.COBBLE).get().defaultBlockState(), 2d),
-                            Pair.of(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.MOSSY_COBBLE).get().defaultBlockState(), 8d)
-                    )
-            ));
+            map.putLast(
+                TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.COBBLE).get().defaultBlockState(), 2d),
+                    Pair.of(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.MOSSY_COBBLE).get().defaultBlockState(), 8d)
+                )
+            );
         }
 
         for (CoreRocks rock : CoreRocks.values())
         {
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
-                            Pair.of(CoreBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.COBBLE).get().defaultBlockState(), 2d),
-                            Pair.of(CoreBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.MOSSY_COBBLE).get().defaultBlockState(), 8d)
-                    )
-            ));
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(CoreBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.COBBLE).get().defaultBlockState(), 2d),
+                    Pair.of(CoreBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.MOSSY_COBBLE).get().defaultBlockState(), 8d)
+                )
+            );
         }
 
         CTX.register(
-                CAVE_VEGETATION,
-                new ConfiguredFeature<>(TFCFeatures.CAVE_VEGETATION.get(),
-                        new CaveVegetationConfig(map)
-                )
+            CAVE_VEGETATION,
+            new ConfiguredFeature<>(TFCFeatures.CAVE_VEGETATION.get(),
+                new CaveVegetationConfig(map)
+            )
         );
     }
 
@@ -1401,18 +1474,18 @@ public class BuiltinConfiguredFeatures  {
             for (Rock rockType : Rock.values())
             {
                 map.put(TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
-                        List.of(
-                                TFCBlocks.ROCK_BLOCKS.get(rockType).get(blockType).get().defaultBlockState()
-                        )
+                    List.of(
+                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(blockType).get().defaultBlockState()
+                    )
                 );
             }
 
             for (CoreRocks rockType : CoreRocks.values())
             {
                 map.put(rockType.getBlock(Rock.BlockType.RAW).get(),
-                        List.of(
-                                rockType.getBlock(blockType).get().defaultBlockState()
-                        )
+                    List.of(
+                        rockType.getBlock(blockType).get().defaultBlockState()
+                    )
                 );
             }
         });
@@ -1420,19 +1493,19 @@ public class BuiltinConfiguredFeatures  {
         if (isBaby)
         {
             CTX.register(
-                    key,
-                    new ConfiguredFeature<>(TFCFeatures.BABY_BOULDER.get(),
-                            new BoulderConfig(map)
-                    )
+                key,
+                new ConfiguredFeature<>(TFCFeatures.BABY_BOULDER.get(),
+                    new BoulderConfig(map)
+                )
             );
         }
         else
         {
             CTX.register(
-                    key,
-                    new ConfiguredFeature<>(TFCFeatures.BOULDER.get(),
-                            new BoulderConfig(map)
-                    )
+                key,
+                new ConfiguredFeature<>(TFCFeatures.BOULDER.get(),
+                    new BoulderConfig(map)
+                )
             );
         }
     }
@@ -1447,11 +1520,12 @@ public class BuiltinConfiguredFeatures  {
             RockCategory category = rock.displayCategory().category();
             if (category != RockCategory.SEDIMENTARY)
             {
-                map.put(TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(TFCBlocks.ORES.get(rock).get(ore.getTFCOre()).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.put(
+                    TFCBlocks.ROCK_BLOCKS.get(rock).get(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(TFCBlocks.ORES.get(rock).get(ore.getTFCOre()).get().defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
@@ -1462,11 +1536,12 @@ public class BuiltinConfiguredFeatures  {
                 RockCategory category = rock.displayCategory().category();
                 if (category != RockCategory.SEDIMENTARY)
                 {
-                    map.put(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                            List.of(
-                                    Pair.of(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(ore).get().defaultBlockState(), 1d)
-                            )
-                    ));
+                    map.put(
+                        rock.getBlock(Rock.BlockType.RAW).get(),
+                        createWeighted(
+                            Pair.of(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(ore).get().defaultBlockState(), 1d)
+                        )
+                    );
                 }
             }
         }
@@ -1474,10 +1549,10 @@ public class BuiltinConfiguredFeatures  {
         FissureConfig.Decoration deco = new FissureConfig.Decoration(map, rarityDeco, radiusDeco, countDeco);
 
         CTX.register(
-                key,
-                new ConfiguredFeature<>(TFCFeatures.FISSURE.get(),
-                        new FissureConfig(Optional.of(wallState), fluidState, count, radius, VerticalAnchor.BOTTOM, 10, 24, 6, Optional.of(deco))
-                )
+            key,
+            new ConfiguredFeature<>(TFCFeatures.FISSURE.get(),
+                new FissureConfig(Optional.of(wallState), fluidState, count, radius, VerticalAnchor.BOTTOM, 10, 24, 6, Optional.of(deco))
+            )
         );
     }
 
@@ -1510,11 +1585,12 @@ public class BuiltinConfiguredFeatures  {
                 RockCategory category = rockType.displayCategory().category();
                 if (category != RockCategory.SEDIMENTARY)
                 {
-                    map.put(TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                            List.of(
-                                    Pair.of(TFCBlocks.ORES.get(rockType).get(ore.getTFCOre()).get().defaultBlockState(), 1d)
-                            )
-                    ));
+                    map.put(
+                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
+                        createWeighted(
+                            Pair.of(TFCBlocks.ORES.get(rockType).get(ore.getTFCOre()).get().defaultBlockState(), 1d)
+                        )
+                    );
                 }
             }
             for (CoreRocks rockType : CoreRocks.values())
@@ -1524,11 +1600,12 @@ public class BuiltinConfiguredFeatures  {
                     RockCategory category = rockType.displayCategory().category();
                     if (category != RockCategory.SEDIMENTARY)
                     {
-                        map.put(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                                List.of(
-                                        Pair.of(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(ore).get().defaultBlockState(), 1d)
-                                )
-                        ));
+                        map.put(
+                            rockType.getBlock(Rock.BlockType.RAW).get(),
+                            createWeighted(
+                                Pair.of(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rockType).get(ore).get().defaultBlockState(), 1d)
+                            )
+                        );
                     }
                 }
             }
@@ -1538,17 +1615,17 @@ public class BuiltinConfiguredFeatures  {
         {
             FissureConfig.Decoration deco = new FissureConfig.Decoration(map, rarityDeco, radiusDeco, countDeco);
             CTX.register(key,
-                    new ConfiguredFeature<>(TFCFeatures.HOT_SPRING.get(),
-                            new HotSpringConfig(Optional.ofNullable(wallState), fluidState, radius, Optional.of(deco), allowUnderwater, Optional.ofNullable(replacement))
-                    )
+                new ConfiguredFeature<>(TFCFeatures.HOT_SPRING.get(),
+                    new HotSpringConfig(Optional.ofNullable(wallState), fluidState, radius, Optional.of(deco), allowUnderwater, Optional.ofNullable(replacement))
+                )
             );
         }
         else
         {
             CTX.register(key,
-                    new ConfiguredFeature<>(TFCFeatures.HOT_SPRING.get(),
-                            new HotSpringConfig(Optional.ofNullable(wallState), fluidState, radius, Optional.empty(), allowUnderwater, Optional.ofNullable(replacement))
-                    )
+                new ConfiguredFeature<>(TFCFeatures.HOT_SPRING.get(),
+                    new HotSpringConfig(Optional.ofNullable(wallState), fluidState, radius, Optional.empty(), allowUnderwater, Optional.ofNullable(replacement))
+                )
             );
         }
     }
@@ -1556,15 +1633,14 @@ public class BuiltinConfiguredFeatures  {
     private static void createSpring(ResourceKey<ConfiguredFeature<?, ?>> key, FluidState fluidState)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.SPRING.get(),
-                        new SpringConfiguration(fluidState, true, 4, 1, CTX.lookup(Registries.BLOCK).getOrThrow(Tags.Blocks.STONES))
-                )
+            new ConfiguredFeature<>(TFCFeatures.SPRING.get(),
+                new SpringConfiguration(fluidState, true, 4, 1, CTX.lookup(Registries.BLOCK).getOrThrow(Tags.Blocks.STONES))
+            )
         );
     }
 
     private static void createRivulet(ResourceKey<ConfiguredFeature<?, ?>> key)
     {
-
         Map<Block, BlockState> map = new LinkedHashMap<>();
 
         for (Rock rockType : Rock.values())
@@ -1573,13 +1649,13 @@ public class BuiltinConfiguredFeatures  {
             if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE)
             {
                 map.put(
-                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
-                        TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
+                    TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
+                    TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
                 );
 
                 map.put(
-                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
-                        TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
+                    TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
+                    TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
                 );
             }
         }
@@ -1590,37 +1666,36 @@ public class BuiltinConfiguredFeatures  {
             if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE)
             {
                 map.put(
-                        rockType.getBlock(Rock.BlockType.RAW).get(),
-                        CoreBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    CoreBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
                 );
 
                 map.put(
-                        CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
-                        CoreBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
+                    CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
+                    CoreBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState()
                 );
             }
         }
 
         map.put(
-                TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.RAW).get(),
-                TFCBlocks.MAGMA_BLOCKS.get(Rock.ANDESITE).get().defaultBlockState()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.RAW).get(),
+            TFCBlocks.MAGMA_BLOCKS.get(Rock.ANDESITE).get().defaultBlockState()
         );
 
         map.put(
-                TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.MAGMA_BLOCKS.get(Rock.ANDESITE).get().defaultBlockState()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.MAGMA_BLOCKS.get(Rock.ANDESITE).get().defaultBlockState()
         );
 
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.RIVULET.get(),
-                        new BlockStateMapConfig(map)
-                )
+            new ConfiguredFeature<>(TFCFeatures.RIVULET.get(),
+                new BlockStateMapConfig(map)
+            )
         );
     }
 
     private static void createSulfurRivulet(ResourceKey<ConfiguredFeature<?, ?>> key)
     {
-
         Map<Block, BlockState> map = new LinkedHashMap<>();
 
         for (Rock rockType : Rock.values())
@@ -1629,13 +1704,13 @@ public class BuiltinConfiguredFeatures  {
             if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE)
             {
                 map.put(
-                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
-                        TFCBlocks.ORES.get(rockType).get(Ore.SULFUR).get().defaultBlockState()
+                    TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
+                    TFCBlocks.ORES.get(rockType).get(Ore.SULFUR).get().defaultBlockState()
                 );
 
                 map.put(
-                        TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
-                        TFCBlocks.ORES.get(rockType).get(Ore.SULFUR).get().defaultBlockState()
+                    TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get(),
+                    TFCBlocks.ORES.get(rockType).get(Ore.SULFUR).get().defaultBlockState()
                 );
             }
         }
@@ -1661,169 +1736,167 @@ public class BuiltinConfiguredFeatures  {
         }
 
         map.put(
-                TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.RAW).get(),
-                TFCBlocks.ORES.get(Rock.TUFF).get(Ore.SULFUR).get().defaultBlockState()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.RAW).get(),
+            TFCBlocks.ORES.get(Rock.TUFF).get(Ore.SULFUR).get().defaultBlockState()
         );
 
         map.put(
-                TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.HARDENED).get(),
-                TFCBlocks.ORES.get(Rock.TUFF).get(Ore.SULFUR).get().defaultBlockState()
+            TFCBlocks.ROCK_BLOCKS.get(Rock.TUFF).get(Rock.BlockType.HARDENED).get(),
+            TFCBlocks.ORES.get(Rock.TUFF).get(Ore.SULFUR).get().defaultBlockState()
         );
 
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.RIVULET.get(),
-                        new BlockStateMapConfig(map)
-                )
+            new ConfiguredFeature<>(TFCFeatures.RIVULET.get(),
+                new BlockStateMapConfig(map)
+            )
         );
     }
 
     private static void createDiscVein(ResourceKey<ConfiguredFeature<?, ?>> key, int size, int height, VeinConfig config)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.DISC_VEIN.get(),
-                        new DiscVeinConfig(config, size, height)
-                )
+            new ConfiguredFeature<>(TFCFeatures.DISC_VEIN.get(),
+                new DiscVeinConfig(config, size, height)
+            )
         );
     }
 
     private static void createPipeVein(ResourceKey<ConfiguredFeature<?, ?>> key, int height, int radius, int minSkew, int maxSkew, int minSlant, int maxSlant, float sign, VeinConfig config)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.PIPE_VEIN.get(),
-                        new PipeVeinConfig(config, height, radius, minSkew, maxSkew, minSlant, maxSlant, sign)
-                )
+            new ConfiguredFeature<>(TFCFeatures.PIPE_VEIN.get(),
+                new PipeVeinConfig(config, height, radius, minSkew, maxSkew, minSlant, maxSlant, sign)
+            )
         );
     }
 
     private static void createClusterVein(ResourceKey<ConfiguredFeature<?, ?>> key, int size, VeinConfig config)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.CLUSTER_VEIN.get(),
-                        new ClusterVeinConfig(config, size)
-                )
+            new ConfiguredFeature<>(TFCFeatures.CLUSTER_VEIN.get(),
+                new ClusterVeinConfig(config, size)
+            )
         );
     }
 
     private static void createGeode(ResourceKey<ConfiguredFeature<?, ?>> key, Block inner, Block middle, Block outer, Block alt, double altChance)
     {
-
         new WeightedStateProvider(
-                SimpleWeightedRandomList.<BlockState>builder()
-                        .add(alt.defaultBlockState(), 1)
-                        .add(alt.defaultBlockState(), 2)
-                        .add(alt.defaultBlockState(), 1)
-                        .add(inner.defaultBlockState(), 2)
-                        .build()
+            SimpleWeightedRandomList.<BlockState>builder()
+                .add(alt.defaultBlockState(), 1)
+                .add(alt.defaultBlockState(), 2)
+                .add(alt.defaultBlockState(), 1)
+                .add(inner.defaultBlockState(), 2)
+                .build()
         );
 
         CTX.register(key,
-                new ConfiguredFeature<>(Feature.GEODE,
-                        new GeodeConfiguration(
-                                new GeodeBlockSettings(
-                                        SimpleStateProvider.simple(Blocks.AIR.defaultBlockState()), //not default, but is common //filling
-                                        SimpleStateProvider.simple(inner), //inner
-                                        SimpleStateProvider.simple(alt), //alt inner
-                                        SimpleStateProvider.simple(middle), //middle
-                                        SimpleStateProvider.simple(outer), //outer
-                                        List.of(Blocks.AIR.defaultBlockState()), //not default, but is common
-                                        BlockTags.FEATURES_CANNOT_REPLACE, //not default, but is common
-                                        BlockTags.GEODE_INVALID_BLOCKS //not default, but is common
-                                ),
-                                new GeodeLayerSettings(
-                                        1.7, //default
-                                        2.2, //default
-                                        3.2, //default
-                                        4.2 //default
-                                ),
-                                new GeodeCrackSettings(
-                                        1, //default
-                                        2, //default
-                                        2 //default
-                                ),
-                                0.35, //default
-                                altChance, // arg
-                                true, //default
-                                UniformInt.of(4, 5), //default
-                                UniformInt.of(3, 4), //default
-                                UniformInt.of(1, 2), //default
-                                -16,  //default
-                                16, //default
-                                0.05,  //default
-                                1  //default
-                        )
+            new ConfiguredFeature<>(Feature.GEODE,
+                new GeodeConfiguration(
+                    new GeodeBlockSettings(
+                        SimpleStateProvider.simple(Blocks.AIR.defaultBlockState()), //not default, but is common //filling
+                        SimpleStateProvider.simple(inner), //inner
+                        SimpleStateProvider.simple(alt), //alt inner
+                        SimpleStateProvider.simple(middle), //middle
+                        SimpleStateProvider.simple(outer), //outer
+                        List.of(Blocks.AIR.defaultBlockState()), //not default, but is common
+                        BlockTags.FEATURES_CANNOT_REPLACE, //not default, but is common
+                        BlockTags.GEODE_INVALID_BLOCKS //not default, but is common
+                    ),
+                    new GeodeLayerSettings(
+                        1.7, //default
+                        2.2, //default
+                        3.2, //default
+                        4.2 //default
+                    ),
+                    new GeodeCrackSettings(
+                        1, //default
+                        2, //default
+                        2 //default
+                    ),
+                    0.35, //default
+                    altChance, // arg
+                    true, //default
+                    UniformInt.of(4, 5), //default
+                    UniformInt.of(3, 4), //default
+                    UniformInt.of(1, 2), //default
+                    -16,  //default
+                    16, //default
+                    0.05,  //default
+                    1  //default
                 )
+            )
         );
     }
 
     private static void createOreGeode(ResourceKey<ConfiguredFeature<?, ?>> key, RegistryRock rock, RegistryOre ore, Block middle, Block outer)
     {
-
         WeightedStateProvider altInner;
 
         if (ore.isGraded())
         {
             altInner = new WeightedStateProvider(
-                    SimpleWeightedRandomList.<BlockState>builder()
-                            .add(ore.getOreBlock(rock, CoreOres.Grade.POOR).defaultBlockState(), 1)
-                            .add(ore.getOreBlock(rock, CoreOres.Grade.NORMAL).defaultBlockState(), 2)
-                            .add(ore.getOreBlock(rock, CoreOres.Grade.RICH).defaultBlockState(), 1)
-                            .add(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 2)
-                            .build()
+                SimpleWeightedRandomList.<BlockState>builder()
+                    .add(ore.getOreBlock(rock, CoreOres.Grade.POOR).defaultBlockState(), 1)
+                    .add(ore.getOreBlock(rock, CoreOres.Grade.NORMAL).defaultBlockState(), 2)
+                    .add(ore.getOreBlock(rock, CoreOres.Grade.RICH).defaultBlockState(), 1)
+                    .add(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 2)
+                    .build()
             );
         }
         else
         {
             altInner = new WeightedStateProvider(
-                    SimpleWeightedRandomList.<BlockState>builder()
-                            .add(ore.getOreBlock(rock, null).defaultBlockState(), 2)
-                            .add(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 2)
-                            .build()
+                SimpleWeightedRandomList.<BlockState>builder()
+                    .add(ore.getOreBlock(rock, null).defaultBlockState(), 2)
+                    .add(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 2)
+                    .build()
             );
         }
 
         CTX.register(key,
-                new ConfiguredFeature<>(Feature.GEODE,
-                        new GeodeConfiguration(
-                                new GeodeBlockSettings(
-                                        SimpleStateProvider.simple(Blocks.AIR.defaultBlockState()), //not default, but is common //filling
-                                        SimpleStateProvider.simple(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState()), //inner
-                                        altInner, //alt inner
-                                        SimpleStateProvider.simple(middle), //middle
-                                        SimpleStateProvider.simple(outer), //outer
-                                        List.of(Blocks.AIR.defaultBlockState()), //not default, but is common
-                                        BlockTags.FEATURES_CANNOT_REPLACE, //not default, but is common
-                                        BlockTags.GEODE_INVALID_BLOCKS //not default, but is common
-                                ),
-                                new GeodeLayerSettings(
-                                        1.7, //default
-                                        2.2, //default
-                                        3.2, //default
-                                        4.2 //default
-                                ),
-                                new GeodeCrackSettings(
-                                        1, //default
-                                        2, //default
-                                        2 //default
-                                ),
-                                0.35, //default
-                                1,
-                                true, //default
-                                UniformInt.of(4, 5), //default
-                                UniformInt.of(3, 4), //default
-                                UniformInt.of(1, 2), //default
-                                -16,  //default
-                                16, //default
-                                0.05,  //default
-                                1  //default
-                        )
+            new ConfiguredFeature<>(Feature.GEODE,
+                new GeodeConfiguration(
+                    new GeodeBlockSettings(
+                        SimpleStateProvider.simple(Blocks.AIR.defaultBlockState()), //not default, but is common //filling
+                        SimpleStateProvider.simple(rock.getBlock(Rock.BlockType.RAW).get().defaultBlockState()), //inner
+                        altInner, //alt inner
+                        SimpleStateProvider.simple(middle), //middle
+                        SimpleStateProvider.simple(outer), //outer
+                        List.of(Blocks.AIR.defaultBlockState()), //not default, but is common
+                        BlockTags.FEATURES_CANNOT_REPLACE, //not default, but is common
+                        BlockTags.GEODE_INVALID_BLOCKS //not default, but is common
+                    ),
+                    new GeodeLayerSettings(
+                        1.7, //default
+                        2.2, //default
+                        3.2, //default
+                        4.2 //default
+                    ),
+                    new GeodeCrackSettings(
+                        1, //default
+                        2, //default
+                        2 //default
+                    ),
+                    0.35, //default
+                    1,
+                    true, //default
+                    UniformInt.of(4, 5), //default
+                    UniformInt.of(3, 4), //default
+                    UniformInt.of(1, 2), //default
+                    -16,  //default
+                    16, //default
+                    0.05,  //default
+                    1  //default
                 )
+            )
         );
     }
 
     private static void createRandomPatch(ResourceKey<ConfiguredFeature<?, ?>> key, ResourceKey<PlacedFeature> singleCropKey, int tries, int xzSpread, int ySpread)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(tries, xzSpread, ySpread, REGISTRY.getOrThrow(singleCropKey)))
+            new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(tries, xzSpread, ySpread, REGISTRY.getOrThrow(singleCropKey)))
         );
     }
 
@@ -1844,7 +1917,7 @@ public class BuiltinConfiguredFeatures  {
     private static void createFlowerPatch(ResourceKey<ConfiguredFeature<?, ?>> keySingle, BlockState blockState, ResourceKey<ConfiguredFeature<?, ?>> key, ResourceKey<PlacedFeature> singleCropKey)
     {
         CTX.register(keySingle,
-                new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(RandomPropertyProvider.simple(blockState)))
+            new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(RandomPropertyProvider.simple(blockState)))
         );
 
         createRandomPatch(key, singleCropKey, 10, 10, 1);
@@ -1853,14 +1926,15 @@ public class BuiltinConfiguredFeatures  {
     private static void createFruitTreeFeature(ResourceKey<ConfiguredFeature<?, ?>> key, BlockState state)
     {
         CTX.register(key,
-                new ConfiguredFeature<>(TFCFeatures.FRUIT_TREES.get(), new BlockStateConfiguration(state))
+            new ConfiguredFeature<>(TFCFeatures.FRUIT_TREES.get(), new BlockStateConfiguration(state))
         );
     }
 
     //endregion
 
     //region Functions to create block maps for features.
-    private static Map<Block, BlockState> createDepositMap(OreDeposit deposit){
+    private static Map<Block, BlockState> createDepositMap(OreDeposit deposit)
+    {
         Map<Block, BlockState> map = new LinkedHashMap<>();
 
         for (Rock rockType : Rock.values())
@@ -1870,7 +1944,8 @@ public class BuiltinConfiguredFeatures  {
 
         for (CoreRocks rockType : CoreRocks.values())
         {
-            if (rockType.hasOres()) {
+            if (rockType.hasOres())
+            {
                 map.put(rockType.getBlock(Rock.BlockType.RAW).get(), CoreBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState());
             }
         }
@@ -1878,105 +1953,45 @@ public class BuiltinConfiguredFeatures  {
         return map;
     }
 
-    private static Map<Block, IWeighted<BlockState>> createLavaHotSpringMap(){
+    private static Map<Block, IWeighted<BlockState>> createLavaHotSpringMap()
+    {
         Map<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
         for (Rock rockType : Rock.values())
         {
             RockCategory category = rockType.displayCategory().category();
-            if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE){
-                map.put(TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState(), 1d),
-                                Pair.of(TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get().defaultBlockState(), 2d)
-                        )
-                ));
+            if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE)
+            {
+                map.put(
+                    TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(TFCBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState(), 1d),
+                        Pair.of(TFCBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get().defaultBlockState(), 2d)
+                    )
+                );
             }
         }
 
         for (CoreRocks rockType : CoreRocks.values())
         {
             RockCategory category = rockType.displayCategory().category();
-            if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE){
-                map.put(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
+            if (category == RockCategory.IGNEOUS_INTRUSIVE || category == RockCategory.IGNEOUS_EXTRUSIVE)
+            {
+                map.put(
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
                         Pair.of(CoreBlocks.MAGMA_BLOCKS.get(rockType).get().defaultBlockState(), 1d),
                         Pair.of(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED).get().defaultBlockState(), 2d)
                     )
-                ));
+                );
             }
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createOreVeinMap(List<RockCategory> categoryList, List<RegistryRock> rockList, RegistryOre ore){
-
-        LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
-
-        for (Rock rockType : Rock.values())
-        {
-            if (categoryList.contains(rockType.displayCategory().category())){
-                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(ore.getOreBlock(rockType, null).defaultBlockState(), 1d)
-                        )
-                ));
-            }
-        }
-
-        for (CoreRocks rockType : CoreRocks.values())
-        {
-            if (rockType.hasOres())
-            {
-                if (categoryList.contains(rockType.displayCategory().category())){
-                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                            Pair.of(ore.getOreBlock(rockType, null).defaultBlockState(), 1d)
-                        )
-                    ));
-                }
-            }
-        }
-
-        for (RegistryRock rock : rockList){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
-                            Pair.of(ore.getOreBlock(rock, null).defaultBlockState(), 1d)
-                    )
-            ));
-        }
-
-        return map;
-    }
-
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createGradedOreVeinMap(List<RockCategory> categoryList, List<RegistryRock> rockList, RegistryOre ore, double poorChance, double normalChance, double richChance){
-
-        LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
-
-        for (Rock rockType : Rock.values()){
-            if (categoryList.contains(rockType.displayCategory().category())){
-                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
-            }
-        }
-
-        for (CoreRocks rockType : CoreRocks.values()){
-            if (rockType.hasOres())
-            {
-                if (categoryList.contains(rockType.displayCategory().category())){
-                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
-                }
-            }
-        }
-
-        for (RegistryRock rockType : rockList){
-            map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
-        }
-
-        return map;
-    }
-
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createGradedOreVeinMap(List<RockCategory> categoryList, List<RegistryRock> rockList, RegistryOre ore, OreDeposit deposit, double poorChance, double normalChance, double richChance, double depositChance){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createOreVeinMap(List<RockCategory> categoryList, List<RegistryRock> rockList, RegistryOre ore)
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
@@ -1984,14 +1999,12 @@ public class BuiltinConfiguredFeatures  {
         {
             if (categoryList.contains(rockType.displayCategory().category()))
             {
-                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
-                                Pair.of(TFCBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
-                        )
-                ));
+                map.putLast(
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(ore.getOreBlock(rockType, null).defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
@@ -2001,14 +2014,115 @@ public class BuiltinConfiguredFeatures  {
             {
                 if (categoryList.contains(rockType.displayCategory().category()))
                 {
-                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
+                    map.putLast(
+                        rockType.getBlock(Rock.BlockType.RAW).get(),
+                        createWeighted(
+                            Pair.of(ore.getOreBlock(rockType, null).defaultBlockState(), 1d)
+                        )
+                    );
+                }
+            }
+        }
+
+        for (RegistryRock rockType : rockList)
+        {
+            map.putLast(rockType.getBlock(
+                Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(ore.getOreBlock(rockType, null).defaultBlockState(), 1d)
+                )
+            );
+        }
+
+        return map;
+    }
+
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createGradedOreVeinMap
+    (
+        List<RockCategory> categoryList,
+        List<RegistryRock> rockList,
+        RegistryOre ore,
+        double poorChance,
+        double normalChance,
+        double richChance
+    )
+    {
+
+        LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
+
+        for (Rock rockType : Rock.values())
+        {
+            if (categoryList.contains(rockType.displayCategory().category()))
+            {
+                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
+            }
+        }
+
+        for (CoreRocks rockType : CoreRocks.values())
+        {
+            if (rockType.hasOres())
+            {
+                if (categoryList.contains(rockType.displayCategory().category()))
+                {
+                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
+                }
+            }
+        }
+
+        for (RegistryRock rockType : rockList)
+        {
+            map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), simpleGradedWeighted(rockType, ore, poorChance, normalChance, richChance));
+        }
+
+        return map;
+    }
+
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createGradedOreVeinMap
+        (
+            List<RockCategory> categoryList,
+            List<RegistryRock> rockList,
+            RegistryOre ore,
+            OreDeposit deposit,
+            double poorChance,
+            double normalChance,
+            double richChance,
+            double depositChance
+        )
+    {
+
+        LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
+
+        for (Rock rockType : Rock.values())
+        {
+            if (categoryList.contains(rockType.displayCategory().category()))
+            {
+                map.putLast(
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
+                        Pair.of(TFCBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
+                    )
+                );
+            }
+        }
+
+        for (CoreRocks rockType : CoreRocks.values())
+        {
+            if (rockType.hasOres())
+            {
+                if (categoryList.contains(rockType.displayCategory().category()))
+                {
+                    map.putLast(
+                        rockType.getBlock(Rock.BlockType.RAW).get(),
+                        createWeighted(
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
                             Pair.of(CoreBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
                         )
-                    ));
+                    );
                 }
             }
         }
@@ -2017,27 +2131,29 @@ public class BuiltinConfiguredFeatures  {
         {
             if (rockType instanceof Rock)
             {
-                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
-                                Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
-                                Pair.of(TFCBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
-                        )
-                ));
+                map.putLast(
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
+                        Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
+                        Pair.of(TFCBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
+                    )
+                );
             }
             if (rockType instanceof CoreRocks coreRockType)
             {
                 if (coreRockType.hasOres())
                 {
-                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
+                    map.putLast(
+                        rockType.getBlock(Rock.BlockType.RAW).get(),
+                        createWeighted(
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.POOR).defaultBlockState(), poorChance),
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.NORMAL).defaultBlockState(), normalChance),
                             Pair.of(ore.getOreBlock(rockType, CoreOres.Grade.RICH).defaultBlockState(), richChance),
                             Pair.of(CoreBlocks.ORE_DEPOSITS.get(rockType).get(deposit).get().defaultBlockState(), depositChance)
                         )
-                    ));
+                    );
                 }
             }
         }
@@ -2045,82 +2161,101 @@ public class BuiltinConfiguredFeatures  {
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createMeteorOreVeinMap(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createMeteorOreVeinMap()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
-        for (Rock rock : Rock.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
-                            Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 65d),
-                            Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 5d),
-                            Pair.of(CoreBlocks.BASIC_ORES.get(CoreOres.METEORIC_IRON).get().defaultBlockState(), 5d),
-                            Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 25d)
-                    )
-            ));
+        for (Rock rock : Rock.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 65d),
+                    Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 5d),
+                    Pair.of(CoreBlocks.BASIC_ORES.get(CoreOres.METEORIC_IRON).get().defaultBlockState(), 5d),
+                    Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 25d)
+                )
+            );
         }
 
-        for (CoreRocks rock : CoreRocks.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
-                            Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 65d),
-                            Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 5d),
-                            Pair.of(CoreBlocks.BASIC_ORES.get(CoreOres.METEORIC_IRON).get().defaultBlockState(), 5d),
-                            Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 25d)
-                    )
-            ));
+        for (CoreRocks rock : CoreRocks.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 65d),
+                    Pair.of(CoreRocks.SUEVITE.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 5d),
+                    Pair.of(CoreBlocks.BASIC_ORES.get(CoreOres.METEORIC_IRON).get().defaultBlockState(), 5d),
+                    Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 25d)
+                )
+            );
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createGravelVeinMap(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createGravelVeinMap()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
-        for (Rock rock : Rock.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 1d))
-            ));
+        for (Rock rock : Rock.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 1d)
+                )
+            );
         }
 
-        for (CoreRocks rock : CoreRocks.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 1d))
-            ));
+        for (CoreRocks rock : CoreRocks.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(rock.getBlock(Rock.BlockType.GRAVEL).get().defaultBlockState(), 1d)
+                )
+            );
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createMarlstoneOreVeinMap(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createMarlstoneOreVeinMap()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
-        for (Rock rock : Rock.values()){
+        for (Rock rock : Rock.values())
+        {
             if (rock.displayCategory().category() == RockCategory.SEDIMENTARY){
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreRocks.MARLSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreRocks.MARLSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
         for (CoreRocks rock : CoreRocks.values()){
             if (rock.displayCategory().category() == RockCategory.SEDIMENTARY){
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreRocks.MARLSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreRocks.MARLSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createSoapstoneOreVeinMap(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createSoapstoneOreVeinMap()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
@@ -2128,11 +2263,13 @@ public class BuiltinConfiguredFeatures  {
         {
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC)
             {
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+
+                    )
+                );
             }
         }
 
@@ -2140,38 +2277,43 @@ public class BuiltinConfiguredFeatures  {
         {
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC)
             {
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreRocks.SOAPSTONE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+
+                    )
+                );
             }
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createInfestedStoneVeinMap(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createInfestedStoneVeinMap()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
         for (Rock rock : Rock.values()){
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC){
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreBlocks.INFESTED_TFC_ROCK.get(rock).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreBlocks.INFESTED_TFC_ROCK.get(rock).get().defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
         for (CoreRocks rock : CoreRocks.values()){
             if (rock.displayCategory().category() == RockCategory.METAMORPHIC){
-                map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
-                                Pair.of(CoreBlocks.INFESTED_ROCK.get(rock).get().defaultBlockState(), 1d)
-                        )
-                ));
+                map.putLast(
+                    rock.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
+                        Pair.of(CoreBlocks.INFESTED_ROCK.get(rock).get().defaultBlockState(), 1d)
+                    )
+                );
             }
         }
 
@@ -2223,62 +2365,90 @@ public class BuiltinConfiguredFeatures  {
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createDikeVeinMap(RegistryRock baseRock){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createDikeVeinMap(RegistryRock baseRock)
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
-        for (Rock rock : Rock.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d))
-            ));
-            map.putLast(rock.getBlock(Rock.BlockType.GRAVEL).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d))
-            ));
-            map.putLast(rock.getBlock(Rock.BlockType.HARDENED).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.HARDENED).get().defaultBlockState(), 1d))
-            ));
+        for (Rock rock : Rock.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
+            map.putLast(
+                rock.getBlock(Rock.BlockType.GRAVEL).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
+            map.putLast(
+                rock.getBlock(Rock.BlockType.HARDENED).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
         }
 
-        for (CoreRocks rock : CoreRocks.values()){
-            map.putLast(rock.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d))
-            ));
-            map.putLast(rock.getBlock(Rock.BlockType.GRAVEL).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d))
-            ));
-            map.putLast(rock.getBlock(Rock.BlockType.HARDENED).get(), new DataWeighted<>(
-                    List.of(Pair.of(baseRock.getBlock(Rock.BlockType.HARDENED).get().defaultBlockState(), 1d))
-            ));
+        for (CoreRocks rock : CoreRocks.values())
+        {
+            map.putLast(
+                rock.getBlock(Rock.BlockType.RAW).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
+            map.putLast(
+                rock.getBlock(Rock.BlockType.GRAVEL).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
+            map.putLast(
+                rock.getBlock(Rock.BlockType.HARDENED).get(),
+                createWeighted(
+                    Pair.of(baseRock.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 1d)
+                )
+            );
         }
 
         return map;
     }
 
-    private static LinkedHashMap<Block, IWeighted<BlockState>> createRubyMarbleBeltVeinMapChance(){
+    private static LinkedHashMap<Block, IWeighted<BlockState>> createRubyMarbleBeltVeinMapChance()
+    {
 
         LinkedHashMap<Block, IWeighted<BlockState>> map = new LinkedHashMap<>();
 
-        for (Rock rockType : Rock.values()){
-            if (rockType.displayCategory().category() != RockCategory.SEDIMENTARY){
-                map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                    List.of(
+        for (Rock rockType : Rock.values())
+        {
+            if (rockType.displayCategory().category() != RockCategory.SEDIMENTARY)
+            {
+                map.putLast(
+                    rockType.getBlock(Rock.BlockType.RAW).get(),
+                    createWeighted(
                         Pair.of(Rock.MARBLE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 94d),
                         Pair.of(TFCOres.RUBY.getOreBlock(rockType, null).defaultBlockState(), 6d)
                     )
-                ));
+                );
             }
         }
 
-        for (CoreRocks rockType : CoreRocks.values()){
+        for (CoreRocks rockType : CoreRocks.values())
+        {
             if (rockType.hasOres())
             {
-                if (rockType.displayCategory().category() != RockCategory.SEDIMENTARY){
-                    map.putLast(rockType.getBlock(Rock.BlockType.RAW).get(), new DataWeighted<>(
-                        List.of(
+                if (rockType.displayCategory().category() != RockCategory.SEDIMENTARY)
+                {
+                    map.putLast(
+                        rockType.getBlock(Rock.BlockType.RAW).get(),
+                        createWeighted(
                             Pair.of(Rock.MARBLE.getBlock(Rock.BlockType.RAW).get().defaultBlockState(), 94d),
                             Pair.of(TFCOres.RUBY.getOreBlock(rockType, null).defaultBlockState(), 6d)
                         )
-                    ));
+                    );
                 }
             }
         }
@@ -2286,7 +2456,8 @@ public class BuiltinConfiguredFeatures  {
         return map;
     }
 
-    private static Map<Block, BlockState> createClayDiscMap(CoreClay clayType){
+    private static Map<Block, BlockState> createClayDiscMap(CoreClay clayType)
+    {
         Map<Block, BlockState> map = new LinkedHashMap<>();
 
         for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
@@ -2299,11 +2470,13 @@ public class BuiltinConfiguredFeatures  {
     //endregion
 
     //region Util
-    private static DataWeighted<BlockState> singleWeighted(Block block){
+    private static DataWeighted<BlockState> singleWeighted(Block block)
+    {
         return new DataWeighted<>(List.of(Pair.of(block.defaultBlockState(), 1d)));
     }
 
-    private static DataWeighted<BlockState> simpleGradedWeighted(RegistryRock rock, RegistryOre ore, double poorChance, double normalChance, double richChance){
+    private static DataWeighted<BlockState> simpleGradedWeighted(RegistryRock rock, RegistryOre ore, double poorChance, double normalChance, double richChance)
+    {
         DataWeighted<BlockState> weighted = new DataWeighted<>(List.of());
 
         weighted.add(poorChance, ore.getOreBlock(rock, CoreOres.Grade.POOR).defaultBlockState());
@@ -2313,12 +2486,20 @@ public class BuiltinConfiguredFeatures  {
         return weighted;
     }
 
-    private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name, String path){
+    private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name, String path)
+    {
         return ResourceKey.create(
                 Registries.CONFIGURED_FEATURE,
                 ResourceLocation.fromNamespaceAndPath(name, path)
         );
     }
+
+    @SafeVarargs
+    private static DataWeighted<BlockState> createWeighted(Pair<BlockState, Double>... pairs)
+    {
+        return new DataWeighted<>(Arrays.stream(pairs).toList());
+    }
+
 
     private static long hash(String name)
     {

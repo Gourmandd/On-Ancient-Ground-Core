@@ -4,17 +4,37 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/hardened/travertine"
+          "quark:jasper"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
+          "modpack:rock/gravel/argillite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/chert"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:limestone"
         ],
         "with": [
           {
@@ -28,17 +48,17 @@
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/hardened/basalt"
+          "tfc:rock/gravel/diorite"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
@@ -64,7 +84,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/tuff"
+          "modpack:rock/gravel/blueschist"
         ],
         "with": [
           {
@@ -74,27 +94,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/marlstone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/marble"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/soapstone"
+          "tfc:rock/gravel/gneiss"
         ],
         "with": [
           {
@@ -104,71 +104,11 @@
       },
       {
         "replace": [
-          "modpack:rock/gravel/phonolite"
+          "tfc:rock/raw/chalk"
         ],
         "with": [
           {
             "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/chalk"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/blackslag"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/travertine"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "caupona:felsic_tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/diorite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
           }
         ]
       },
@@ -184,7 +124,7 @@
       },
       {
         "replace": [
-          "minecraft:smooth_basalt"
+          "minecraft:stone"
         ],
         "with": [
           {
@@ -194,7 +134,7 @@
       },
       {
         "replace": [
-          "modpack:rock/gravel/greywacke"
+          "tfc:rock/gravel/marble"
         ],
         "with": [
           {
@@ -204,197 +144,7 @@
       },
       {
         "replace": [
-          "tfc:rock/hardened/dacite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/raw/serpentine"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/breccia"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/basalt"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/conglomerate"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/serpentine"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/sandstone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/breccia"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:scorchia"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "spectrum:basal_marble"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/schist"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/arkose"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/schist"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/andesite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/chert"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/diorite"
+          "minecraft:deepslate"
         ],
         "with": [
           {
@@ -414,127 +164,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/blueschist"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/shale"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "modpack:rock/hardened/picrite_basalt"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/chert"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/gabbro"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/nephelinite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/phyllite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/sandstone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/komatiite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/granite"
         ],
         "with": [
           {
@@ -548,53 +178,173 @@
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/hardened/granite"
+          "modpack:rock/hardened/peridotite"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/soapstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/gneiss"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/suevite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scoria"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/blueschist"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/claystone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/rhyolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/basalt"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/conglomerate"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/limestone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/phonolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/sandstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/chert"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/sandstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
           "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
         ],
         "with": [
           {
@@ -624,17 +374,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/peridotite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/marble"
+          "modpack:rock/hardened/red_sandstone"
         ],
         "with": [
           {
@@ -644,17 +384,7 @@
       },
       {
         "replace": [
-          "tfc:rock/hardened/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/chalk"
+          "tfc:rock/hardened/slate"
         ],
         "with": [
           {
@@ -664,7 +394,7 @@
       },
       {
         "replace": [
-          "modpack:rock/gravel/blueschist"
+          "modpack:rock/hardened/arkose"
         ],
         "with": [
           {
@@ -674,17 +404,7 @@
       },
       {
         "replace": [
-          "tfc:rock/hardened/gneiss"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
+          "modpack:rock/gravel/picrite_basalt"
         ],
         "with": [
           {
@@ -694,27 +414,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/komatiite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/dolomite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/red_sandstone"
+          "minecraft:smooth_basalt"
         ],
         "with": [
           {
@@ -724,7 +424,27 @@
       },
       {
         "replace": [
-          "minecraft:deepslate"
+          "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/breccia"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/schist"
         ],
         "with": [
           {
@@ -744,27 +464,7 @@
       },
       {
         "replace": [
-          "tfc:rock/hardened/tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/suevite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/dacite"
+          "tfc:rock/raw/chert"
         ],
         "with": [
           {
@@ -774,87 +474,7 @@
       },
       {
         "replace": [
-          "tfc:rock/hardened/limestone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/phyllite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:shale"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/quartzite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/suevite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/blackslag"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:jasper"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:limestone"
+          "tfc:rock/gravel/chalk"
         ],
         "with": [
           {
@@ -874,17 +494,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/nephelinite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/andesite"
+          "tfc:rock/raw/tuff"
         ],
         "with": [
           {
@@ -894,27 +504,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/soapstone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/hardened/red_sandstone"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/basalt"
+          "modpack:rock/hardened/komatiite"
         ],
         "with": [
           {
@@ -924,17 +514,7 @@
       },
       {
         "replace": [
-          "tfc:rock/gravel/dolomite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/limestone"
+          "tfc:rock/hardened/marble"
         ],
         "with": [
           {
@@ -954,21 +534,131 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/argillite"
+          "tfc:rock/gravel/rhyolite"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
-          "modpack:rock/hardened/greywacke"
+          "tfc:rock/hardened/chalk"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/marlstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/blackslag"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/phyllite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/greywacke"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/nephelinite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:basal_marble"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/diorite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/phyllite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/travertine"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/soapstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
@@ -984,17 +674,7 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/phonolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/gneiss"
+          "tfc:rock/hardened/limestone"
         ],
         "with": [
           {
@@ -1004,7 +684,7 @@
       },
       {
         "replace": [
-          "tfc:rock/gravel/tuff"
+          "tfc:rock/hardened/claystone"
         ],
         "with": [
           {
@@ -1014,7 +694,7 @@
       },
       {
         "replace": [
-          "minecraft:stone"
+          "modpack:rock/gravel/travertine"
         ],
         "with": [
           {
@@ -1024,7 +704,17 @@
       },
       {
         "replace": [
-          "spectrum:blackslag"
+          "quark:shale"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/marble"
         ],
         "with": [
           {
@@ -1044,7 +734,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/dolomite"
+          "modpack:rock/gravel/blackslag"
         ],
         "with": [
           {
@@ -1054,7 +744,7 @@
       },
       {
         "replace": [
-          "create:scoria"
+          "tfc:rock/gravel/granite"
         ],
         "with": [
           {
@@ -1064,57 +754,7 @@
       },
       {
         "replace": [
-          "modpack:rock/gravel/argillite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/conglomerate"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/gravel/rhyolite"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/raw/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/hardened/chalk"
-        ],
-        "with": [
-          {
-            "block": "tfc:rock/hardened/diorite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "modpack:rock/gravel/picrite_basalt"
+          "modpack:rock/gravel/red_sandstone"
         ],
         "with": [
           {
@@ -1134,7 +774,147 @@
       },
       {
         "replace": [
-          "modpack:rock/gravel/marlstone"
+          "modpack:rock/gravel/arkose"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/schist"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/basalt"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/basalt"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/shale"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/komatiite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/serpentine"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/andesite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:scorchia"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/quartzite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "spectrum:blackslag"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/shale"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/tuff"
         ],
         "with": [
           {
@@ -1154,17 +934,237 @@
       },
       {
         "replace": [
-          "modpack:rock/hardened/arkose"
+          "minecraft:calcite"
         ],
         "with": [
           {
-            "block": "tfc:rock/hardened/diorite"
+            "block": "tfc:rock/raw/diorite"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/diorite"
+          "modpack:rock/gravel/suevite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/nephelinite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/andesite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/diorite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/argillite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/gravel/marlstone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/quartzite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/phonolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/slate"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/rhyolite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/gabbro"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/claystone"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/greywacke"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/hardened/breccia"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/gravel/dacite"
+        ],
+        "with": [
+          {
+            "block": "tfc:rock/raw/diorite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/hardened/conglomerate"
         ],
         "with": [
           {

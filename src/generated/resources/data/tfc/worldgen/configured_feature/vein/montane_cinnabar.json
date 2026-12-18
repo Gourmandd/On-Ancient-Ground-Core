@@ -4,26 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/cinnabar/serpentine"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/phyllite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/cinnabar/phyllite"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/quartzite"
         ],
         "with": [
@@ -44,11 +24,31 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/cinnabar/phyllite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
             "block": "tfc:ore/cinnabar/gneiss"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/cinnabar/serpentine"
           }
         ]
       },

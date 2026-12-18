@@ -4,19 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/granite"
+          "modpack:rock/raw/peridotite"
         ],
         "with": [
           {
-            "block": "tfc:ore/poor_native_silver/granite",
+            "block": "modpack:ore/poor_native_silver/peridotite",
             "weight": 15.0
           },
           {
-            "block": "tfc:ore/normal_native_silver/granite",
+            "block": "modpack:ore/normal_native_silver/peridotite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/rich_native_silver/granite",
+            "block": "modpack:ore/rich_native_silver/peridotite",
             "weight": 60.0
           }
         ]
@@ -42,19 +42,19 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/peridotite"
+          "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
-            "block": "modpack:ore/poor_native_silver/peridotite",
+            "block": "tfc:ore/poor_native_silver/gneiss",
             "weight": 15.0
           },
           {
-            "block": "modpack:ore/normal_native_silver/peridotite",
+            "block": "tfc:ore/normal_native_silver/gneiss",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/rich_native_silver/peridotite",
+            "block": "tfc:ore/rich_native_silver/gneiss",
             "weight": 60.0
           }
         ]
@@ -80,19 +80,19 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gneiss"
+          "tfc:rock/raw/granite"
         ],
         "with": [
           {
-            "block": "tfc:ore/poor_native_silver/gneiss",
+            "block": "tfc:ore/poor_native_silver/granite",
             "weight": 15.0
           },
           {
-            "block": "tfc:ore/normal_native_silver/gneiss",
+            "block": "tfc:ore/normal_native_silver/granite",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/rich_native_silver/gneiss",
+            "block": "tfc:ore/rich_native_silver/granite",
             "weight": 60.0
           }
         ]

@@ -27,29 +27,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/granite"
-        ],
-        "with": [
-          {
-            "block": "tfc:deposit/cassiterite/granite",
-            "weight": 10.0
-          },
-          {
-            "block": "tfc:ore/rich_cassiterite/granite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_cassiterite/granite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_cassiterite/granite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/gabbro"
         ],
         "with": [
@@ -67,6 +44,29 @@
           },
           {
             "block": "tfc:ore/normal_cassiterite/gabbro",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/granite"
+        ],
+        "with": [
+          {
+            "block": "tfc:deposit/cassiterite/granite",
+            "weight": 10.0
+          },
+          {
+            "block": "tfc:ore/rich_cassiterite/granite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_cassiterite/granite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_cassiterite/granite",
             "weight": 40.0
           }
         ]

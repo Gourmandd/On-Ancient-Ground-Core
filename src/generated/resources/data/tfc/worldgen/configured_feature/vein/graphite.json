@@ -4,16 +4,6 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/schist"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/graphite/schist"
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/quartzite"
         ],
         "with": [
@@ -24,11 +14,21 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
+          "tfc:rock/raw/marble"
         ],
         "with": [
           {
-            "block": "modpack:ore/graphite/blueschist"
+            "block": "tfc:ore/graphite/marble"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/schist"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/graphite/schist"
           }
         ]
       },
@@ -44,21 +44,21 @@
       },
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
+          "modpack:rock/raw/blueschist"
         ],
         "with": [
           {
-            "block": "modpack:ore/graphite/serpentine"
+            "block": "modpack:ore/graphite/blueschist"
           }
         ]
       },
       {
         "replace": [
-          "tfc:rock/raw/marble"
+          "modpack:rock/raw/serpentine"
         ],
         "with": [
           {
-            "block": "tfc:ore/graphite/marble"
+            "block": "modpack:ore/graphite/serpentine"
           }
         ]
       }

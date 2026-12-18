@@ -4,51 +4,11 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
+          "create:scorchia"
         ],
         "with": [
           {
-            "block": "modpack:rock/infested/blueschist"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/phyllite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/phyllite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:calcite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/soapstone"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/quartzite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "modpack:rock/infested/marble"
+            "block": "modpack:rock/infested/suevite"
           }
         ]
       },
@@ -64,11 +24,51 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/marble"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/phyllite"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/schist"
         ],
         "with": [
           {
             "block": "modpack:rock/infested/schist"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/blueschist"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/blueschist"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:calcite"
+        ],
+        "with": [
+          {
+            "block": "modpack:rock/infested/soapstone"
           }
         ]
       },
@@ -94,11 +94,11 @@
       },
       {
         "replace": [
-          "create:scorchia"
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
-            "block": "modpack:rock/infested/suevite"
+            "block": "modpack:rock/infested/quartzite"
           }
         ]
       }

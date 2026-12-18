@@ -4,38 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/blueschist"
+          "tfc:rock/raw/gneiss"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_tetrahedrite/blueschist",
+            "block": "tfc:ore/rich_tetrahedrite/gneiss",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_tetrahedrite/blueschist",
+            "block": "tfc:ore/poor_tetrahedrite/gneiss",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_tetrahedrite/blueschist",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/marble",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/marble",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/marble",
+            "block": "tfc:ore/normal_tetrahedrite/gneiss",
             "weight": 40.0
           }
         ]
@@ -61,38 +42,19 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gneiss"
+          "tfc:rock/raw/marble"
         ],
         "with": [
           {
-            "block": "tfc:ore/rich_tetrahedrite/gneiss",
+            "block": "tfc:ore/rich_tetrahedrite/marble",
             "weight": 25.0
           },
           {
-            "block": "tfc:ore/poor_tetrahedrite/gneiss",
+            "block": "tfc:ore/poor_tetrahedrite/marble",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/normal_tetrahedrite/gneiss",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_tetrahedrite/slate",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_tetrahedrite/slate",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_tetrahedrite/slate",
+            "block": "tfc:ore/normal_tetrahedrite/marble",
             "weight": 40.0
           }
         ]
@@ -118,6 +80,25 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_tetrahedrite/slate",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_tetrahedrite/slate",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_tetrahedrite/slate",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/schist"
         ],
         "with": [
@@ -131,6 +112,25 @@
           },
           {
             "block": "tfc:ore/normal_tetrahedrite/schist",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/blueschist"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_tetrahedrite/blueschist",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_tetrahedrite/blueschist",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_tetrahedrite/blueschist",
             "weight": 40.0
           }
         ]

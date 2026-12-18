@@ -4,19 +4,38 @@
     "blocks": [
       {
         "replace": [
-          "quark:limestone"
+          "minecraft:dripstone_block"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_limonite/arkose",
+            "block": "modpack:ore/rich_limonite/travertine",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_limonite/arkose",
+            "block": "modpack:ore/poor_limonite/travertine",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_limonite/arkose",
+            "block": "modpack:ore/normal_limonite/travertine",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:jasper"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_limonite/red_sandstone",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_limonite/red_sandstone",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_limonite/red_sandstone",
             "weight": 40.0
           }
         ]
@@ -42,25 +61,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/chert"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_limonite/chert",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_limonite/chert",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_limonite/chert",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/tuff"
         ],
         "with": [
@@ -74,25 +74,6 @@
           },
           {
             "block": "tfc:ore/normal_limonite/tuff",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/dolomite"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_limonite/dolomite",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_limonite/dolomite",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_limonite/dolomite",
             "weight": 40.0
           }
         ]
@@ -118,6 +99,63 @@
       },
       {
         "replace": [
+          "create:ochrum"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_limonite/sandstone",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_limonite/sandstone",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_limonite/sandstone",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/claystone"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_limonite/claystone",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_limonite/claystone",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_limonite/claystone",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "minecraft:stone"
+        ],
+        "with": [
+          {
+            "block": "modpack:ore/rich_limonite/argillite",
+            "weight": 25.0
+          },
+          {
+            "block": "modpack:ore/poor_limonite/argillite",
+            "weight": 35.0
+          },
+          {
+            "block": "modpack:ore/normal_limonite/argillite",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/conglomerate"
         ],
         "with": [
@@ -137,19 +175,38 @@
       },
       {
         "replace": [
-          "create:ochrum"
+          "tfc:rock/raw/chert"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_limonite/sandstone",
+            "block": "tfc:ore/rich_limonite/chert",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_limonite/sandstone",
+            "block": "tfc:ore/poor_limonite/chert",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_limonite/sandstone",
+            "block": "tfc:ore/normal_limonite/chert",
+            "weight": 40.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/dolomite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/rich_limonite/dolomite",
+            "weight": 25.0
+          },
+          {
+            "block": "tfc:ore/poor_limonite/dolomite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/normal_limonite/dolomite",
             "weight": 40.0
           }
         ]
@@ -194,76 +251,19 @@
       },
       {
         "replace": [
-          "minecraft:stone"
+          "quark:limestone"
         ],
         "with": [
           {
-            "block": "modpack:ore/rich_limonite/argillite",
+            "block": "modpack:ore/rich_limonite/arkose",
             "weight": 25.0
           },
           {
-            "block": "modpack:ore/poor_limonite/argillite",
+            "block": "modpack:ore/poor_limonite/arkose",
             "weight": 35.0
           },
           {
-            "block": "modpack:ore/normal_limonite/argillite",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/rich_limonite/claystone",
-            "weight": 25.0
-          },
-          {
-            "block": "tfc:ore/poor_limonite/claystone",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/normal_limonite/claystone",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "minecraft:dripstone_block"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_limonite/travertine",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_limonite/travertine",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_limonite/travertine",
-            "weight": 40.0
-          }
-        ]
-      },
-      {
-        "replace": [
-          "quark:jasper"
-        ],
-        "with": [
-          {
-            "block": "modpack:ore/rich_limonite/red_sandstone",
-            "weight": 25.0
-          },
-          {
-            "block": "modpack:ore/poor_limonite/red_sandstone",
-            "weight": 35.0
-          },
-          {
-            "block": "modpack:ore/normal_limonite/red_sandstone",
+            "block": "modpack:ore/normal_limonite/arkose",
             "weight": 40.0
           }
         ]

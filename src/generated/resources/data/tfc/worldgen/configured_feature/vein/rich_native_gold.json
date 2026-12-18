@@ -4,19 +4,19 @@
     "blocks": [
       {
         "replace": [
-          "tfc:rock/raw/diorite"
+          "tfc:rock/raw/gabbro"
         ],
         "with": [
           {
-            "block": "tfc:ore/poor_native_gold/diorite",
+            "block": "tfc:ore/poor_native_gold/gabbro",
             "weight": 15.0
           },
           {
-            "block": "tfc:ore/normal_native_gold/diorite",
+            "block": "tfc:ore/normal_native_gold/gabbro",
             "weight": 35.0
           },
           {
-            "block": "tfc:ore/rich_native_gold/diorite",
+            "block": "tfc:ore/rich_native_gold/gabbro",
             "weight": 60.0
           }
         ]
@@ -42,25 +42,6 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/gabbro"
-        ],
-        "with": [
-          {
-            "block": "tfc:ore/poor_native_gold/gabbro",
-            "weight": 15.0
-          },
-          {
-            "block": "tfc:ore/normal_native_gold/gabbro",
-            "weight": 35.0
-          },
-          {
-            "block": "tfc:ore/rich_native_gold/gabbro",
-            "weight": 60.0
-          }
-        ]
-      },
-      {
-        "replace": [
           "tfc:rock/raw/granite"
         ],
         "with": [
@@ -74,6 +55,25 @@
           },
           {
             "block": "tfc:ore/rich_native_gold/granite",
+            "weight": 60.0
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/diorite"
+        ],
+        "with": [
+          {
+            "block": "tfc:ore/poor_native_gold/diorite",
+            "weight": 15.0
+          },
+          {
+            "block": "tfc:ore/normal_native_gold/diorite",
+            "weight": 35.0
+          },
+          {
+            "block": "tfc:ore/rich_native_gold/diorite",
             "weight": 60.0
           }
         ]

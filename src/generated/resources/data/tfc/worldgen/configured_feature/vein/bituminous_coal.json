@@ -4,6 +4,16 @@
     "blocks": [
       {
         "replace": [
+          "tfc:rock/raw/tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:bituminous_coal"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/chert"
         ],
         "with": [
@@ -24,6 +34,26 @@
       },
       {
         "replace": [
+          "tfc:rock/raw/claystone"
+        ],
+        "with": [
+          {
+            "block": "tfc:bituminous_coal"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "quark:limestone"
+        ],
+        "with": [
+          {
+            "block": "tfc:bituminous_coal"
+          }
+        ]
+      },
+      {
+        "replace": [
           "tfc:rock/raw/dolomite"
         ],
         "with": [
@@ -34,17 +64,7 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/tuff"
-        ],
-        "with": [
-          {
-            "block": "tfc:bituminous_coal"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/conglomerate"
+          "tfc:rock/raw/shale"
         ],
         "with": [
           {
@@ -55,6 +75,16 @@
       {
         "replace": [
           "caupona:felsic_tuff"
+        ],
+        "with": [
+          {
+            "block": "tfc:bituminous_coal"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/limestone"
         ],
         "with": [
           {
@@ -84,46 +114,6 @@
       },
       {
         "replace": [
-          "quark:limestone"
-        ],
-        "with": [
-          {
-            "block": "tfc:bituminous_coal"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/claystone"
-        ],
-        "with": [
-          {
-            "block": "tfc:bituminous_coal"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "create:ochrum"
-        ],
-        "with": [
-          {
-            "block": "tfc:bituminous_coal"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/shale"
-        ],
-        "with": [
-          {
-            "block": "tfc:bituminous_coal"
-          }
-        ]
-      },
-      {
-        "replace": [
           "minecraft:dripstone_block"
         ],
         "with": [
@@ -134,7 +124,17 @@
       },
       {
         "replace": [
-          "tfc:rock/raw/limestone"
+          "tfc:rock/raw/conglomerate"
+        ],
+        "with": [
+          {
+            "block": "tfc:bituminous_coal"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "create:ochrum"
         ],
         "with": [
           {

@@ -4,37 +4,7 @@
     "blocks": [
       {
         "replace": [
-          "modpack:rock/raw/serpentine"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/marble"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/quartzite"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/schist"
+          "minecraft:calcite"
         ],
         "with": [
           {
@@ -54,7 +24,37 @@
       },
       {
         "replace": [
-          "minecraft:calcite"
+          "tfc:rock/raw/marble"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "modpack:rock/raw/serpentine"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/slate"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/schist"
         ],
         "with": [
           {
@@ -65,6 +65,16 @@
       {
         "replace": [
           "tfc:rock/raw/phyllite"
+        ],
+        "with": [
+          {
+            "block": "minecraft:calcite"
+          }
+        ]
+      },
+      {
+        "replace": [
+          "tfc:rock/raw/quartzite"
         ],
         "with": [
           {
@@ -85,16 +95,6 @@
       {
         "replace": [
           "tfc:rock/raw/gneiss"
-        ],
-        "with": [
-          {
-            "block": "minecraft:calcite"
-          }
-        ]
-      },
-      {
-        "replace": [
-          "tfc:rock/raw/slate"
         ],
         "with": [
           {

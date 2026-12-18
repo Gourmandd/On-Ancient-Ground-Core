@@ -5,21 +5,21 @@
       "blocks": [
         {
           "replace": [
-            "tfc:rock/raw/quartzite"
+            "spectrum:basal_marble"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/quartzite"
+              "block": "modpack:ore/sapphire/picrite_basalt"
             }
           ]
         },
         {
           "replace": [
-            "tfc:rock/raw/schist"
+            "tfc:rock/raw/granite"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/schist"
+              "block": "tfc:ore/sapphire/granite"
             }
           ]
         },
@@ -35,21 +35,21 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/phyllite"
+            "modpack:rock/raw/peridotite"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/phyllite"
+              "block": "modpack:ore/sapphire/peridotite"
             }
           ]
         },
         {
           "replace": [
-            "spectrum:blackslag"
+            "tfc:rock/raw/schist"
           ],
           "with": [
             {
-              "block": "modpack:ore/sapphire/blackslag"
+              "block": "tfc:ore/sapphire/schist"
             }
           ]
         },
@@ -75,41 +75,21 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/slate"
+            "minecraft:deepslate"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/slate"
+              "block": "modpack:ore/sapphire/nephelinite"
             }
           ]
         },
         {
           "replace": [
-            "quark:shale"
+            "tfc:rock/raw/diorite"
           ],
           "with": [
             {
-              "block": "modpack:ore/sapphire/phonolite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/marble"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/sapphire/marble"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/granite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/sapphire/granite"
+              "block": "tfc:ore/sapphire/diorite"
             }
           ]
         },
@@ -135,61 +115,31 @@
         },
         {
           "replace": [
-            "tfc:rock/raw/basalt"
+            "spectrum:blackslag"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/basalt"
+              "block": "modpack:ore/sapphire/blackslag"
             }
           ]
         },
         {
           "replace": [
-            "tfc:rock/raw/rhyolite"
+            "quark:shale"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/rhyolite"
+              "block": "modpack:ore/sapphire/phonolite"
             }
           ]
         },
         {
           "replace": [
-            "tfc:rock/raw/gabbro"
+            "tfc:rock/raw/slate"
           ],
           "with": [
             {
-              "block": "tfc:ore/sapphire/gabbro"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "spectrum:basal_marble"
-          ],
-          "with": [
-            {
-              "block": "modpack:ore/sapphire/picrite_basalt"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "minecraft:deepslate"
-          ],
-          "with": [
-            {
-              "block": "modpack:ore/sapphire/nephelinite"
-            }
-          ]
-        },
-        {
-          "replace": [
-            "tfc:rock/raw/diorite"
-          ],
-          "with": [
-            {
-              "block": "tfc:ore/sapphire/diorite"
+              "block": "tfc:ore/sapphire/slate"
             }
           ]
         },
@@ -205,11 +155,61 @@
         },
         {
           "replace": [
-            "modpack:rock/raw/peridotite"
+            "tfc:rock/raw/gabbro"
           ],
           "with": [
             {
-              "block": "modpack:ore/sapphire/peridotite"
+              "block": "tfc:ore/sapphire/gabbro"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/marble"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/sapphire/marble"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/quartzite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/sapphire/quartzite"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/phyllite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/sapphire/phyllite"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/basalt"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/sapphire/basalt"
+            }
+          ]
+        },
+        {
+          "replace": [
+            "tfc:rock/raw/rhyolite"
+          ],
+          "with": [
+            {
+              "block": "tfc:ore/sapphire/rhyolite"
             }
           ]
         }
