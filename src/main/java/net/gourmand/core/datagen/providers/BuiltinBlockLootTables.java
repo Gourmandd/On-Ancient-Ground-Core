@@ -96,7 +96,20 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
 
                 if (!oreType.isGraded() && oreType.hasBlock() && oreType.hasSpectrumOreType())
                 {
-                    addOreTable(CoreBlocks.ORES.get(rockType).get(oreType).get(), oreType.getPastelOre());
+                    Block oreBlock = oreType.getOreBlock(rockType, null);
+
+                    if (oreType == CoreOres.PALTAERIA)
+                    {
+                        add(oreBlock, LootTableBuilders.createOreWithExtraTable(oreBlock, SpectrumItems.PALTAERIA_GEM.get(), 0.06f, oreType.getSpectrumOreItem()));
+                    }
+                    else if (oreType == CoreOres.STRATINE)
+                    {
+                        add(oreBlock, LootTableBuilders.createOreWithExtraTable(oreBlock, SpectrumItems.STRATINE_GEM.get(), 0.06f, oreType.getSpectrumOreItem()));
+                    }
+                    else
+                    {
+                        addOreTable(oreBlock, oreType.getSpectrumOreItem());
+                    }
                 }
 
                 if (oreType.isGraded())
@@ -122,7 +135,7 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider
 
                     if (!oreType.isGraded() && oreType.hasBlock() && oreType.hasSpectrumOreType())
                     {
-                        addOreTable(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(oreType).get(), oreType.getPastelOre());
+                        addOreTable(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(oreType).get(), oreType.getSpectrumOreItem());
                     }
 
                     if (oreType.isGraded())

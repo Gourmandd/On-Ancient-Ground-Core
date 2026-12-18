@@ -401,12 +401,32 @@ public class LootTableBuilders
             .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                 .add(
                     AlternativesEntry.alternatives(
-                        // If it has silk touch
+                        // If tool has silk touch
                         LootItem.lootTableItem(block)
                             .when(requiresSilkTouch()),
                         // otherwise
                         LootItem.lootTableItem(item)
                             .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0F)))
+                            .apply(ApplyExplosionDecay.explosionDecay())
+                    )
+                )
+            );
+    }
+
+    protected static LootTable.Builder createOreWithExtraTable(Block block, Item itemExtra, float extraChance, Item item)
+    {
+        return LootTable.lootTable()
+            .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(
+                    AlternativesEntry.alternatives(
+                        // If tool has silk touch
+                        LootItem.lootTableItem(block)
+                            .when(requiresSilkTouch()),
+                        // if extra drop chance
+                        LootItem.lootTableItem(itemExtra)
+                            .when(LootItemRandomChanceCondition.randomChance(extraChance)),
+                        // otherwise main drop
+                        LootItem.lootTableItem(item)
                             .apply(ApplyExplosionDecay.explosionDecay())
                     )
                 )

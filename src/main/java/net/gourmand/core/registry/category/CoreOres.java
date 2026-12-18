@@ -155,9 +155,8 @@ public enum CoreOres implements RegistryOre
         return Blocks.STONE.defaultBlockState();
     }
 
-    public Item getPastelOre()
+    public Item getSpectrumOreItem()
     {
-
         final Item item;
 
         switch (spectrumOreType)
@@ -168,7 +167,7 @@ public enum CoreOres implements RegistryOre
             case SpectrumOreType.PALTAERIA -> item = SpectrumItems.PALTAERIA_FRAGMENTS.asItem();
             case SpectrumOreType.MALACHITE -> item = SpectrumItems.RAW_MALACHITE.asItem();
             case SpectrumOreType.NONE ->
-                    throw new AssertionError("spectrumOre of CoreOre is NONE, only use the method if you are sure spectrumOreType isnt NONE");
+                throw new AssertionError("spectrumOre of CoreOre is NONE, only use the method if you are sure spectrumOreType isnt NONE");
             default -> throw new AssertionError("spectrumOre of CoreOre did not match any SpectrumOreType enum entry");
         }
         return item;

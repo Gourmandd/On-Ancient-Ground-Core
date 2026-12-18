@@ -3,11 +3,6 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -16,13 +11,40 @@
               "type": "minecraft:item",
               "conditions": [
                 {
-                  "condition": "tfc:is_isolated"
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
               ],
               "name": "modpack:ore/paltaeria/gabbro"
             },
             {
               "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.06,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "spectrum:paltaeria_gem"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ],
               "name": "spectrum:paltaeria_fragments"
             }
           ]
