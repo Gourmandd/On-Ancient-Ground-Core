@@ -1,0 +1,24 @@
+{
+  "values": [
+    "modpack:ceramic/yixing/unfired_jug",
+    "modpack:ceramic/yixing/unfired_spindle_head",
+    "modpack:ceramic/yixing/unfired_pan",
+    "modpack:ceramic/yixing/unfired_pot",
+    "modpack:ceramic/yellowware/unfired_jug",
+    "modpack:ceramic/yellowware/unfired_spindle_head",
+    "modpack:ceramic/yellowware/unfired_pan",
+    "modpack:ceramic/yellowware/unfired_pot",
+    "modpack:ceramic/porcelain/unfired_jug",
+    "modpack:ceramic/porcelain/unfired_spindle_head",
+    "modpack:ceramic/porcelain/unfired_pan",
+    "modpack:ceramic/porcelain/unfired_pot",
+    "modpack:ceramic/kaolinite/unfired_jug",
+    "modpack:ceramic/kaolinite/unfired_spindle_head",
+    "modpack:ceramic/kaolinite/unfired_pan",
+    "modpack:ceramic/kaolinite/unfired_pot",
+    "modpack:ceramic/earthenware/unfired_jug",
+    "modpack:ceramic/earthenware/unfired_spindle_head",
+    "modpack:ceramic/earthenware/unfired_pan",
+    "modpack:ceramic/earthenware/unfired_pot"
+  ]
+}

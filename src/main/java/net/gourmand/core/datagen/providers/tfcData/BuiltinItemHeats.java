@@ -83,30 +83,9 @@ public class BuiltinItemHeats extends DataManagerProvider<HeatDefinition> implem
 
     private void generateCeramics()
     {
-        for (CoreClay clayType : CoreClay.values())
-        {
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BRICK).get(), 0.4f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_FLOWER_POT).get(), 0.6f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_JUG).get(), 0.8f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BOWL).get(), 0.4f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_POT).get(), 0.8f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_SPINDLE_HEAD).get(), 0.8f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_PAN).get(), 0.8f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BLOWPIPE).get(), 0.6f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.INGOT).get(), 0.6f);
-            add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_LARGE_VESSEL).get(), 0.6f);
-
-
-        }
-
-        for (Metal.ItemType itemType : Metal.ItemType.values())
-        {
-            if (itemType.hasMold() && itemType != Metal.ItemType.INGOT)
-            {
-                add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).get(), 0.6f);
-            }
-        }
-
+        add(Ingredient.of(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_SMALL), 0.4f);
+        add(Ingredient.of(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM), 0.6f);
+        add(Ingredient.of(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_LARGE), 0.8f);
     }
 
     private void generateMisc()

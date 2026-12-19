@@ -13,6 +13,8 @@ import net.dries007.tfc.config.TFCConfig;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.util.data.RegistryClay;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -194,6 +196,11 @@ public enum CoreClay implements RegistryClay
             return type;
         }
 
+        public ResourceKey<Item> getItemKey(CoreClay clay)
+        {
+            return CoreItems.CERAMICS.get(clay).get(this).getKey();
+        }
+
         public boolean hasPlacedModel()
         {
             return this == VESSEL || this == UNFIRED_VESSEL || this == JUG || this == UNFIRED_JUG;
@@ -205,7 +212,12 @@ public enum CoreClay implements RegistryClay
 
         CLAY_BLOCK(BlockPartType.REDUCED_BLOCK, Blocks.CLAY),
         BRICKS(BlockPartType.BLOCK_SET, Blocks.BRICKS),
-        LARGE_VESSEL(BlockPartType.VESSEL, (coreClay) -> new LargeVesselBlock(ExtendedProperties.of().mapColor(MapColor.CLAY).strength(2.5F).noOcclusion().blockEntity(TFCBlockEntities.LARGE_VESSEL)), (block) -> new TooltipBlockItem(block, new Item.Properties()), BlockBehaviour.Properties.of());
+        LARGE_VESSEL(
+            BlockPartType.VESSEL,
+            (coreClay) -> new LargeVesselBlock(ExtendedProperties.of().mapColor(MapColor.CLAY).strength(2.5F).noOcclusion().blockEntity(TFCBlockEntities.LARGE_VESSEL)),
+            (block) -> new TooltipBlockItem(block, new Item.Properties()),
+            BlockBehaviour.Properties.of()
+        );
 
         private final BlockPartType type;
         private final Function<CoreClay, Block> blockFactory;
@@ -268,8 +280,13 @@ public enum CoreClay implements RegistryClay
             return type;
         }
 
+        public ResourceKey<Item> getItemKey(CoreClay clay)
+        {
+            return ResourceKey.create(Registries.ITEM, CoreBlocks.CERAMIC_BLOCKS.get(clay).get(this).getKey().location());
+        }
+
         @Override
-        public String getSerializedName()
+        public @NotNull String getSerializedName()
         {
             return serializedName;
         }

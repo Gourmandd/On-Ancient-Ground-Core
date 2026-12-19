@@ -1,0 +1,14 @@
+{
+  "values": [
+    "modpack:ceramic/yixing/unfired_brick",
+    "modpack:ceramic/yixing/unfired_bowl",
+    "modpack:ceramic/yellowware/unfired_brick",
+    "modpack:ceramic/yellowware/unfired_bowl",
+    "modpack:ceramic/porcelain/unfired_brick",
+    "modpack:ceramic/porcelain/unfired_bowl",
+    "modpack:ceramic/kaolinite/unfired_brick",
+    "modpack:ceramic/kaolinite/unfired_bowl",
+    "modpack:ceramic/earthenware/unfired_brick",
+    "modpack:ceramic/earthenware/unfired_bowl"
+  ]
+}

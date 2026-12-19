@@ -303,6 +303,10 @@ public class CoreTags
         public static final TagKey<Item> STRAW = tag( "straw");
         //endregion
 
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_SMALL = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_small");
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_medium");
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_LARGE = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_large");
+
         public static final Map<DyeColor, TagKey<Item>> MAKES_DYE = Helpers.mapOf(
             DyeColor.class,
             dyeColor -> tag("dyes/makes_" + dyeColor)

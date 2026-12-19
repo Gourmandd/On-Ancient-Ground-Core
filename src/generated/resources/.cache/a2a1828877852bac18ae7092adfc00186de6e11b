@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T11:26:21.030714019	Tags for minecraft:item mod id modpack
+// 1.21.1	2026-12-18T15:35:14.519138437	Tags for minecraft:item mod id modpack
 e79d1dc58f086360026a90f8a98e3bdcd171aebd data/architects_palette/tags/item/boards.json
 9e83f0786e8e077c097cee5f969229af0d08d900 data/c/tags/item/bricks.json
 200d6c52d8ba9a7a8110a83bc4166e8f659c349c data/c/tags/item/chests/trapped.json
@@ -313,6 +313,9 @@ b2312ebde29079c6e591aa4b4104fc9a7124529e data/modpack/tags/item/clay/yellowware/
 9ad88fb52c4069029918f419178f4b063761f751 data/modpack/tags/item/clay/yixing/recycling_1.json
 604789ce7039198303486f848d2644a77cee7416 data/modpack/tags/item/clay/yixing/recycling_5.json
 030cd1f1b54bb21b59934e6c141789470b56ec56 data/modpack/tags/item/heatable_foods.json
+2107facad954ace314906ff92e808cf76731557a data/modpack/tags/item/internal/unfired_clay_item_large.json
+7acb80125690868db486d5822957d50c56a769ce data/modpack/tags/item/internal/unfired_clay_item_medium.json
+773777ae7e1f0fd4fc5550f7f95106cf263d3439 data/modpack/tags/item/internal/unfired_clay_item_small.json
 2d219f30b78c2ff4f46ddd8a044f5c9d787e58c8 data/modpack/tags/item/kaolin_clay_blocks.json
 5ca9fcf767b678053d4f0393568745c6372859c2 data/modpack/tags/item/lead_glass.json
 d8eaeaeb7a14a3009857143300cb2be14296bce5 data/modpack/tags/item/lead_glass_panes.json

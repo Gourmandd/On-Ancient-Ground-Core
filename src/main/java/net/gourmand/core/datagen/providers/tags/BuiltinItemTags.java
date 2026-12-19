@@ -175,7 +175,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             // if it's an ore such as bituminous coal
             if (!oreType.hasBlock())
             {
-                this.tag(Tags.Items.ORES).add(getKey(CoreBlocks.BASIC_ORES.get(oreType)));
+                tag(Tags.Items.ORES).add(getKey(CoreBlocks.BASIC_ORES.get(oreType)));
             }
             else
             {
@@ -209,16 +209,16 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
         for (Rock rockType : Rock.values())
         {
-            this.tag(AZURITE_ORES).add(getKey(CoreBlocks.ORES.get(rockType).get(CoreOres.AZURITE)));
-            this.tag(SHIMMERSTONE_ORES).add(getKey(CoreBlocks.ORES.get(rockType).get(CoreOres.SHIMMERSTONE)));
+            tag(AZURITE_ORES).add(getKey(CoreBlocks.ORES.get(rockType).get(CoreOres.AZURITE)));
+            tag(SHIMMERSTONE_ORES).add(getKey(CoreBlocks.ORES.get(rockType).get(CoreOres.SHIMMERSTONE)));
         }
 
         for (CoreRocks rockType : CoreRocks.values())
         {
             if (rockType.hasOres())
             {
-                this.tag(AZURITE_ORES).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(CoreOres.AZURITE)));
-                this.tag(SHIMMERSTONE_ORES).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(CoreOres.SHIMMERSTONE)));
+                tag(AZURITE_ORES).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(CoreOres.AZURITE)));
+                tag(SHIMMERSTONE_ORES).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rockType).get(CoreOres.SHIMMERSTONE)));
                 add(CoreBlocks.ORE_DEPOSITS.get(rockType), List.of(TFCTags.Items.ORE_DEPOSITS));
             }
         }
@@ -243,73 +243,73 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         for (CoreRocks rockType : CoreRocks.values())
         {
 
-            this.tag(Tags.Items.COBBLESTONES_NORMAL).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE)));
-            this.tag(Tags.Items.COBBLESTONES_MOSSY).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE)));
+            tag(Tags.Items.COBBLESTONES_NORMAL).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE)));
+            tag(Tags.Items.COBBLESTONES_MOSSY).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE)));
 
-            this.tag(TFCTags.Items.STONES_HARDENED).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED)));
+            tag(TFCTags.Items.STONES_HARDENED).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.HARDENED)));
 
-            this.tag(Tags.Items.STONES).add(getKey(CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).value()));
+            tag(Tags.Items.STONES).add(getKey(CategoryUtil.CoreRock.TO_RAW_BLOCK.get(rockType).value()));
 
-            this.tag(Tags.Items.COBBLESTONES)
+            tag(Tags.Items.COBBLESTONES)
                     .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE)))
                     .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE)));
 
-            this.tag(ItemTags.STAIRS)
+            tag(ItemTags.STAIRS)
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.COBBLE).stair()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE).stair()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS).stair()));
 
-            this.tag(ItemTags.SLABS)
+            tag(ItemTags.SLABS)
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.COBBLE).slab()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE).slab()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS).slab()));
 
-            this.tag(ItemTags.WALLS)
+            tag(ItemTags.WALLS)
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.COBBLE).wall()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE).wall()))
                     .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS).wall()));
 
-            this.tag(ItemTags.STONE_BRICKS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS)));
-            this.tag(TFCTags.Items.AQUEDUCTS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.AQUEDUCT)));
-            this.tag(Tags.Items.GRAVELS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.GRAVEL)));
+            tag(ItemTags.STONE_BRICKS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS)));
+            tag(TFCTags.Items.AQUEDUCTS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.AQUEDUCT)));
+            tag(Tags.Items.GRAVELS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.GRAVEL)));
 
-            this.tag(TFCTags.Items.STONES_LOOSE)
+            tag(TFCTags.Items.STONES_LOOSE)
                     .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.LOOSE)))
                     .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_LOOSE)));
 
             if (rockType.hasVariants())
             {
-                this.tag(ItemTags.STONE_BRICKS)
+                tag(ItemTags.STONE_BRICKS)
                         .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.BRICKS)))
                         .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.CRACKED_BRICKS)))
                         .add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.CHISELED)));
 
-                this.tag(TFCTags.Items.STONES_SMOOTH).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.SMOOTH)));
+                tag(TFCTags.Items.STONES_SMOOTH).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.SMOOTH)));
 
-                this.tag(ItemTags.STAIRS)
+                tag(ItemTags.STAIRS)
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.BRICKS).stair()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.CRACKED_BRICKS).stair()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.SMOOTH).stair()));
 
-                this.tag(ItemTags.SLABS)
+                tag(ItemTags.SLABS)
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.BRICKS).slab()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.CRACKED_BRICKS).slab()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.SMOOTH).slab()));
 
-                this.tag(ItemTags.WALLS)
+                tag(ItemTags.WALLS)
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.BRICKS).wall()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.CRACKED_BRICKS).wall()))
                         .add(getKey(CoreBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.SMOOTH).wall()));
 
-                this.tag(TFCTags.Items.STONES_PRESSURE_PLATES).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.PRESSURE_PLATE)));
+                tag(TFCTags.Items.STONES_PRESSURE_PLATES).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.PRESSURE_PLATE)));
 
-                this.tag(ItemTags.STONE_BUTTONS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.BUTTON)));
-                this.tag(ItemTags.BUTTONS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.BUTTON)));
+                tag(ItemTags.STONE_BUTTONS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.BUTTON)));
+                tag(ItemTags.BUTTONS).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.BUTTON)));
             }
 
             if (rockType.category() == RockCategory.IGNEOUS_EXTRUSIVE || rockType.category() == RockCategory.IGNEOUS_INTRUSIVE)
             {
-                this.tag(CoreTags.Items.MAGMA_BLOCKS).add(getKey(CoreBlocks.MAGMA_BLOCKS.get(rockType)));
+                tag(CoreTags.Items.MAGMA_BLOCKS).add(getKey(CoreBlocks.MAGMA_BLOCKS.get(rockType)));
             }
         }
 
@@ -342,20 +342,20 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
     {
         for (SpectrumWood woodType : SpectrumWood.values())
         {
-            this.tag(TFCTags.Items.LUMBER).add(getKey(CoreItems.LUMBER.get(woodType).get()));
+            tag(TFCTags.Items.LUMBER).add(getKey(CoreItems.LUMBER.get(woodType).get()));
 
-            this.tag(TFCTags.Items.TWIGS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
-            this.tag(TFCTags.Items.CAN_BE_LIT_ON_TORCH).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
-            this.tag(Tags.Items.RODS_WOODEN).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
+            tag(TFCTags.Items.TWIGS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
+            tag(TFCTags.Items.CAN_BE_LIT_ON_TORCH).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
+            tag(Tags.Items.RODS_WOODEN).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TWIG)));
 
-            this.tag(TFCTags.Items.SUPPORT_BEAMS).add(getKey(CoreItems.SUPPORTS.get(woodType).get()));
-            this.tag(TFCTags.Items.SCRIBING_TABLES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SCRIBING_TABLE)));
-            this.tag(TFCTags.Items.SEWING_TABLES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SEWING_TABLE)));
-            this.tag(TFCTags.Items.LOOMS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.LOOM)));
-            this.tag(TFCTags.Items.TOOL_RACKS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TOOL_RACK)));
-            this.tag(TFCTags.Items.SLUICES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SLUICE)));
-            this.tag(TFCTags.Items.BARRELS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.BARREL)));
-            this.tag(TFCTags.Items.MINECART_HOLDABLE).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.BARREL)));
+            tag(TFCTags.Items.SUPPORT_BEAMS).add(getKey(CoreItems.SUPPORTS.get(woodType).get()));
+            tag(TFCTags.Items.SCRIBING_TABLES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SCRIBING_TABLE)));
+            tag(TFCTags.Items.SEWING_TABLES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SEWING_TABLE)));
+            tag(TFCTags.Items.LOOMS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.LOOM)));
+            tag(TFCTags.Items.TOOL_RACKS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.TOOL_RACK)));
+            tag(TFCTags.Items.SLUICES).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SLUICE)));
+            tag(TFCTags.Items.BARRELS).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.BARREL)));
+            tag(TFCTags.Items.MINECART_HOLDABLE).add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.BARREL)));
         }
 
         add(CoreBlocks.SPECTRUM_WOOD_BOARDS, List.of(APTags.BOARDS_ITEM));
@@ -379,79 +379,106 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             {
                 if (itemType.getType() == CoreClay.ItemPartType.UNFIRED_MOLD && itemType != CoreClay.ItemType.INGOT)
                 {
-                    this.tag(TFCTags.Items.UNFIRED_MOLDS).add(CoreItems.CERAMICS.get(clayType).get(itemType).getKey());
-                    this.tag(CoreTags.Items.CLAY_RECYCLING_5.get(clayType)).add(CoreItems.CERAMICS.get(clayType).get(itemType).getKey());
+                    tag(TFCTags.Items.UNFIRED_MOLDS).add(itemType.getItemKey(clayType));
+                    tag(CoreTags.Items.CLAY_RECYCLING_5.get(clayType)).add(itemType.getItemKey(clayType));
                 }
             }
 
-            this.tag(CoreTags.Items.CLAY_BRICKS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BRICK).getKey());
-            this.tag(Tags.Items.BRICKS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.BRICK).getKey());
+            tag(CoreTags.Items.CLAY_BRICKS).add(CoreClay.ItemType.UNFIRED_BRICK.getItemKey(clayType));
+            tag(CoreTags.Items.UNFIRED_VESSELS).add(CoreClay.ItemType.UNFIRED_VESSEL.getItemKey(clayType));
+            tag(Tags.Items.BRICKS).add(CoreClay.ItemType.BRICK.getItemKey(clayType));
+            tag(TFCTags.Items.VESSELS).add(CoreClay.ItemType.VESSEL.getItemKey(clayType));
+            tag(TFCTags.Items.UNFIRED_VESSELS).add(CoreClay.ItemType.UNFIRED_VESSEL.getItemKey(clayType));
+            tag(TFCTags.Items.FLUID_ITEM_INGREDIENT_EMPTY_CONTAINERS).add(CoreClay.ItemType.JUG.getItemKey(clayType));
+            tag(TFCTags.Items.FIRED_VESSELS).add(CoreClay.BlockType.LARGE_VESSEL.getItemKey(clayType));
+            tag(TFCTags.Items.UNFIRED_LARGE_VESSELS).add(CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType));
+            tag(UPRIGHT_ON_BELT).add(CoreClay.ItemType.JUG.getItemKey(clayType));
 
-            this.tag(TFCTags.Items.VESSELS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.VESSEL).getKey());
-            this.tag(CoreTags.Items.UNFIRED_VESSELS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_VESSEL).getKey());
-            this.tag(TFCTags.Items.UNFIRED_VESSELS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_VESSEL).getKey());
-            this.tag(TFCTags.Items.FLUID_ITEM_INGREDIENT_EMPTY_CONTAINERS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.JUG).getKey());
-            this.tag(UPRIGHT_ON_BELT).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.JUG).getKey());
+            tag(TFCTags.Items.LARGE_VESSELS)
+                .add(CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType))
+                .add(CoreClay.BlockType.LARGE_VESSEL.getItemKey(clayType));
 
-            this.tag(TFCTags.Items.LARGE_VESSELS)
-                    .add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_LARGE_VESSEL).getKey())
-                    .add(getKey(CoreBlocks.CERAMIC_BLOCKS.get(clayType).get(CoreClay.BlockType.LARGE_VESSEL)));
 
-            this.tag(TFCTags.Items.FIRED_VESSELS).add(getKey(CoreBlocks.CERAMIC_BLOCKS.get(clayType).get(CoreClay.BlockType.LARGE_VESSEL)));
-            this.tag(TFCTags.Items.UNFIRED_LARGE_VESSELS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_LARGE_VESSEL).getKey());
-
-            this.tag(CoreTags.Items.CLAY_RECYCLING_5.get(clayType)).add(
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_VESSEL).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_JUG).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_POT).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_SPINDLE_HEAD).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_PAN).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BLOWPIPE).getKey()
+            tag(CoreTags.Items.CLAY_RECYCLING_5.get(clayType)).add(
+                CoreClay.ItemType.UNFIRED_VESSEL.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_JUG.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_POT.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_SPINDLE_HEAD.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_PAN.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BLOWPIPE.getItemKey(clayType)
             );
 
-            this.tag(CoreTags.Items.CLAY_RECYCLING_1.get(clayType)).add(
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BRICK).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BOWL).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_FLOWER_POT).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.INGOT).getKey()
+            tag(CoreTags.Items.CLAY_RECYCLING_1.get(clayType)).add(
+                CoreClay.ItemType.UNFIRED_BRICK.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BOWL.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_FLOWER_POT.getItemKey(clayType),
+                CoreClay.ItemType.INGOT.getItemKey(clayType)
             );
 
-            this.tag(TFCTags.Items.UNFIRED_POTTERY).add(
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BRICK).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BOWL).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_FLOWER_POT).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_VESSEL).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_JUG).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_POT).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_SPINDLE_HEAD).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_PAN).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_BLOWPIPE).getKey(),
-                    CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.UNFIRED_LARGE_VESSEL).getKey()
+            tag(TFCTags.Items.UNFIRED_POTTERY).add(
+                CoreClay.ItemType.UNFIRED_BRICK.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BOWL.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_FLOWER_POT.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_VESSEL.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_JUG.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_POT.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_SPINDLE_HEAD.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_PAN.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BLOWPIPE.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType)
             );
 
             if (!clayType.hasReducedSet())
             {
-                this.tag(CoreTags.Items.CLAY_BALLS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.CLAY_BALL).getKey());
+                tag(CoreTags.Items.CLAY_BALLS).add(CoreItems.CERAMICS.get(clayType).get(CoreClay.ItemType.CLAY_BALL).getKey());
+            }
+
+            tag(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_SMALL).add(
+                CoreClay.ItemType.UNFIRED_BRICK.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BOWL.getItemKey(clayType)
+            );
+
+            tag(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM).add(
+                CoreClay.ItemType.UNFIRED_FLOWER_POT.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_BLOWPIPE.getItemKey(clayType),
+                CoreClay.ItemType.INGOT.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType)
+            );
+
+            tag(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_LARGE).add(
+                CoreClay.ItemType.UNFIRED_JUG.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_SPINDLE_HEAD.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_PAN.getItemKey(clayType),
+                CoreClay.ItemType.UNFIRED_POT.getItemKey(clayType)
+            );
+        }
+
+        for (Metal.ItemType itemType : Metal.ItemType.values())
+        {
+            if (itemType.hasMold() && itemType != Metal.ItemType.INGOT)
+            {
+                tag(CoreTags.Items.INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM)
+                    .add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).getKey());
             }
         }
 
-        this.tag(CoreTags.Items.UNFIRED_VESSELS).add(TFCItems.UNFIRED_VESSEL.key());
+        tag(CoreTags.Items.UNFIRED_VESSELS).add(TFCItems.UNFIRED_VESSEL.key());
 
         for (DyeColor color : DyeColor.values())
         {
-            this.tag(CoreTags.Items.UNFIRED_VESSELS).add(TFCItems.UNFIRED_GLAZED_VESSELS.get(color).key());
+            tag(CoreTags.Items.UNFIRED_VESSELS).add(TFCItems.UNFIRED_GLAZED_VESSELS.get(color).key());
         }
 
         for (Metal.ItemType itemType: Metal.ItemType.values())
         {
             if (itemType.hasMold() && itemType != Metal.ItemType.INGOT)
             {
-                this.tag(TFCTags.Items.UNFIRED_MOLDS).add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).getKey());
-                this.tag(TFCTags.Items.FIRED_MOLDS).add(CoreItems.FIRE_MOLDS.get(itemType).getKey());
+                tag(TFCTags.Items.UNFIRED_MOLDS).add(CoreItems.UNFIRED_FIRE_MOLDS.get(itemType).getKey());
+                tag(TFCTags.Items.FIRED_MOLDS).add(CoreItems.FIRE_MOLDS.get(itemType).getKey());
             }
         }
 
-        this.tag(CoreTags.Items.KAOLIN_CLAYS)
+        tag(CoreTags.Items.KAOLIN_CLAYS)
                 .add(getKey(TFCBlocks.KAOLIN_CLAY_GRASS.asItem()))
                 .add(getKey(TFCBlocks.WHITE_KAOLIN_CLAY.asItem()))
                 .add(getKey(TFCBlocks.PINK_KAOLIN_CLAY.asItem()))
@@ -675,13 +702,13 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     private void generateGlass()
     {
-        this.tag(CoreTags.Items.MOLTEN_GLASS).add(getKey(CoreBlocks.CLEAR_MOLTEN_GLASS.get()));
+        tag(CoreTags.Items.MOLTEN_GLASS).add(getKey(CoreBlocks.CLEAR_MOLTEN_GLASS.get()));
         add(CoreBlocks.COLORED_MOLTEN_GLASS, List.of(CoreTags.Items.MOLTEN_GLASS));
 
-        this.tag(CoreTags.Items.LEAD_GLASS).add(getKey(CoreBlocks.CLEAR_LEAD_GLASS.get()));
+        tag(CoreTags.Items.LEAD_GLASS).add(getKey(CoreBlocks.CLEAR_LEAD_GLASS.get()));
         add(CoreBlocks.COLOURED_LEAD_GLASS, List.of(CoreTags.Items.LEAD_GLASS));
 
-        this.tag(CoreTags.Items.LEAD_GLASS_PANES).add(getKey(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get()));
+        tag(CoreTags.Items.LEAD_GLASS_PANES).add(getKey(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get()));
         add(CoreBlocks.COLOURED_LEAD_GLASS_PANE, List.of(CoreTags.Items.LEAD_GLASS_PANES));
 
         tag(TFCTags.Items.BOWL_POWDERS).add(AllItems.POWDERED_OBSIDIAN.getKey());
@@ -1212,7 +1239,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     private void generateMisc()
     {
-        this.tag(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS).add(CoreItems.ORES.get(CoreOres.ANTHRACITE).getKey());
+        tag(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS).add(CoreItems.ORES.get(CoreOres.ANTHRACITE).getKey());
 
         tag(Tags.Items.SANDS)
                 .remove(getKey(Blocks.SAND.asItem()))
@@ -1275,12 +1302,12 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
     //region Methods
     protected void addMultiBlockOre(CoreOres ore, Block block)
     {
-        this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
+        tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
     }
 
     protected void addMultiBlockOre(TFCOres ore, Block block)
     {
-        this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
+        tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(block));
     }
 
     protected void addMultiBlockOre(CoreOres ore, List<RegistryRock> rocks)
@@ -1292,22 +1319,22 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             {
                 if (ore.isGraded())
                 {
-                    this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
+                    tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
                 }
                 else
                 {
-                    this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rock).get(ore).get()));
+                    tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_ORES.get(rock).get(ore).get()));
                 }
             }
             if (rock instanceof Rock)
             {
                 if (ore.isGraded())
                 {
-                    this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
+                    tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
                 }
                 else
                 {
-                    this.tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.ORES.get(rock).get(ore)));
+                    tag(CoreTags.Items.CORE_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.ORES.get(rock).get(ore)));
                 }
             }
         }
@@ -1322,22 +1349,22 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             {
                 if (ore.isGraded())
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
+                    tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_TFC_GRADED_ORES.get(rock).get(ore).get(CoreOres.Grade.RICH).get()));
                 }
                 else
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(ore).get()));
+                    tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(CoreBlocks.CUSTOM_ROCK_TFC_ORES.get(rock).get(ore).get()));
                 }
             }
             if (rock instanceof Rock)
             {
                 if (ore.isGraded())
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.GRADED_ORES.get(rock).get(ore.getTFCOre()).get(Ore.Grade.RICH).get()));
+                    tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.GRADED_ORES.get(rock).get(ore.getTFCOre()).get(Ore.Grade.RICH).get()));
                 }
                 else
                 {
-                    this.tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.ORES.get(rock).get(ore.getTFCOre()).get()));
+                    tag(CoreTags.Items.TFC_ORE_MULTIBLOCK.get(ore)).add(getKey(TFCBlocks.ORES.get(rock).get(ore.getTFCOre()).get()));
                 }
             }
         }
@@ -1349,7 +1376,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         {
             for (TagKey<Item> tag : tags)
             {
-                this.tag(tag).add(getKey(block));
+                tag(tag).add(getKey(block));
             }
         }
     }
@@ -1372,7 +1399,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
     private <T1 extends RegistryRock, T2> void addOreTags(Map<T1, Map<T2, DeferredHolder<Block, Block>>> map, T2 ore, T1 rock)
     {
         DeferredHolder<Block, Block> block = map.get(rock).get(ore);
-        this.tag(Tags.Items.ORES).add(getKey(block));
+        tag(Tags.Items.ORES).add(getKey(block));
     }
 
     private <T1 extends RegistryRock, T2 extends RegistryOre, T3 extends CoreOres.Grade> void addGradedOreTags(Map<T1, Map<T2, Map<T3, DeferredHolder<Block, Block>>>> map, T2 ore, T1 rock)
@@ -1381,7 +1408,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         for (CoreOres.Grade grade : CoreOres.Grade.values())
         {
             DeferredHolder<Block, Block> block = map.get(rock).get(ore).get(grade);
-            this.tag(Tags.Items.ORES).add(getKey(block));
+            tag(Tags.Items.ORES).add(getKey(block));
         }
     }
     //endregion
