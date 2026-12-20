@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-24T09:56:06.302244399	Tags for minecraft:block mod id modpack
+// 1.21.1	2026-12-20T14:28:15.817894059	Tags for minecraft:block mod id modpack
 e79d1dc58f086360026a90f8a98e3bdcd171aebd data/architects_palette/tags/block/boards.json
 ff9b997efca1803dd84c8edf5041c872552abec4 data/c/tags/block/cobblestones.json
 8ab0167fc08d0663346e6a1b8aa95ba1787c8da5 data/c/tags/block/cobblestones/mossy.json
@@ -13,8 +13,11 @@ d4318b7c1669f905ef550da9c7648625f0433977 data/c/tags/block/stones/pressure_plate
 9dcb0aa486a2faf1af471538d12748761c002f0c data/c/tags/block/stones/raw.json
 9a111aade36aace43690446211992be9f6c0962d data/c/tags/block/stones/smooth.json
 cd61a20ef02541d9d2d3257324508326d4407777 data/c/tags/block/stones/spike.json
+085238f24aca214ce9eb3f57ab02370467990f33 data/minecraft/tags/block/beacon_base_blocks.json
 52aa3866506fbffc126a3b9ee3913d35d997c1fc data/minecraft/tags/block/buttons.json
+366b5a489596102d65bfd6fbf0c918fbd273715e data/minecraft/tags/block/dirt.json
 2c0bffeb3adcd01c6502d13834905252e7876bba data/minecraft/tags/block/leaves.json
+fdce38b5801dc940238a10a22ccfd68e249ebfc9 data/minecraft/tags/block/logs_that_burn.json
 2d1be4212c379f76065f95046f6e86f952af29ff data/minecraft/tags/block/mineable/axe.json
 8b7eeba5d1dd69a38cd7f66f9b0476b79b689442 data/minecraft/tags/block/mineable/hoe.json
 9a3ccc62c5845b3f7308234471d3d33fd9ff6638 data/minecraft/tags/block/mineable/pickaxe.json
@@ -33,6 +36,7 @@ d4318b7c1669f905ef550da9c7648625f0433977 data/minecraft/tags/block/stone_pressur
 5e9cc8724688010641c1b86ba736c9a6060af541 data/spectrum/tags/block/shimmerstone_ores.json
 2860e2b2596b19e1464dfcf80309f988a742c446 data/tfc/tags/block/aqueducts.json
 00ac5a4758ee1dc7183ae3bec2d543b378d26247 data/tfc/tags/block/breaks_when_isolated.json
+78ffac5956fe2b83348412f0ad106186e705a4f1 data/tfc/tags/block/bush_plantable_on.json
 a89b6ca3c6e9ead47b27388f16f972911474533b data/tfc/tags/block/can_be_snow_piled.json
 aa0ec4680521178ca3d78bce27d4526444f938c8 data/tfc/tags/block/can_collapse.json
 b61139b3e4dcc1ae2180a8c959b492b1b1a18bf0 data/tfc/tags/block/can_landslide.json
@@ -45,6 +49,7 @@ a354c91e3803b089e77ce224fbde5a94b535d579 data/tfc/tags/block/can_trigger_collaps
 37cc37286289f5dca2ff1991b34661b9279728f9 data/tfc/tags/block/fruit_tree_saplings.json
 b855331fc0f37cc26a2dce420904e5c63a771416 data/tfc/tags/block/grass_plantable_on.json
 b855331fc0f37cc26a2dce420904e5c63a771416 data/tfc/tags/block/halophyte_plantable_on.json
+b4929806c011f2e9b017d04dbd13990d78796371 data/tfc/tags/block/lit_by_dropped_torch.json
 8b7eeba5d1dd69a38cd7f66f9b0476b79b689442 data/tfc/tags/block/mineable/hoe.json
 8b7eeba5d1dd69a38cd7f66f9b0476b79b689442 data/tfc/tags/block/mineable/knife.json
 8b7eeba5d1dd69a38cd7f66f9b0476b79b689442 data/tfc/tags/block/mineable/scythe.json

@@ -10,7 +10,7 @@ import net.dries007.tfc.common.recipes.ingredients.AndIngredient;
 import net.dries007.tfc.common.recipes.ingredients.NotRottenIngredient;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
 import net.gourmand.core.datagen.recipes.Recipes;
-import net.gourmand.core.registry.category.CauponaData;
+import net.gourmand.core.util.modData.CauponaData;
 import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;

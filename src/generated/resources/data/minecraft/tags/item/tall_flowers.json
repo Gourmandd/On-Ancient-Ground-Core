@@ -1,0 +1,10 @@
+{
+  "remove": [
+    "minecraft:lilac",
+    "minecraft:peony",
+    "minecraft:rose_bush",
+    "minecraft:sunflower",
+    "farmersdelight:wild_rice"
+  ],
+  "values": []
+}

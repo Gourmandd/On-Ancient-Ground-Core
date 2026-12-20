@@ -1,0 +1,17 @@
+{
+  "values": [
+    "tfc:rock/raw/granite",
+    "tfc:rock/raw/diorite",
+    "tfc:rock/raw/gabbro",
+    "tfc:rock/raw/rhyolite",
+    "tfc:rock/raw/basalt",
+    "tfc:rock/raw/andesite",
+    "tfc:rock/raw/dacite",
+    "minecraft:deepslate",
+    "spectrum:blackslag",
+    "spectrum:basal_marble",
+    "create:scoria",
+    "quark:shale",
+    "modpack:rock/raw/peridotite"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "create:cut_asurine",
+    "create:polished_cut_asurine",
+    "create:cut_asurine_bricks",
+    "create:small_asurine_bricks",
+    "create:layered_asurine",
+    "create:asurine_pillar"
+  ]
+}

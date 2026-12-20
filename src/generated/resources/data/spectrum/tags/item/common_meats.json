@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "#c:foods/cooked_beef",
+    "#c:foods/cooked_mutton",
+    "#c:foods/cooked_pork"
+  ]
+}

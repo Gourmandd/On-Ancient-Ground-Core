@@ -1,4 +1,4 @@
-package net.gourmand.core.registry.category;
+package net.gourmand.core.util.modData;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;

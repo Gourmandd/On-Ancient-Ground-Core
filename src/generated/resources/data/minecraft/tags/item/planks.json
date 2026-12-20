@@ -1,0 +1,33 @@
+{
+  "remove": [
+    "minecraft:oak_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:birch_planks",
+    "minecraft:jungle_planks",
+    "minecraft:spruce_planks",
+    "minecraft:acacia_planks",
+    "minecraft:bamboo_planks",
+    "minecraft:warped_planks",
+    "minecraft:crimson_planks",
+    "minecraft:cherry_planks",
+    "caupona:walnut_planks",
+    "quark:blossom_log",
+    "quark:azalea_log",
+    "quark:ancient_log",
+    "quark:vertical_ancient_planks",
+    "quark:vertical_azalea_planks",
+    "quark:vertical_blossom_planks",
+    "quark:vertical_oak_planks",
+    "quark:vertical_spruce_planks",
+    "quark:vertical_birch_planks",
+    "quark:vertical_jungle_planks",
+    "quark:vertical_acacia_planks",
+    "quark:vertical_dark_oak_planks",
+    "quark:vertical_crimson_planks",
+    "quark:vertical_warped_planks",
+    "quark:vertical_mangrove_planks",
+    "quark:vertical_bamboo_planks",
+    "quark:vertical_cherry_planks"
+  ],
+  "values": []
+}

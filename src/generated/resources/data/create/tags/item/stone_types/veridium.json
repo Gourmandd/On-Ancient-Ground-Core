@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "create:cut_veridium",
+    "create:polished_cut_veridium",
+    "create:cut_veridium_bricks",
+    "create:small_veridium_bricks",
+    "create:layered_veridium",
+    "create:veridium_pillar"
+  ]
+}

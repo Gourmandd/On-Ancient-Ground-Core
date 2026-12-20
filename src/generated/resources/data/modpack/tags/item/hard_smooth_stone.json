@@ -1,0 +1,12 @@
+{
+  "values": [
+    "tfc:rock/smooth/granite",
+    "tfc:rock/smooth/diorite",
+    "tfc:rock/smooth/gabbro",
+    "tfc:rock/smooth/rhyolite",
+    "tfc:rock/smooth/basalt",
+    "tfc:rock/smooth/andesite",
+    "tfc:rock/smooth/dacite",
+    "modpack:rock/smooth/peridotite"
+  ]
+}

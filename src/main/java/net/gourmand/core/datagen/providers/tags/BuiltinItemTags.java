@@ -5,10 +5,19 @@ import architectspalette.core.registry.APTags;
 import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.Spice;
+import com.eerussianguy.firmalife.common.util.FLFruit;
+import com.mrh0.createaddition.datagen.TagProvider.CATagRegister;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.AllTags;
+import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
+import com.simibubi.create.content.decoration.palettes.PaletteBlockPattern;
+import com.teammoeg.caupona.CPTags;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import com.vomiter.survivorsdelight.data.tags.SDTags;
 import de.dafuqs.spectrum.SpectrumCommon;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
+import de.dafuqs.spectrum.registries.SpectrumItemTags;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.GroundcoverBlockType;
@@ -31,6 +40,9 @@ import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.*;
 import net.gourmand.core.util.CoreHelpers;
 import net.gourmand.core.util.data.RegistryOre;
+import net.gourmand.core.util.modData.CauponaData;
+import net.gourmand.core.util.modData.FarmersDelightData;
+import net.gourmand.core.util.modData.RusticDelightData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
@@ -48,8 +60,18 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import org.violetmoon.quark.base.Quark;
+import org.violetmoon.quark.content.building.module.MidoriModule;
+import org.violetmoon.quark.content.building.module.VerticalPlanksModule;
+import org.violetmoon.quark.content.tools.module.BottledCloudModule;
+import org.violetmoon.quark.content.tweaks.module.GlassShardModule;
+import org.violetmoon.quark.content.world.module.AncientWoodModule;
+import org.violetmoon.quark.content.world.module.AzaleaWoodModule;
+import org.violetmoon.quark.content.world.module.BlossomTreesModule;
 import rbasamoyai.createbigcannons.index.CBCBlocks;
+import rbasamoyai.createbigcannons.index.CBCItems;
+import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModItems;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.List;
 import java.util.Map;
@@ -60,7 +82,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 {
     final TagKey<Item> SHIMMERSTONE_ORES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "shimmerstone_ores"));
     final TagKey<Item> AZURITE_ORES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "azurite_ores"));
-    final TagKey<Item> UPRIGHT_ON_BELT = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("create", "upright_on_belt"));
 
     public BuiltinItemTags(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup)
     {
@@ -82,11 +103,15 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         generateFood();
         generateMisc();
         generateMultiblock();
+        generateTagEntryRemovals();
     }
 
     private void generateMetal()
     {
-        tag(CoreTags.Items.BELLS).add(getKey(TFCBlocks.BRASS_BELL.asItem())).add(getKey(TFCBlocks.BRONZE_BELL.asItem())).add(getKey(Blocks.BELL));
+        tag(CoreTags.Items.BELLS)
+            .add(getKey(TFCBlocks.BRASS_BELL.asItem()))
+            .add(getKey(TFCBlocks.BRONZE_BELL.asItem()))
+            .add(getKey(Blocks.BELL));
 
         for (CoreMetals.MetalType metalType : CoreMetals.MetalType.values())
         {
@@ -102,7 +127,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         }
 
         CategoryUtil.getTFCToolMetals().forEach(metal ->
-                CategoryUtil.getTFCToolHeads().forEach(tool -> tag(CoreTags.Items.TOOL_HEADS.get(tool)).add(TFCItems.METAL_ITEMS.get(metal).get(tool).holder().getKey()))
+            CategoryUtil.getTFCToolHeads().forEach(tool -> tag(CoreTags.Items.TOOL_HEADS.get(tool)).add(TFCItems.METAL_ITEMS.get(metal).get(tool).holder().getKey()))
         );
 
         tag(CoreTags.Items.INGOTS_IRON).addTag(CoreTags.Items.TFC_METAL_INGOTS.get(Metal.WROUGHT_IRON));
@@ -130,21 +155,132 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.STORAGE_BLOCKS_BRASS).remove(AllBlocks.BRASS_BLOCK.getId());
         tag(CoreTags.Items.STORAGE_BLOCKS_ZINC).remove(AllBlocks.ZINC_BLOCK.getId());
 
-        tag(TFCTags.Items.TOOLS_KNIFE)
-                .remove(getKey(ModItems.NETHERITE_KNIFE.get()))
-                .remove(getKey(ModItems.DIAMOND_KNIFE.get()))
-                .remove(getKey(ModItems.GOLDEN_KNIFE.get()))
-                .remove(getKey(ModItems.IRON_KNIFE.get()))
-                .remove(getKey(ModItems.FLINT_KNIFE.get()));
+        tag(CATagRegister.Items.LARGE_CONNECTOR_USABLE_RODS)
+            .add(TFCItems.METAL_ITEMS.get(Metal.GOLD).get(Metal.ItemType.ROD).key())
+            .add(TFCItems.METAL_ITEMS.get(Metal.ROSE_GOLD).get(Metal.ItemType.ROD).key())
+            .add(TFCItems.METAL_ITEMS.get(Metal.BRASS).get(Metal.ItemType.ROD).key())
+            .add(CoreItems.METAL_ITEMS.get(CoreMetals.MetalType.ELECTRUM).get(Metal.ItemType.ROD).getKey());
 
+        tag(CoreTags.Items.COPPER_BLOCKS)
+            .add(getKey(Blocks.COPPER_BLOCK))
+            .add(getKey(Blocks.EXPOSED_COPPER))
+            .add(getKey(Blocks.WEATHERED_COPPER))
+            .add(getKey(Blocks.OXIDIZED_COPPER))
+            .add(getKey(Blocks.WAXED_COPPER_BLOCK))
+            .add(getKey(Blocks.WAXED_EXPOSED_COPPER))
+            .add(getKey(Blocks.WAXED_WEATHERED_COPPER))
+            .add(getKey(Blocks.WAXED_OXIDIZED_COPPER));
 
-        tag(Tags.Items.INGOTS)
-                .remove(getKey(Items.GOLD_INGOT))
-                .remove(getKey(Items.IRON_INGOT))
-                .remove(getKey(Items.COPPER_INGOT))
-                .remove(AllItems.BRASS_INGOT.getKey())
-                .remove(AllItems.ZINC_INGOT.getKey())
-                .remove(AllItems.ANDESITE_ALLOY.getKey());
+        tag(CoreTags.Items.CANNON_PIECES)
+            .add(getKey(CBCBlocks.WROUGHT_IRON_CANNON_END.get()))
+            .add(getKey(CBCBlocks.WROUGHT_IRON_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.WROUGHT_IRON_DROP_MORTAR_END.get()))
+
+            .add(getKey(CBCBlocks.CAST_IRON_CANNON_END.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_QUICKFIRING_BREECH.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_CANNON_BARREL.get()))
+
+            .add(getKey(CBCBlocks.BRONZE_CANNON_END.get()))
+            .add(getKey(CBCBlocks.BRONZE_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.BRONZE_QUICKFIRING_BREECH.get()))
+            .add(getKey(CBCBlocks.BRONZE_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.BRONZE_CANNON_BARREL.get()))
+
+            .add(getKey(CBCBlocks.STEEL_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.STEEL_QUICKFIRING_BREECH.get()))
+            .add(getKey(CBCBlocks.STEEL_SCREW_BREECH.get()))
+            .add(getKey(CBCBlocks.THICK_STEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.BUILT_UP_STEEL_CANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.BUILT_UP_STEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.STEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.STEEL_CANNON_BARREL.get()))
+
+            .add(getKey(CBCBlocks.NETHERSTEEL_SCREW_BREECH.get()))
+            .add(getKey(CBCBlocks.THICK_NETHERSTEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.BUILT_UP_NETHERSTEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.BUILT_UP_NETHERSTEEL_CANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.NETHERSTEEL_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.NETHERSTEEL_CANNON_BARREL.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_CANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_CAST_IRON_SLIDING_BREECH.get()))
+            .add(getKey(CBCItems.CAST_IRON_SLIDING_BREECHBLOCK.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_CANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_CANNON_CHAMBER.get()))
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_BRONZE_SLIDING_BREECH.get()))
+            .add(getKey(CBCItems.BRONZE_SLIDING_BREECHBLOCK.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_VERY_SMALL_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_SMALL_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_MEDIUM_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_LARGE_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_VERY_LARGE_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.VERY_SMALL_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.SMALL_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.MEDIUM_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.LARGE_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.VERY_LARGE_STEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_STEEL_SLIDING_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_STEEL_SLIDING_BREECH.get()))
+            .add(getKey(CBCItems.STEEL_SCREW_LOCK.get()))
+
+            .add(getKey(CBCItems.STEEL_SLIDING_BREECHBLOCK.get()))
+            .add(getKey(CBCBlocks.UNBORED_STEEL_SCREW_BREECH))
+            .add(getKey(CBCBlocks.INCOMPLETE_STEEL_SCREW_BREECH))
+
+            .add(getKey(CBCBlocks.UNBORED_VERY_SMALL_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_SMALL_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_MEDIUM_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_LARGE_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_VERY_LARGE_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.VERY_SMALL_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.SMALL_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.MEDIUM_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.LARGE_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.VERY_LARGE_NETHERSTEEL_CANNON_LAYER.get()))
+            .add(getKey(CBCBlocks.UNBORED_NETHERSTEEL_SCREW_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_NETHERSTEEL_SCREW_BREECH.get()))
+            .add(getKey(CBCItems.NETHERSTEEL_SCREW_LOCK.get()));
+
+        tag(CoreTags.Items.AUTOCANNON_PIECES)
+            .add(getKey(CBCBlocks.CAST_IRON_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.CAST_IRON_AUTOCANNON_RECOIL_SPRING.get()))
+
+            .add(getKey(CBCBlocks.BRONZE_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.BRONZE_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.BRONZE_AUTOCANNON_RECOIL_SPRING.get()))
+
+            .add(getKey(CBCBlocks.STEEL_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.STEEL_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.STEEL_AUTOCANNON_RECOIL_SPRING.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCBlocks.UNBORED_CAST_IRON_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_CAST_IRON_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_CAST_IRON_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCItems.CAST_IRON_AUTOCANNON_BREECH_EXTRACTOR.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCBlocks.UNBORED_BRONZE_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_BRONZE_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_BRONZE_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCItems.BRONZE_AUTOCANNON_BREECH_EXTRACTOR.get()))
+
+            .add(getKey(CBCBlocks.UNBORED_STEEL_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.UNBORED_STEEL_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCBlocks.UNBORED_STEEL_AUTOCANNON_BARREL.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_STEEL_AUTOCANNON_BREECH.get()))
+            .add(getKey(CBCBlocks.INCOMPLETE_STEEL_AUTOCANNON_RECOIL_SPRING.get()))
+            .add(getKey(CBCItems.STEEL_AUTOCANNON_BREECH_EXTRACTOR.get()));
     }
 
     private void generateOre()
@@ -236,13 +372,16 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 tag(CoreTags.Items.GEMS).replace().add(TFCItems.GEMS.get(oreType).key());
             }
         }
+
+        tag(CoreTags.Items.RICH_CARBON)
+            .add(getKey(Items.CHARCOAL))
+            .add(SpectrumItems.PURE_COAL.getKey());
     }
 
     private void generateRock()
     {
         for (CoreRocks rockType : CoreRocks.values())
         {
-
             tag(Tags.Items.COBBLESTONES_NORMAL).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.COBBLE)));
             tag(Tags.Items.COBBLESTONES_MOSSY).add(getKey(CoreBlocks.ROCK_BLOCKS.get(rockType).get(Rock.BlockType.MOSSY_COBBLE)));
 
@@ -326,16 +465,54 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             }
         }
 
-        tag(Tags.Items.STONES)
-                .remove(getKey(APBlocks.MYONITE.get()))
-                .remove(getKey(Blocks.DIORITE))
-                .remove(getKey(Blocks.ANDESITE))
-                .remove(getKey(Blocks.GRANITE))
-                .remove(getKey(Blocks.TUFF))
-                .remove(getKey(SpectrumBlocks.SHALE_CLAY.get()))
-                .remove(getKey(SpectrumBlocks.PYRITE.get()))
-                .remove(Quark.asResource("myalite"))
-                .remove(Quark.asResource("permafrost"));
+        for (Rock rockType : Rock.values())
+        {
+            if (rockType.category() == RockCategory.IGNEOUS_EXTRUSIVE || rockType.category() == RockCategory.IGNEOUS_INTRUSIVE)
+            {
+                tag(CoreTags.Items.HARD_STONE)
+                    .add(getKey(rockType.getBlock(Rock.BlockType.RAW).get()));
+
+                tag(CoreTags.Items.HARD_SMOOTH_STONE)
+                    .add(getKey(rockType.getBlock(Rock.BlockType.SMOOTH).get()));
+            }
+        }
+
+        for (CoreRocks rockType : CoreRocks.values())
+        {
+            if (rockType.category() == RockCategory.IGNEOUS_EXTRUSIVE || rockType.category() == RockCategory.IGNEOUS_INTRUSIVE)
+            {
+                tag(CoreTags.Items.HARD_STONE)
+                    .add(getKey(rockType.getBlock(Rock.BlockType.RAW).get()));
+
+                if (rockType.hasVariant(Rock.BlockType.SMOOTH))
+                {
+                    tag(CoreTags.Items.HARD_SMOOTH_STONE)
+                        .add(getKey(rockType.getBlock(Rock.BlockType.SMOOTH).get()));
+                }
+            }
+        }
+
+        //region Create Stones
+        for (AllPaletteStoneTypes stoneTypes : AllPaletteStoneTypes.values())
+        {
+            if (stoneTypes.variantTypes == PaletteBlockPattern.VANILLA_RANGE)
+            {
+                switch (stoneTypes)
+                {
+                    case ANDESITE -> tag(stoneTypes.materialTag).add(getKey(Rock.DACITE.getBlock(Rock.BlockType.RAW).get()));
+                    case GRANITE -> tag(stoneTypes.materialTag).add(getKey(Rock.CHERT.getBlock(Rock.BlockType.RAW).get()));
+                    case DIORITE -> tag(stoneTypes.materialTag).add(getKey(Rock.DIORITE.getBlock(Rock.BlockType.RAW).get()));
+                    case TUFF -> tag(stoneTypes.materialTag).add(getKey(Rock.TUFF.getBlock(Rock.BlockType.RAW).get()));
+                    default -> tag(stoneTypes.materialTag).add(getKey(stoneTypes.baseBlock.get())); //this should not run
+                }
+            }
+
+            for (BlockEntry<? extends Block> blockEntry : stoneTypes.getVariants().registeredBlocks)
+            {
+                tag(stoneTypes.materialTag).replace().add(getKey(blockEntry));
+            }
+        }
+        //endregion
     }
 
     private void generateWood()
@@ -369,6 +546,13 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
     private void generateGemstones()
     {
         //TODO: add relevant gemstone related tags, ie: clusters, budding blocks.
+
+        tag(CoreTags.Items.GEMSTONE_BLOCKS)
+            .add(getKey(Blocks.AMETHYST_BLOCK))
+            .add(getKey(SpectrumBlocks.CITRINE_BLOCK.get()))
+            .add(getKey(SpectrumBlocks.TOPAZ_BLOCK.get()))
+            .add(getKey(SpectrumBlocks.ONYX_BLOCK.get()))
+            .add(getKey(SpectrumBlocks.MOONSTONE_BLOCK.get()));
     }
 
     private void generateCeramics()
@@ -392,7 +576,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             tag(TFCTags.Items.FLUID_ITEM_INGREDIENT_EMPTY_CONTAINERS).add(CoreClay.ItemType.JUG.getItemKey(clayType));
             tag(TFCTags.Items.FIRED_VESSELS).add(CoreClay.BlockType.LARGE_VESSEL.getItemKey(clayType));
             tag(TFCTags.Items.UNFIRED_LARGE_VESSELS).add(CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType));
-            tag(UPRIGHT_ON_BELT).add(CoreClay.ItemType.JUG.getItemKey(clayType));
+            tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag).add(CoreClay.ItemType.JUG.getItemKey(clayType));
 
             tag(TFCTags.Items.LARGE_VESSELS)
                 .add(CoreClay.ItemType.UNFIRED_LARGE_VESSEL.getItemKey(clayType))
@@ -479,15 +663,15 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         }
 
         tag(CoreTags.Items.KAOLIN_CLAYS)
-                .add(getKey(TFCBlocks.KAOLIN_CLAY_GRASS.asItem()))
-                .add(getKey(TFCBlocks.WHITE_KAOLIN_CLAY.asItem()))
-                .add(getKey(TFCBlocks.PINK_KAOLIN_CLAY.asItem()))
-                .add(getKey(TFCBlocks.RED_KAOLIN_CLAY.asItem()));
+            .add(getKey(TFCBlocks.KAOLIN_CLAY_GRASS.asItem()))
+            .add(getKey(TFCBlocks.WHITE_KAOLIN_CLAY.asItem()))
+            .add(getKey(TFCBlocks.PINK_KAOLIN_CLAY.asItem()))
+            .add(getKey(TFCBlocks.RED_KAOLIN_CLAY.asItem()));
 
         tag(CoreTags.Items.CLAY_BALLS)
-                .add(getKey(Items.CLAY_BALL))
-                .add(TFCItems.FIRE_CLAY.key())
-                .add(TFCItems.KAOLIN_CLAY.key());
+            .add(getKey(Items.CLAY_BALL))
+            .add(TFCItems.FIRE_CLAY.key())
+            .add(TFCItems.KAOLIN_CLAY.key());
 
         tag(CoreTags.Items.CLAY_BRICKS).add(TFCItems.UNFIRED_BRICK.key());
     }
@@ -498,30 +682,34 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         add(CoreBlocks.FRUIT_TREE_SAPLINGS, List.of(ItemTags.SAPLINGS));
         add(CoreBlocks.WILD_CROPS, List.of(TFCTags.Items.WILD_CROPS));
 
-        tag(Tags.Items.CROPS_BEETROOT).replace().add(TFCItems.FOOD.get(Food.BEET).key());
-        tag(CoreTags.Items.CROPS_BELL_PEPPER).replace()
-                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key());
-        tag(CoreTags.Items.CROPS_CABBAGE).replace().add(TFCItems.FOOD.get(Food.CABBAGE).key());
+        tag(Tags.Items.CROPS_BEETROOT).replace().add(getFood(Food.BEET));
+        tag(CoreTags.Items.CROPS_CABBAGE).replace().add(getFood(Food.CABBAGE));
         tag(Tags.Items.CROPS_CACTUS).replace().add(TFCItems.CACTUS_WOOD.key());
         tag(Tags.Items.CROPS_COCOA_BEAN).replace().add(FLItems.FOODS.get(FLFood.COCOA_BEANS).key());
         tag(CoreTags.Items.CROPS_GRAIN).replace().addTag(CoreTags.Items.FOODS_GRAIN);
         tag(Tags.Items.CROPS_MELON).replace().add(getKey(TFCBlocks.MELON.asItem()));
-        tag(CoreTags.Items.CROPS_ONION).replace().add(TFCItems.FOOD.get(Food.ONION).key());
+        tag(Tags.Items.CROPS_SUGAR_CANE).replace().add(getFood(Food.SUGARCANE));
+        tag(CoreTags.Items.CROPS_TOMATO).replace().add(getFood(Food.TOMATO));
+        tag(CoreTags.Items.CROPS_ONION).replace().add(getFood(Food.ONION));
+
+        tag(CoreTags.Items.CROPS_BELL_PEPPER).replace()
+            .add(getFood(Food.GREEN_BELL_PEPPER))
+            .add(getFood(Food.RED_BELL_PEPPER))
+            .add(getFood(Food.YELLOW_BELL_PEPPER));
+
         tag(Tags.Items.CROPS_POTATO).replace()
-                .add(TFCItems.FOOD.get(Food.POTATO).key())
-                .add(TFCItems.FOOD.get(Food.BAKED_POTATO).key());
+            .add(getFood(Food.POTATO))
+            .add(getFood(Food.BAKED_POTATO));
+
         tag(Tags.Items.CROPS_PUMPKIN).replace().add(getKey(TFCBlocks.PUMPKIN.asItem()));
         tag(CoreTags.Items.CROPS_RICE).replace()
-                .add(TFCItems.FOOD.get(Food.RICE_GRAIN).key())
-                .add(TFCItems.FOOD.get(Food.RICE_FLOUR).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_RICE).key());
-        tag(Tags.Items.CROPS_SUGAR_CANE).replace().add(TFCItems.FOOD.get(Food.SUGARCANE).key());
-        tag(CoreTags.Items.CROPS_TOMATO).replace().add(TFCItems.FOOD.get(Food.TOMATO).key());
+            .add(getFood(Food.RICE_GRAIN))
+            .add(getFood(Food.RICE_FLOUR))
+            .add(getFood(Food.COOKED_RICE));
+
         tag(Tags.Items.CROPS_WHEAT).replace()
-                .add(TFCItems.FOOD.get(Food.WHEAT_GRAIN).key())
-                .add(TFCItems.FOOD.get(Food.WHEAT_FLOUR).key());
+            .add(getFood(Food.WHEAT_GRAIN))
+            .add(getFood(Food.WHEAT_FLOUR));
 
         tag(Tags.Items.PUMPKINS).replace().add(getKey(TFCBlocks.PUMPKIN.asItem()));
 
@@ -532,172 +720,182 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(Tags.Items.SEEDS_PUMPKIN).replace().add(TFCItems.CROP_SEEDS.get(Crop.PUMPKIN).key());
         tag(Tags.Items.SEEDS_MELON).replace().add(TFCItems.CROP_SEEDS.get(Crop.MELON).key());
         tag(Tags.Items.SEEDS_BEETROOT).replace().add(TFCItems.CROP_SEEDS.get(Crop.BEET).key());
-        tag(CoreTags.Items.SEEDS_COCOA).replace().add(FLItems.FOODS.get(FLFood.COCOA_BEANS).key());
+        tag(CoreTags.Items.SEEDS_COCOA).replace().add(getFood(FLFood.COCOA_BEANS));
 
         tag(CoreTags.Items.KELP).replace()
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.LEAFY_KELP).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.WINGED_KELP).get()));
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.LEAFY_KELP).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.WINGED_KELP).get()));
 
         tag(Tags.Items.SEEDS)
-                .remove(getKey(Items.WHEAT_SEEDS))
-                .remove(getKey(Items.BEETROOT_SEEDS))
-                .remove(getKey(Items.PUMPKIN_SEEDS))
-                .remove(getKey(Items.MELON_SEEDS))
-                .remove(getKey(Items.CARROT))
-                .remove(getKey(Items.POTATO))
-                .remove(getKey(ModItems.CABBAGE_SEEDS.get()))
-                .remove(getKey(ModItems.TOMATO_SEEDS.get()))
-                .remove(getKey(ModItems.RICE.get()))
-                //ugly to have the whole thing here, but both FD and RD have a "ModItems" class...
-                .remove(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
-                .remove(com.phantomwing.rusticdelight.item.ModItems.COTTON_SEEDS.getKey())
-                .remove(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SEEDS.getKey());
+            .remove(getKey(Items.WHEAT_SEEDS))
+            .remove(getKey(Items.BEETROOT_SEEDS))
+            .remove(getKey(Items.PUMPKIN_SEEDS))
+            .remove(getKey(Items.MELON_SEEDS))
+            .remove(getKey(Items.CARROT))
+            .remove(getKey(Items.POTATO))
+            .remove(getKey(ModItems.CABBAGE_SEEDS.get()))
+            .remove(getKey(ModItems.TOMATO_SEEDS.get()))
+            .remove(getKey(ModItems.RICE.get()))
+            //ugly to have the whole thing here, but both FD and RD have a "ModItems" class...
+            .remove(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
+            .remove(com.phantomwing.rusticdelight.item.ModItems.COTTON_SEEDS.getKey())
+            .remove(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SEEDS.getKey());
+
+        for (SpectrumWood woodType : SpectrumWood.values())
+        {
+            if (woodType.getSpectrumWoodType() == SpectrumWood.SpectrumWoodType.COLORED_TREE)
+            {
+                tag(CoreTags.Items.SPECTRUM_COLORED_SAPLINGS).replace()
+                    .add(getKey(CoreBlocks.DEEPER_DOWN_WOODS.get(woodType).get(Wood.BlockType.SAPLING).get()));
+            }
+        }
+
     }
 
     private void generateColors()
     {
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.BLACK))
-                .add(getKey(Items.WITHER_ROSE))
-                .add(getKey(Items.INK_SAC))
-                .add(TFCItems.ORES.get(Ore.BITUMINOUS_COAL).key())
-                .add(TFCItems.POWDERS.get(Powder.CHARCOAL).key());
+            .add(getKey(Items.WITHER_ROSE))
+            .add(getKey(Items.INK_SAC))
+            .add(TFCItems.ORES.get(Ore.BITUMINOUS_COAL).key())
+            .add(TFCItems.POWDERS.get(Powder.CHARCOAL).key());
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.YELLOW))
-                .add(TFCItems.ORE_POWDERS.get(Ore.LIMONITE).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.CALENDULA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.DANDELION).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MEADS_MILKWEED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.GOLDENROD).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_YELLOW).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.DESERT_FLAME).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.YELLOW_WATER_LILY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.ELEGANT_SUNBURST_LICHEN).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.YELLOW_SAXIFRAGE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BUTTERCUP).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SUNFLOWER).get()));
+            .add(TFCItems.ORE_POWDERS.get(Ore.LIMONITE).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.CALENDULA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.DANDELION).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MEADS_MILKWEED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.GOLDENROD).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_YELLOW).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.DESERT_FLAME).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.YELLOW_WATER_LILY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.ELEGANT_SUNBURST_LICHEN).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.YELLOW_SAXIFRAGE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BUTTERCUP).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SUNFLOWER).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.WHITE))
-                .add(getKey(Items.BONE_MEAL))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.HOUSTONIA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.LILY_OF_THE_VALLEY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.EDELWEISS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.OXEYE_DAISY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BEACHGRASS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PRIMROSE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_WHITE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TRILLIUM).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SPANISH_MOSS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_WHITE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.WHITE_WATER_LILY).get()));
+            .add(getKey(Items.BONE_MEAL))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.HOUSTONIA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.LILY_OF_THE_VALLEY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.EDELWEISS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.OXEYE_DAISY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BEACHGRASS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PRIMROSE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_WHITE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TRILLIUM).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SPANISH_MOSS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_WHITE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.WHITE_WATER_LILY).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.RED))
-                .add(TFCItems.ORE_POWDERS.get(Ore.HEMATITE).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.GUZMANIA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.POPPY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.ROSE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_RED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TROPICAL_MILKWEED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_RED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.VRIESEA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.ANTHURIUM).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BLOOD_LILY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.HELICONIA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.KANGAROO_PAW).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TANK_BROMELIAD).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.KINNIKINNICK).get()));
+            .add(TFCItems.ORE_POWDERS.get(Ore.HEMATITE).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.GUZMANIA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.POPPY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.ROSE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_RED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TROPICAL_MILKWEED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_RED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.VRIESEA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.ANTHURIUM).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BLOOD_LILY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.HELICONIA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.KANGAROO_PAW).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TANK_BROMELIAD).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.KINNIKINNICK).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.PURPLE))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.ALLIUM).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BLACK_ORCHID).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PEROVSKIA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BLUE_GINGER).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PICKERELWEED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.HEATHER).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PURPLE_WATER_LILY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SHAWIASH).get()));
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.ALLIUM).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BLACK_ORCHID).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PEROVSKIA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BLUE_GINGER).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PICKERELWEED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.HEATHER).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PURPLE_WATER_LILY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SHAWIASH).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.PINK))
-                .add(getKey(SpectrumBlocks.SWEET_PEA.get()))
-                .add(TFCItems.POWDERS.get(Powder.KAOLINITE).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.FOXGLOVE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SACRED_DATURA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_PINK).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_PINK).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.HIBISCUS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.LOTUS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MAIDEN_PINK).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MOSS_CAMPION).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.RAMUNDA).get()));
+            .add(getKey(SpectrumBlocks.SWEET_PEA.get()))
+            .add(TFCItems.POWDERS.get(Powder.KAOLINITE).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.FOXGLOVE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SACRED_DATURA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_PINK).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SNAPDRAGON_PINK).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.HIBISCUS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.LOTUS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MAIDEN_PINK).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MOSS_CAMPION).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.RAMUNDA).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.ORANGE))
-                .add(getKey(SpectrumBlocks.APRICOTTI.get()))
-                .add(TFCItems.ORE_POWDERS.get(Ore.SYLVITE).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.NATIVE_COPPER).key())
-                .add(getKey(Blocks.TORCHFLOWER))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BUTTERFLY_MILKWEED).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.CANNA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.QANTU).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PALASH).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.NASTURTIUM).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.STRELITZIA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_ORANGE).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.WATER_CANNA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MARIGOLD).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.FLAME_VINE).get()));
+            .add(getKey(SpectrumBlocks.APRICOTTI.get()))
+            .add(TFCItems.ORE_POWDERS.get(Ore.SYLVITE).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.NATIVE_COPPER).key())
+            .add(getKey(Blocks.TORCHFLOWER))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BUTTERFLY_MILKWEED).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.CANNA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.QANTU).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PALASH).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.NASTURTIUM).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.STRELITZIA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.TULIP_ORANGE).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.WATER_CANNA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MARIGOLD).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.FLAME_VINE).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.MAGENTA))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.ATHYRIUM_FERN).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MORNING_GLORY).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PULSATILLA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.LILAC).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SILVER_SPURFLOWER).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.AZALEA).get()));
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.ATHYRIUM_FERN).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MORNING_GLORY).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PULSATILLA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.LILAC).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SILVER_SPURFLOWER).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.AZALEA).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.LIME))
-                .add(getKey(TFCBlocks.SEA_PICKLE.get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MOSS).get()));
+            .add(getKey(TFCBlocks.SEA_PICKLE.get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MOSS).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.LIGHT_GRAY))
-                .add(TFCItems.ORE_POWDERS.get(Ore.NATIVE_SILVER).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.SPHALERITE).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.YUCCA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SILVER_BROMELIAD).get()));
+            .add(TFCItems.ORE_POWDERS.get(Ore.NATIVE_SILVER).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.SPHALERITE).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.YUCCA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SILVER_BROMELIAD).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.LIGHT_BLUE))
-                .add(getKey(Blocks.PITCHER_PLANT));
+            .add(getKey(Blocks.PITCHER_PLANT));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.GREEN))
-                .add(TFCItems.ORE_POWDERS.get(Ore.MALACHITE).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.BISMUTHINITE).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BARREL_CACTUS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.REINDEER_LICHEN).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SILKEN_PINCUSHION_CACTUS).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PRICKLY_PEAR).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PRICKLY_PEAR_PURPLE).get()));
+            .add(TFCItems.ORE_POWDERS.get(Ore.MALACHITE).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.BISMUTHINITE).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BARREL_CACTUS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.REINDEER_LICHEN).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SILKEN_PINCUSHION_CACTUS).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PRICKLY_PEAR).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PRICKLY_PEAR_PURPLE).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.GRAY))
-                .add(TFCItems.ORE_POWDERS.get(Ore.MAGNETITE).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.CASSITERITE).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.TETRAHEDRITE).key());
+            .add(TFCItems.ORE_POWDERS.get(Ore.MAGNETITE).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.CASSITERITE).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.TETRAHEDRITE).key());
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.CYAN))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.LABRADOR_TEA).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SAPPHIRE_TOWER).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.MOUNTAIN_HULLWORT).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.PENWORTEL).get()));
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.LABRADOR_TEA).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SAPPHIRE_TOWER).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.MOUNTAIN_HULLWORT).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.PENWORTEL).get()));
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.BROWN))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.SARGASSUM).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.FIELD_HORSETAIL).get()))
-                .add(TFCItems.ORE_POWDERS.get(Ore.GARNIERITE).key())
-                .add(TFCItems.ORES.get(Ore.LIGNITE).key());
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.SARGASSUM).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.FIELD_HORSETAIL).get()))
+            .add(TFCItems.ORE_POWDERS.get(Ore.GARNIERITE).key())
+            .add(TFCItems.ORES.get(Ore.LIGNITE).key());
 
         tag(CoreTags.Items.MAKES_DYE.get(DyeColor.BLUE))
-                .add(TFCItems.ORE_POWDERS.get(Ore.GRAPHITE).key())
-                .add(TFCItems.ORE_POWDERS.get(Ore.LAPIS_LAZULI).key())
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.BLUE_ORCHID).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.GRAPE_HYACINTH).get()))
-                .add(getKey(TFCBlocks.PLANTS.get(Plant.CORNFLOWER).get()));
+            .add(TFCItems.ORE_POWDERS.get(Ore.GRAPHITE).key())
+            .add(TFCItems.ORE_POWDERS.get(Ore.LAPIS_LAZULI).key())
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.BLUE_ORCHID).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.GRAPE_HYACINTH).get()))
+            .add(getKey(TFCBlocks.PLANTS.get(Plant.CORNFLOWER).get()));
     }
 
     private void generateGlass()
@@ -714,29 +912,32 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(TFCTags.Items.BOWL_POWDERS).add(AllItems.POWDERED_OBSIDIAN.getKey());
 
         tag(CoreTags.Items.GLASS_PANES_CHEAP).replace()
-                .add(getKey(Blocks.GLASS_PANE))
-                .add(getKey(Blocks.RED_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.PINK_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.WHITE_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.ORANGE_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.YELLOW_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.GREEN_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.CYAN_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.BLUE_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.LIGHT_BLUE_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.MAGENTA_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.PURPLE_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.GRAY_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.LIGHT_GRAY_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.BLACK_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.LIME_STAINED_GLASS_PANE))
-                .add(getKey(Blocks.BROWN_STAINED_GLASS_PANE));
+            .add(getKey(Blocks.GLASS_PANE))
+            .add(getKey(Blocks.RED_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.PINK_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.WHITE_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.ORANGE_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.YELLOW_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.GREEN_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.CYAN_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.BLUE_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.LIGHT_BLUE_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.MAGENTA_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.PURPLE_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.GRAY_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.LIGHT_GRAY_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.BLACK_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.LIME_STAINED_GLASS_PANE))
+            .add(getKey(Blocks.BROWN_STAINED_GLASS_PANE));
 
         tag(CoreTags.Items.LENS).add(TFCItems.LENS.key());
+
         for (DyeColor dyeColor : DyeColor.values())
         {
             tag(CoreTags.Items.LENS).add(CoreItems.COLORED_LENS.get(dyeColor).getKey());
         }
+
+        tag(Quark.asTagKey(Registries.ITEM, "shards")).remove(getKey(GlassShardModule.dirtyShard));
     }
 
     private void generateFood()
@@ -744,29 +945,29 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.SPICES).addTag(CoreTags.Items.SAVOURY_SPICES).addTag(CoreTags.Items.SWEET_SPICES);
 
         tag(CoreTags.Items.SAVOURY_SPICES)
-                .add(getKey(CauponaData.References.Items.GARUM_SPICE_JAR.value()))
-                .add(getKey(CauponaData.References.Items.SAPA_SPICE_JAR.value()))
-                .add(getKey(CauponaData.References.Items.VINEGAR_SPICE_JAR.value()))
-                .add(getKey(CauponaData.References.Items.ASAFOETIDA_SPICE_JAR.value()))
-                .add(FLItems.SPICES.get(Spice.BASIL_LEAVES).key())
-                .add(FLItems.SPICES.get(Spice.CHOPPED_CILANTRO).key())
-                .add(FLItems.SPICES.get(Spice.ALLSPICE).key())
-                .add(FLItems.SPICES.get(Spice.BAY_LEAVES).key())
-                .add(FLItems.SPICES.get(Spice.GROUND_CUMIN).key());
+            .add(getKey(CauponaData.References.Items.GARUM_SPICE_JAR.value()))
+            .add(getKey(CauponaData.References.Items.SAPA_SPICE_JAR.value()))
+            .add(getKey(CauponaData.References.Items.VINEGAR_SPICE_JAR.value()))
+            .add(getKey(CauponaData.References.Items.ASAFOETIDA_SPICE_JAR.value()))
+            .add(getFood(Spice.BASIL_LEAVES))
+            .add(getFood(Spice.CHOPPED_CILANTRO))
+            .add(getFood(Spice.ALLSPICE))
+            .add(getFood(Spice.BAY_LEAVES))
+            .add(getFood(Spice.GROUND_CUMIN));
 
         tag(CoreTags.Items.SWEET_SPICES)
-                .add(SpectrumItems.MYCEYLON.getKey())
-                .add(getKey(CauponaData.References.Items.CHIVES_SPICE_JAR.value()))
-                .add(getKey(CauponaData.References.Items.SUGAR_SPICE_JAR.value()))
-                .add(FLItems.SPICES.get(Spice.ALLSPICE).key())
-                .add(FLItems.SPICES.get(Spice.VANILLA).key())
-                .add(FLItems.SPICES.get(Spice.GROUND_CARDAMOM).key());
+            .add(SpectrumItems.MYCEYLON.getKey())
+            .add(getKey(CauponaData.References.Items.CHIVES_SPICE_JAR.value()))
+            .add(getKey(CauponaData.References.Items.SUGAR_SPICE_JAR.value()))
+            .add(getFood(Spice.ALLSPICE))
+            .add(getFood(Spice.VANILLA))
+            .add(getFood(Spice.GROUND_CARDAMOM));
 
         tag(CoreTags.Items.FOODS_FOOD_POISONING)
-                .addTag(CoreTags.Items.FOODS_RAW_FOWL)
-                .addTag(CoreTags.Items.FOODS_DOUGH)
-                .remove(getKey(Items.CHICKEN))
-                .remove(getKey(ModItems.WHEAT_DOUGH.get()));
+            .addTag(CoreTags.Items.FOODS_RAW_FOWL)
+            .addTag(CoreTags.Items.FOODS_DOUGH)
+            .remove(getKey(Items.CHICKEN))
+            .remove(getKey(ModItems.WHEAT_DOUGH.get()));
 
         //region Compatibility
         tag(Tags.Items.DRINKS_MILK).remove(getKey(Items.MILK_BUCKET));
@@ -786,46 +987,9 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.FOODS_RAW_MEAT_BACON).replace().add(getKey(ModItems.BACON.get())); //compatibility
         tag(CoreTags.Items.FOODS_RAW_MEAT_MUTTON).replace().addTag(CoreTags.Items.FOODS_RAW_MUTTON); //compatibility
         tag(CoreTags.Items.FOODS_RAW_MEAT_PORK).replace().addTag(CoreTags.Items.FOODS_RAW_PORK); //compatibility
+        tag(CoreTags.Items.RAW_BEEF_COMPATIBILITY).replace().addTag(CoreTags.Items.FOODS_RAW_BEEF); //compatibility
 
-        tag(CoreTags.Items.FOODS_FILLET_FISH).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_COD).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SALMON).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_BLUEGILL).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CRAPPIE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_LAKE_TROUT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_LARGEMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SMALLMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TROPICAL_FISH).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SHELLFISH).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_ARCTIC_CHAR).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_BURBOT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_MUKSUN).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_NORTHERN_PIKE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_RED_PIRANHA).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SPOTTED_GUDGEON).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_PACU).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TILAPIA).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_PEACOCK_BASS).key())
-                .add(TFCItems.FOOD.get(Food.COD).key())
-                .add(TFCItems.FOOD.get(Food.SALMON).key())
-                .add(TFCItems.FOOD.get(Food.BLUEGILL).key())
-                .add(TFCItems.FOOD.get(Food.CRAPPIE).key())
-                .add(TFCItems.FOOD.get(Food.LAKE_TROUT).key())
-                .add(TFCItems.FOOD.get(Food.LARGEMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.SMALLMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.TROPICAL_FISH).key())
-                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
-                .add(TFCItems.FOOD.get(Food.SHELLFISH).key())
-                .add(TFCItems.FOOD.get(Food.ARCTIC_CHAR).key())
-                .add(TFCItems.FOOD.get(Food.BURBOT).key())
-                .add(TFCItems.FOOD.get(Food.MUKSUN).key())
-                .add(TFCItems.FOOD.get(Food.NORTHERN_PIKE).key())
-                .add(TFCItems.FOOD.get(Food.RED_PIRANHA).key())
-                .add(TFCItems.FOOD.get(Food.SPOTTED_GUDGEON).key())
-                .add(TFCItems.FOOD.get(Food.PACU).key())
-                .add(TFCItems.FOOD.get(Food.TILAPIA).key())
-                .add(TFCItems.FOOD.get(Food.PEACOCK_BASS).key());
+        tag(CoreTags.Items.FOODS_FILLET_FISH).replace().addTag(CoreTags.Items.FOODS_FISH);
 
         tag(CoreTags.Items.FOODS_BEETROOT).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT); //compatibility
         tag(CoreTags.Items.FOODS_CARROT).replace().addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT); //compatibility
@@ -842,153 +1006,265 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.FOODS_DOUGH_WHEAT).remove(getKey(ModItems.WHEAT_DOUGH.get())); //compatibility
 
         tag(CoreTags.Items.FOODS_YELLOW_BELL_PEPPER).replace()
-                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key())
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_YELLOW.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW.asItem()));
+            .add(getFood(Food.YELLOW_BELL_PEPPER))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_YELLOW.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW.asItem()));
         tag(CoreTags.Items.FOODS_RED_BELL_PEPPER).replace()
-                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_RED.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_RED.asItem()));
+            .add(getFood(Food.RED_BELL_PEPPER))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_RED.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_RED.asItem()));
         tag(CoreTags.Items.FOODS_GREEN_BELL_PEPPER).replace()
-                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_GREEN.asItem()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN.asItem()));
+            .add(getFood(Food.GREEN_BELL_PEPPER))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_GREEN.asItem()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN.asItem()));
+
+        tag(ModTags.Items.KNIVES).replace().addTag(TFCTags.Items.TOOLS_KNIFE);
+
+        tag(com.phantomwing.rusticdelight.tags.ModTags.Items.SPRING_ROLL_INGREDIENTS).replace()
+            .addTag(CoreTags.Items.FOODS_RAW_FISH)
+            .addTag(CoreTags.Items.FOODS_RAW_PORK)
+            .addTag(CoreTags.Items.FOODS_RAW_CHICKEN)
+            .addTag(CoreTags.Items.FOODS_RAW_BEEF)
+            .addTag(CoreTags.Items.FOODS_RAW_MUTTON)
+            .addTag(Tags.Items.EGGS)
+            .addTag(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER);
+
+        tag(com.phantomwing.rusticdelight.tags.ModTags.Items.STUFFED_BELL_PEPPER_INGREDIENTS).replace()
+            .addTag(CoreTags.Items.FOODS_RAW_FISH)
+            .addTag(CoreTags.Items.FOODS_RAW_PORK)
+            .addTag(CoreTags.Items.FOODS_RAW_CHICKEN)
+            .addTag(CoreTags.Items.FOODS_RAW_BEEF)
+            .addTag(CoreTags.Items.FOODS_RAW_MUTTON)
+            .addTag(Tags.Items.EGGS)
+            .addTag(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_CABBAGE)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION);
+
+        tag(com.phantomwing.rusticdelight.tags.ModTags.Items.SYRUP_INGREDIENTS).replace()
+            .add(getFood(Food.RED_APPLE))
+            .add(getFood(Food.GREEN_APPLE))
+            .add(getFood(Food.BEET));
+
+        tag(com.phantomwing.rusticdelight.tags.ModTags.Items.COOKING_OIL_INGREDIENTS).replace()
+            .add(TFCItems.CROP_SEEDS.get(Crop.SOYBEAN).key())
+            .add(TFCItems.CROP_SEEDS.get(Crop.SQUASH).key())
+            .add(TFCItems.CROP_SEEDS.get(Crop.PUMPKIN).key())
+            .add(TFCItems.CROP_SEEDS.get(Crop.PEANUT).key())
+            .add(TFCItems.CROP_SEEDS.get(Crop.CANOLA).key());
+
+        tag(SDTags.ItemTags.CHOCOLATE_FOR_CHEESECAKE).replace()
+            .add(getFood(FLFood.WHITE_CHOCOLATE))
+            .add(getFood(FLFood.MILK_CHOCOLATE))
+            .add(getFood(FLFood.DARK_CHOCOLATE))
+            .add(AllItems.BAR_OF_CHOCOLATE.getKey());
+
+        tag(SDTags.ItemTags.FRUIT_FOR_CHEESECAKE)
+            .remove(getFood(Food.CHERRY));
+
+        tag(CoreTags.Items.SPECTRUM_COMMON_MEATS).replace()
+            .addTag(CoreTags.Items.FOODS_COOKED_BEEF)
+            .addTag(CoreTags.Items.FOODS_COOKED_MUTTON)
+            .addTag(CoreTags.Items.FOODS_COOKED_PORK);
+
+        tag(CoreTags.Items.SPECTRUM_WATER_MEATS).replace()
+            .addTag(CoreTags.Items.FOODS_FISH);
+
+        tag(CoreTags.Items.SPECTRUM_LEAN_MEATS).replace()
+            .addTag(CoreTags.Items.FOODS_COOKED_RABBIT)
+            .addTag(CoreTags.Items.FOODS_COOKED_FOWL);
+        //region Caupona
+
+        //region General
+        tag(CPTags.Items.CEREALS).replace().addTag(CoreTags.Items.FOODS_FLOUR);
+
+        tag(CoreTags.Items.CAUPONA_GARUM_FISH).replace()
+            .add(getFood(Food.BLUEGILL))
+            .add(getFood(Food.CRAPPIE))
+            .add(getFood(Food.LAKE_TROUT))
+            .add(getFood(Food.LARGEMOUTH_BASS))
+            .add(getFood(Food.RAINBOW_TROUT))
+            .add(getFood(Food.SALMON))
+            .add(getFood(Food.SMALLMOUTH_BASS))
+            .add(getFood(Food.PACU))
+            .add(getFood(Food.ARCTIC_CHAR))
+            .add(getFood(Food.RED_PIRANHA))
+            .add(getFood(Food.COD));
+
+        tag(CoreTags.Items.CAUPONA_VINEGAR_FRUITS).replace()
+            .add(getFood(FLFruit.FIG))
+            .add(getFood(FLFruit.PINEAPPLE))
+            .add(getFood(Food.BANANA))
+            .add(getFood(Food.RED_APPLE))
+            .add(getFood(Food.GREEN_APPLE))
+            .add(getFood(Food.ORANGE))
+            .add(getFood(Food.LEMON))
+            .add(getFood(Food.PEACH))
+            .add(getFood(Food.PLUM))
+            .add(getFood(Food.MELON_SLICE));
+
+        tag(CoreTags.Items.CAUPONA_VINEGAR_FRUITS_SMALL).replace()
+            .add(getFood(Food.CHERRY))
+            .add(getFood(Food.OLIVE));
+        //endregion
+
+        //region Seafood
+        tag(CPTags.Items.FISH).replace().addTag(CoreTags.Items.FOODS_FISH);
+
+        tag(CPTags.Items.CRUSTACEANS).replace()
+            .add(getFood(Food.SHELLFISH))
+            .add(getFood(Food.COOKED_SHELLFISH))
+            .add(getFood(Food.FROG_LEGS))
+            .add(getFood(Food.COOKED_FROG_LEGS))
+            .add(getFood(Food.CALAMARI))
+            .add(getFood(Food.COOKED_CALAMARI))
+            .add(getKey(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.MUSSEL).get()))
+            .add(getKey(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.MOLLUSK).get()));
+        //endregion
+
+        //meat
+        tag(CPTags.Items.MEAT).replace().addTag(CoreTags.Items.FOODS_RED_MEAT);
+        tag(CPTags.Items.POULTRY).replace().addTag(CoreTags.Items.FOODS_FOWL);
+
+        //cereal
+        tag(CPTags.Items.BAKED).replace().addTag(CoreTags.Items.FOODS_BREAD);
+
+        //endregion
+
         //endregion
 
         //region Vegetables
-        tag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT).replace().add(TFCItems.FOOD.get(Food.BEET).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT).replace().add(getFood(Food.BEET));
         tag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER).replace()
-                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key());
+            .add(getFood(Food.GREEN_BELL_PEPPER))
+            .add(getFood(Food.RED_BELL_PEPPER))
+            .add(getFood(Food.YELLOW_BELL_PEPPER));
         tag(CoreTags.Items.FOODS_VEGETABLE_CABBAGE).replace().addTag(CoreTags.Items.CROPS_CABBAGE);
-        tag(CoreTags.Items.FOODS_VEGETABLE_CARROT).replace().add(TFCItems.FOOD.get(Food.CARROT).key());
-        tag(CoreTags.Items.FOODS_VEGETABLE_TOMATO).replace().add(TFCItems.FOOD.get(Food.TOMATO).key());
-        tag(CoreTags.Items.FOODS_VEGETABLE_ONION).replace().add(TFCItems.FOOD.get(Food.ONION).key());
+        tag(CoreTags.Items.FOODS_VEGETABLE_CARROT).replace().add(getFood(Food.CARROT));
+        tag(CoreTags.Items.FOODS_VEGETABLE_TOMATO).replace().add(getFood(Food.TOMATO));
+        tag(CoreTags.Items.FOODS_VEGETABLE_ONION).replace().add(getFood(Food.ONION));
         tag(CoreTags.Items.FOODS_VEGETABLE_POTATO).replace()
-                .add(TFCItems.FOOD.get(Food.POTATO).key())
-                .add(TFCItems.FOOD.get(Food.BAKED_POTATO).key());
+            .add(getFood(Food.POTATO))
+            .add(getFood(Food.BAKED_POTATO));
         tag(CoreTags.Items.FOODS_VEGETABLE_PUMPKIN).replace()
-                .add(TFCItems.FOOD.get(Food.PUMPKIN_CHUNKS).key())
-                .add(getKey(TFCBlocks.PUMPKIN.get()));
+            .add(getFood(Food.PUMPKIN_CHUNKS))
+            .add(getKey(TFCBlocks.PUMPKIN.get()));
 
-        tag(CoreTags.Items.FOODS_DRIED_KELP).replace().add(TFCItems.FOOD.get(Food.DRIED_KELP).key());
+        tag(CoreTags.Items.FOODS_DRIED_KELP).replace().add(getFood(Food.DRIED_KELP));
         tag(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS).replace().add(getKey(Items.BROWN_MUSHROOM));
         tag(CoreTags.Items.FOODS_FULL_VEGETABLES)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER)
-                .add(TFCItems.FOOD.get(Food.SOYBEAN).key())
-                .add(TFCItems.FOOD.get(Food.GREEN_BEAN).key())
-                .add(TFCItems.FOOD.get(Food.MAIZE).key());
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BELL_PEPPER)
+            .add(getFood(Food.SOYBEAN))
+            .add(getFood(Food.GREEN_BEAN))
+            .add(getFood(Food.MAIZE));
 
         tag(CoreTags.Items.FOODS_ROOT_VEGETABLES)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
-                .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
-                .add(TFCItems.FOOD.get(Food.CATTAIL_ROOT).key())
-                .add(TFCItems.FOOD.get(Food.TARO_ROOT).key());
-
-        tag(CoreTags.Items.FOODS_VEGETABLE)
-                .remove(getKey(ModItems.ONION.get()))
-                .remove(getKey(ModItems.TOMATO.get()))
-                .remove(getKey(ModItems.CABBAGE.get()))
-                .remove(getKey(ModItems.CABBAGE_LEAF.get()))
-                .remove(getKey(ModItems.PUMPKIN_SLICE.get()))
-                .remove(getKey(Items.POTATO))
-                .remove(getKey(Items.CARROT))
-                .remove(getKey(Items.BEETROOT))
-                .remove(getKey(Items.GOLDEN_CARROT))
-                .remove(SpectrumItems.ENCHANTED_GOLDEN_CARROT.getKey())
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.POTATO_SLICES.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_RED.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_GREEN.asItem()))
-                .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_YELLOW.asItem()));
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_POTATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_TOMATO)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_CARROT)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_ONION)
+            .addTag(CoreTags.Items.FOODS_VEGETABLE_BEETROOT)
+            .add(getFood(Food.CATTAIL_ROOT))
+            .add(getFood(Food.TARO_ROOT));
 
         tag(CoreTags.Items.FOODS_SEAWEED).replace()
-                .addTag(CoreTags.Items.FOODS_DRIED_KELP)
-                .add(getKey(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.SEAWEED).get()));
+            .addTag(CoreTags.Items.FOODS_DRIED_KELP)
+            .add(getKey(TFCBlocks.GROUNDCOVER.get(GroundcoverBlockType.SEAWEED).get()));
         //endregion
 
         //region Grain
         tag(CoreTags.Items.FOODS_BREAD).remove(getKey(Items.BREAD));
         tag(CoreTags.Items.FOODS_BUSHELS).replace()
-                .add(TFCItems.FOOD.get(Food.WHEAT).key())
-                .add(TFCItems.FOOD.get(Food.OAT).key())
-                .add(TFCItems.FOOD.get(Food.RYE).key())
-                .add(TFCItems.FOOD.get(Food.RICE).key())
-                .add(TFCItems.FOOD.get(Food.BARLEY).key())
-                .add(TFCItems.FOOD.get(Food.MAIZE).key())
-                .add(getKey(SpectrumBlocks.AMARANTH_BUSHEL.get()));
+            .add(getFood(Food.WHEAT))
+            .add(getFood(Food.OAT))
+            .add(getFood(Food.RYE))
+            .add(getFood(Food.RICE))
+            .add(getFood(Food.BARLEY))
+            .add(getFood(Food.MAIZE))
+            .add(getKey(SpectrumBlocks.AMARANTH_BUSHEL.get()));
         tag(CoreTags.Items.FOODS_COOKIES)
-                .remove(getKey(Items.COOKIE))
-                .add(SpectrumItems.MYCEYLON_COOKIE.getKey());
+            .remove(getKey(Items.COOKIE))
+            .add(SpectrumItems.MYCEYLON_COOKIE.getKey());
         tag(CoreTags.Items.FOODS_COOKIE_DOUGH)
-                .add(CoreItems.FOODS.get(CoreFoods.General.COFFEE_COOKIE_DOUGH).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.CHERRY_BLOSSOM_COOKIE_DOUGH).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.HONEY_COOKIE_DOUGH).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.SWEET_BERRY_COOKIE_DOUGH).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.MYCEYLON_COOKIE_DOUGH).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.SYRUP_COOKIE_DOUGH).getKey());
+            .add(getFood(CoreFoods.General.COFFEE_COOKIE_DOUGH))
+            .add(getFood(CoreFoods.General.CHERRY_BLOSSOM_COOKIE_DOUGH))
+            .add(getFood(CoreFoods.General.HONEY_COOKIE_DOUGH))
+            .add(getFood(CoreFoods.General.SWEET_BERRY_COOKIE_DOUGH))
+            .add(getFood(CoreFoods.General.MYCEYLON_COOKIE_DOUGH))
+            .add(getFood(CoreFoods.General.SYRUP_COOKIE_DOUGH));
         tag(CoreTags.Items.FOODS_CAKE_BASE)
-                .add(CoreItems.FOODS.get(CoreFoods.General.CAKE_BASE).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.CHOCOLATE_CAKE_BASE).getKey())
-                .add(CoreItems.FOODS.get(CoreFoods.General.HONEY_CAKE_BASE).getKey());
+            .add(getFood(CoreFoods.General.CAKE_BASE))
+            .add(getFood(CoreFoods.General.CHOCOLATE_CAKE_BASE))
+            .add(getFood(CoreFoods.General.HONEY_CAKE_BASE));
         tag(CoreTags.Items.FOODS_DOUGH)
-                .remove(AllItems.DOUGH.getKey())
-                .remove(getKey(ModItems.WHEAT_DOUGH.get()));
+            .remove(AllItems.DOUGH.getKey())
+            .remove(getKey(ModItems.WHEAT_DOUGH.get()));
         tag(CoreTags.Items.FOODS_FLOUR)
-                .add(CoreItems.FOODS.get(CoreFoods.General.AMARANTH_FLOUR).getKey())
-                .remove(AllItems.WHEAT_FLOUR.getKey()); //TODO: port amaranth flour to mod
+            .add(getFood(CoreFoods.General.AMARANTH_FLOUR))
+            .remove(AllItems.WHEAT_FLOUR.getKey());
         tag(CoreTags.Items.FOODS_RICE)
-                .add(TFCItems.FOOD.get(Food.RICE_GRAIN).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_RICE).key())
-                .add(TFCItems.FOOD.get(Food.RICE_FLOUR).key());
+            .add(getFood(Food.RICE_GRAIN))
+            .add(getFood(Food.COOKED_RICE))
+            .add(getFood(Food.RICE_FLOUR));
         tag(CoreTags.Items.FOODS_GRAIN).remove(getKey(ModItems.RICE.get()));
-        tag(CoreTags.Items.FOODS_MAIZE).add(TFCItems.FOOD.get(Food.MAIZE).key());
+        tag(CoreTags.Items.FOODS_MAIZE).add(getFood(Food.MAIZE));
+
+        tag(CoreTags.Items.FOODS_PANCAKES).replace()
+            .add(com.phantomwing.rusticdelight.item.ModItems.PANCAKES.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_PANCAKES.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.VEGETABLE_PANCAKES.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHOCOLATE_PANCAKES.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.PUMPKIN_PANCAKES.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.HONEY_PANCAKES.getKey());
         //endregion
 
         //region Fruits
-        tag(CoreTags.Items.FOODS_FRUIT_CHERRY).replace().add(TFCItems.FOOD.get(Food.CHERRY).key()); //compatibility
+        tag(CATagRegister.Items.PLANT_FOODS).addTag(CoreTags.Items.FOODS_FRUIT_BERRIES); //compatibility
+
+        tag(CoreTags.Items.FOODS_FRUIT_CHERRY).replace().add(getFood(Food.CHERRY)); //compatibility
         tag(CoreTags.Items.FOODS_FRUIT_BERRIES_RED).remove(getKey(Items.SWEET_BERRIES)); //compatibility
         tag(CoreTags.Items.FOODS_FRUIT_BERRIES_GLOW).remove(getKey(Items.GLOW_BERRIES)); //compatibility
         tag(CoreTags.Items.FOODS_FRUIT_APPLES).replace()
-                .add(TFCItems.FOOD.get(Food.RED_APPLE).key())
-                .add(TFCItems.FOOD.get(Food.GREEN_APPLE).key());
+            .add(getFood(Food.RED_APPLE))
+            .add(getFood(Food.GREEN_APPLE));
         tag(CoreTags.Items.FOODS_FRUIT_BERRIES).replace()
-                .add(TFCItems.FOOD.get(Food.BLACKBERRY).key())
-                .add(TFCItems.FOOD.get(Food.BLUEBERRY).key())
-                .add(TFCItems.FOOD.get(Food.BUNCHBERRY).key())
-                .add(TFCItems.FOOD.get(Food.ELDERBERRY).key())
-                .add(TFCItems.FOOD.get(Food.CLOUDBERRY).key())
-                .add(TFCItems.FOOD.get(Food.CRANBERRY).key())
-                .add(TFCItems.FOOD.get(Food.RASPBERRY).key())
-                .add(TFCItems.FOOD.get(Food.GOOSEBERRY).key())
-                .add(TFCItems.FOOD.get(Food.STRAWBERRY).key())
-                .add(TFCItems.FOOD.get(Food.SNOWBERRY).key())
-                .add(TFCItems.FOOD.get(Food.WINTERGREEN_BERRY).key())
-                .add(FLItems.NIGHTSHADE_BERRY.key())
-                .add(CauponaData.References.Items.WOLFBERRIES.key())
-                .add(SpectrumItems.SAWBLADE_HOLLY_BERRY.getKey());
+            .add(getFood(Food.BLACKBERRY))
+            .add(getFood(Food.BLUEBERRY))
+            .add(getFood(Food.BUNCHBERRY))
+            .add(getFood(Food.ELDERBERRY))
+            .add(getFood(Food.CLOUDBERRY))
+            .add(getFood(Food.CRANBERRY))
+            .add(getFood(Food.RASPBERRY))
+            .add(getFood(Food.GOOSEBERRY))
+            .add(getFood(Food.STRAWBERRY))
+            .add(getFood(Food.SNOWBERRY))
+            .add(getFood(Food.WINTERGREEN_BERRY))
+            .add(FLItems.NIGHTSHADE_BERRY.key())
+            .add(CauponaData.References.Items.WOLFBERRIES.key())
+            .add(SpectrumItems.SAWBLADE_HOLLY_BERRY.getKey());
         tag(CoreTags.Items.FOODS_FRUIT)
-                .remove(getKey(Items.MELON_SLICE))
-                .remove(getKey(Items.APPLE))
-                .remove(getKey(Items.GOLDEN_APPLE))
-                .remove(getKey(Items.ENCHANTED_GOLDEN_APPLE))
-                .remove(getKey(Items.SWEET_BERRIES))
-                .remove(getKey(Items.GLOW_BERRIES))
-                .remove(AllItems.HONEYED_APPLE.getKey());
+            .remove(getKey(Items.MELON_SLICE))
+            .remove(getKey(Items.APPLE))
+            .remove(getKey(Items.GOLDEN_APPLE))
+            .remove(getKey(Items.ENCHANTED_GOLDEN_APPLE))
+            .remove(getKey(Items.SWEET_BERRIES))
+            .remove(getKey(Items.GLOW_BERRIES))
+            .remove(AllItems.HONEYED_APPLE.getKey());
         //endregion
 
         //region Combined Meats
@@ -1010,240 +1286,389 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(CoreTags.Items.FOODS_COOKED_MEAT).replace()
                 .addTag(CoreTags.Items.FOODS_COOKED_RED_MEAT)
                 .addTag(CoreTags.Items.FOODS_COOKED_FOWL);
+
         tag(CoreTags.Items.FOODS_COOKED_RABBIT).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_RABBIT).key());
+                .add(getFood(Food.COOKED_RABBIT));
+
         tag(CoreTags.Items.FOODS_COOKED_RED_MEAT).replace()
                 .addTag(CoreTags.Items.FOODS_COOKED_MUTTON)
                 .addTag(CoreTags.Items.FOODS_COOKED_PORK)
                 .addTag(CoreTags.Items.FOODS_COOKED_BEEF)
-                .add(TFCItems.FOOD.get(Food.COOKED_HORSE_MEAT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_BEAR).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_VENISON).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_WOLF).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_HYENA).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CHEVON).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_GRAN_FELINE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TURTLE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_ARMADILLO).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CAMELIDAE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_BISON).key());
+                .add(getFood(Food.COOKED_HORSE_MEAT))
+                .add(getFood(Food.COOKED_BEAR))
+                .add(getFood(Food.COOKED_VENISON))
+                .add(getFood(Food.COOKED_WOLF))
+                .add(getFood(Food.COOKED_HYENA))
+                .add(getFood(Food.COOKED_CHEVON))
+                .add(getFood(Food.COOKED_GRAN_FELINE))
+                .add(getFood(Food.COOKED_TURTLE))
+                .add(getFood(Food.COOKED_ARMADILLO))
+                .add(getFood(Food.COOKED_CAMELIDAE))
+                .add(getFood(Food.COOKED_BISON));
+
         tag(CoreTags.Items.FOODS_COOKED_BEEF).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_BEEF).key())
+                .add(getFood(Food.COOKED_BEEF))
                 .add(getKey(ModItems.BEEF_PATTY.get()));
+
         tag(CoreTags.Items.FOODS_COOKED_PORK).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_PORK).key())
-                .add(FLItems.FOODS.get(FLFood.COOKED_BACON).key())
+                .add(getFood(Food.COOKED_PORK))
+                .add(getFood(FLFood.COOKED_BACON))
                 .add(getKey(ModItems.COOKED_BACON.get()));
+
         tag(CoreTags.Items.FOODS_COOKED_MUTTON).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_MUTTON).key())
+                .add(getFood(Food.COOKED_MUTTON))
                 .add(getKey(ModItems.COOKED_MUTTON_CHOPS.get()));
+
         tag(CoreTags.Items.FOODS_COOKED_FOWL).replace()
                 .addTag(CoreTags.Items.FOODS_COOKED_CHICKEN)
-                .add(TFCItems.FOOD.get(Food.COOKED_PHEASANT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TURKEY).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_DUCK).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_GROUSE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_PEAFOWL).key());
+                .add(getFood(Food.COOKED_PHEASANT))
+                .add(getFood(Food.COOKED_TURKEY))
+                .add(getFood(Food.COOKED_DUCK))
+                .add(getFood(Food.COOKED_GROUSE))
+                .add(getFood(Food.COOKED_PEAFOWL));
+
         tag(CoreTags.Items.FOODS_COOKED_CHICKEN).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_CHICKEN).key())
+                .add(getFood(Food.COOKED_CHICKEN))
                 .add(getKey(ModItems.COOKED_CHICKEN_CUTS.get()));
+
         tag(CoreTags.Items.FOODS_COOKED_FISH).replace()
                 .addTag(CoreTags.Items.FOODS_COOKED_COD)
                 .addTag(CoreTags.Items.FOODS_COOKED_SALMON)
-                .add(TFCItems.FOOD.get(Food.COOKED_BLUEGILL).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CRAPPIE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_LAKE_TROUT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_LARGEMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SMALLMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TROPICAL_FISH).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SHELLFISH).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_ARCTIC_CHAR).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_BURBOT).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_MUKSUN).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_NORTHERN_PIKE).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_RED_PIRANHA).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_SPOTTED_GUDGEON).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_PACU).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_TILAPIA).key())
-                .add(TFCItems.FOOD.get(Food.COOKED_PEACOCK_BASS).key())
+                .add(getFood(Food.COOKED_BLUEGILL))
+                .add(getFood(Food.COOKED_CRAPPIE))
+                .add(getFood(Food.COOKED_LAKE_TROUT))
+                .add(getFood(Food.COOKED_LARGEMOUTH_BASS))
+                .add(getFood(Food.COOKED_SMALLMOUTH_BASS))
+                .add(getFood(Food.COOKED_TROPICAL_FISH))
+                .add(getFood(Food.COOKED_CALAMARI))
+                .add(getFood(Food.COOKED_SHELLFISH))
+                .add(getFood(Food.COOKED_ARCTIC_CHAR))
+                .add(getFood(Food.COOKED_BURBOT))
+                .add(getFood(Food.COOKED_MUKSUN))
+                .add(getFood(Food.COOKED_NORTHERN_PIKE))
+                .add(getFood(Food.COOKED_RED_PIRANHA))
+                .add(getFood(Food.COOKED_SPOTTED_GUDGEON))
+                .add(getFood(Food.COOKED_PACU))
+                .add(getFood(Food.COOKED_TILAPIA))
+                .add(getFood(Food.COOKED_PEACOCK_BASS))
                 .add(getKey(ModItems.COOKED_COD_SLICE.get()))
                 .add(getKey(ModItems.COOKED_SALMON_SLICE.get()))
                 .add(getKey(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI.get()))
                 .add(getKey(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI_SLICE.get()));
+
         tag(CoreTags.Items.FOODS_COOKED_COD).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_COD).key());
+                .add(getFood(Food.COOKED_COD));
+
         tag(CoreTags.Items.FOODS_COOKED_SALMON).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_SALMON).key());
+                .add(getFood(Food.COOKED_SALMON));
+
         tag(CoreTags.Items.FOODS_COOKED_SQUID).replace()
-                .add(TFCItems.FOOD.get(Food.COOKED_CALAMARI).key())
+                .add(getFood(Food.COOKED_CALAMARI))
                 .add(com.phantomwing.rusticdelight.item.ModItems.COOKED_CALAMARI_SLICE.getKey());
         //endregion
 
         //region Raw Meats
         tag(CoreTags.Items.FOODS_RAW_MEAT)
-                .addTag(CoreTags.Items.FOODS_RAW_RED_MEAT)
-                .addTag(CoreTags.Items.FOODS_RAW_FOWL)
-                .remove(getKey(Items.BEEF))
-                .remove(getKey(Items.CHICKEN))
-                .remove(getKey(Items.MUTTON))
-                .remove(getKey(Items.PORKCHOP))
-                .remove(getKey(Items.RABBIT));
+            .addTag(CoreTags.Items.FOODS_RAW_RED_MEAT)
+            .addTag(CoreTags.Items.FOODS_RAW_FOWL)
+            .remove(getKey(Items.BEEF))
+            .remove(getKey(Items.CHICKEN))
+            .remove(getKey(Items.MUTTON))
+            .remove(getKey(Items.PORKCHOP))
+            .remove(getKey(Items.RABBIT));
+
         tag(CoreTags.Items.FOODS_RAW_RABBIT).replace()
-                .add(TFCItems.FOOD.get(Food.RABBIT).key());
+            .add(getFood(Food.RABBIT));
+
         tag(CoreTags.Items.FOODS_RAW_RED_MEAT).replace()
-                .addTag(CoreTags.Items.FOODS_RAW_MUTTON)
-                .addTag(CoreTags.Items.FOODS_RAW_PORK)
-                .addTag(CoreTags.Items.FOODS_RAW_BEEF)
-                .add(TFCItems.FOOD.get(Food.HORSE_MEAT).key())
-                .add(TFCItems.FOOD.get(Food.BEAR).key())
-                .add(TFCItems.FOOD.get(Food.VENISON).key())
-                .add(TFCItems.FOOD.get(Food.WOLF).key())
-                .add(TFCItems.FOOD.get(Food.HYENA).key())
-                .add(TFCItems.FOOD.get(Food.CHEVON).key())
-                .add(TFCItems.FOOD.get(Food.GRAN_FELINE).key())
-                .add(TFCItems.FOOD.get(Food.TURTLE).key())
-                .add(TFCItems.FOOD.get(Food.ARMADILLO).key())
-                .add(TFCItems.FOOD.get(Food.CAMELIDAE).key())
-                .add(TFCItems.FOOD.get(Food.BISON).key());
+            .addTag(CoreTags.Items.FOODS_RAW_MUTTON)
+            .addTag(CoreTags.Items.FOODS_RAW_PORK)
+            .addTag(CoreTags.Items.FOODS_RAW_BEEF)
+            .add(getFood(Food.HORSE_MEAT))
+            .add(getFood(Food.BEAR))
+            .add(getFood(Food.VENISON))
+            .add(getFood(Food.WOLF))
+            .add(getFood(Food.HYENA))
+            .add(getFood(Food.CHEVON))
+            .add(getFood(Food.GRAN_FELINE))
+            .add(getFood(Food.TURTLE))
+            .add(getFood(Food.ARMADILLO))
+            .add(getFood(Food.CAMELIDAE))
+            .add(getFood(Food.BISON));
+
         tag(CoreTags.Items.FOODS_RAW_BEEF).replace()
-                .add(TFCItems.FOOD.get(Food.BEEF).key())
-                .add(getKey(ModItems.MINCED_BEEF.get()));
+            .add(getFood(Food.BEEF))
+            .add(getKey(ModItems.MINCED_BEEF.get()));
+
         tag(CoreTags.Items.FOODS_RAW_PORK).replace()
-                .add(TFCItems.FOOD.get(Food.PORK).key())
-                .add(FLItems.FOODS.get(FLFood.BACON).key())
-                .add(getKey(ModItems.BACON.get()));
+            .add(getFood(Food.PORK))
+            .add(getFood(FLFood.BACON))
+            .add(getKey(ModItems.BACON.get()));
+
         tag(CoreTags.Items.FOODS_RAW_MUTTON).replace()
-                .add(TFCItems.FOOD.get(Food.MUTTON).key())
-                .add(getKey(ModItems.MUTTON_CHOPS.get()));
+            .add(getFood(Food.MUTTON))
+            .add(getKey(ModItems.MUTTON_CHOPS.get()));
+
         tag(CoreTags.Items.FOODS_RAW_FOWL).replace()
-                .addTag(CoreTags.Items.FOODS_CHICKEN)
-                .add(TFCItems.FOOD.get(Food.PHEASANT).key())
-                .add(TFCItems.FOOD.get(Food.TURKEY).key())
-                .add(TFCItems.FOOD.get(Food.DUCK).key())
-                .add(TFCItems.FOOD.get(Food.GROUSE).key())
-                .add(TFCItems.FOOD.get(Food.PEAFOWL).key());
+            .addTag(CoreTags.Items.FOODS_CHICKEN)
+            .add(getFood(Food.PHEASANT))
+            .add(getFood(Food.TURKEY))
+            .add(getFood(Food.DUCK))
+            .add(getFood(Food.GROUSE))
+            .add(getFood(Food.PEAFOWL));
+
         tag(CoreTags.Items.FOODS_RAW_CHICKEN).replace()
-                .add(TFCItems.FOOD.get(Food.CHICKEN).key())
-                .add(getKey(ModItems.CHICKEN_CUTS.get()));
+            .add(getFood(Food.CHICKEN))
+            .add(getKey(ModItems.CHICKEN_CUTS.get()));
+
         tag(CoreTags.Items.FOODS_RAW_FISH).replace()
-                .addTag(CoreTags.Items.FOODS_COD)
-                .addTag(CoreTags.Items.FOODS_SALMON)
-                .add(TFCItems.FOOD.get(Food.BLUEGILL).key())
-                .add(TFCItems.FOOD.get(Food.CRAPPIE).key())
-                .add(TFCItems.FOOD.get(Food.LAKE_TROUT).key())
-                .add(TFCItems.FOOD.get(Food.LARGEMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.SMALLMOUTH_BASS).key())
-                .add(TFCItems.FOOD.get(Food.TROPICAL_FISH).key())
-                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
-                .add(TFCItems.FOOD.get(Food.SHELLFISH).key())
-                .add(TFCItems.FOOD.get(Food.ARCTIC_CHAR).key())
-                .add(TFCItems.FOOD.get(Food.BURBOT).key())
-                .add(TFCItems.FOOD.get(Food.MUKSUN).key())
-                .add(TFCItems.FOOD.get(Food.NORTHERN_PIKE).key())
-                .add(TFCItems.FOOD.get(Food.RED_PIRANHA).key())
-                .add(TFCItems.FOOD.get(Food.SPOTTED_GUDGEON).key())
-                .add(TFCItems.FOOD.get(Food.PACU).key())
-                .add(TFCItems.FOOD.get(Food.TILAPIA).key())
-                .add(TFCItems.FOOD.get(Food.PEACOCK_BASS).key())
-                .add(getKey(ModItems.COD_SLICE.get()))
-                .add(getKey(ModItems.SALMON_SLICE.get()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI.get()))
-                .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.get()))
-                .add(SpectrumItems.KOI.getKey())
-                .add(SpectrumItems.CRAWFISH.getKey());
+            .addTag(CoreTags.Items.FOODS_COD)
+            .addTag(CoreTags.Items.FOODS_SALMON)
+            .add(getFood(Food.BLUEGILL))
+            .add(getFood(Food.CRAPPIE))
+            .add(getFood(Food.LAKE_TROUT))
+            .add(getFood(Food.LARGEMOUTH_BASS))
+            .add(getFood(Food.SMALLMOUTH_BASS))
+            .add(getFood(Food.TROPICAL_FISH))
+            .add(getFood(Food.CALAMARI))
+            .add(getFood(Food.SHELLFISH))
+            .add(getFood(Food.ARCTIC_CHAR))
+            .add(getFood(Food.BURBOT))
+            .add(getFood(Food.MUKSUN))
+            .add(getFood(Food.NORTHERN_PIKE))
+            .add(getFood(Food.RED_PIRANHA))
+            .add(getFood(Food.SPOTTED_GUDGEON))
+            .add(getFood(Food.PACU))
+            .add(getFood(Food.TILAPIA))
+            .add(getFood(Food.PEACOCK_BASS))
+            .add(getKey(ModItems.COD_SLICE.get()))
+            .add(getKey(ModItems.SALMON_SLICE.get()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI.get()))
+            .add(getKey(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.get()))
+            .add(SpectrumItems.KOI.getKey())
+            .add(SpectrumItems.CRAWFISH.getKey());
+
         tag(CoreTags.Items.FOODS_RAW_COD).replace()
-                .add(TFCItems.FOOD.get(Food.COD).key());
+            .add(getFood(Food.COD));
+
         tag(CoreTags.Items.FOODS_RAW_SALMON).replace()
-                .add(TFCItems.FOOD.get(Food.SALMON).key());
+            .add(getFood(Food.SALMON));
+
         tag(CoreTags.Items.FOODS_RAW_SQUID).replace()
-                .add(TFCItems.FOOD.get(Food.CALAMARI).key())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.getKey());
+            .add(getFood(Food.CALAMARI))
+            .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_SLICE.getKey());
         //endregion
 
+        //region Internal
         tag(CoreTags.Items.HEATABLE_FOODS)
-                .add(SpectrumItems.LIZARD_MEAT.getKey())
-                .add(TFCItems.FOOD.get(Food.MAIZE).key())
-                .add(TFCItems.FOOD.get(Food.RED_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.GREEN_BELL_PEPPER).key())
-                .add(TFCItems.FOOD.get(Food.YELLOW_BELL_PEPPER).key())
-                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.getKey())
-                .addTag(CoreTags.Items.FOODS_COOKIE_DOUGH)
-                .addTag(CoreTags.Items.FOODS_CAKE_BASE);
+            .add(CoreSimpleItems.HALLOUMI.getKey())
+            .add(SpectrumItems.LIZARD_MEAT.getKey())
+            .add(getFood(Food.MAIZE))
+            .add(getFood(Food.RED_BELL_PEPPER))
+            .add(getFood(Food.GREEN_BELL_PEPPER))
+            .add(getFood(Food.YELLOW_BELL_PEPPER))
+            .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BEANS.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.getKey())
+            .addTag(CoreTags.Items.FOODS_COOKIE_DOUGH)
+            .addTag(CoreTags.Items.FOODS_CAKE_BASE);
+
         for (CoreFoods.Spectrum foodType : CoreFoods.Spectrum.values())
         {
-            tag(CoreTags.Items.HEATABLE_FOODS).add(CoreItems.SPECTRUM_FOODS.get(foodType).getKey());
+            tag(CoreTags.Items.HEATABLE_FOODS).add(getFood(foodType));
         }
 
         tag(CoreTags.Items.BASIC_FOODS)
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SCONE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_LUCKY_ROLL).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_HONEY_PASTRY).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_JARAMEL_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_ASHEN_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_WEEPING_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_WHISPY_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_PUFF_TART).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_JARAMEL_TRIFLE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TRIFLE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MONSTER_TRIFLE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_DEMON_TRIFLE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MYCEYLON_APPLE_PIE).getKey())
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_MYCEYLON_PUMPKIN_PIE).getKey())
-                //dynamic foods
-                .add(CoreItems.SPECTRUM_FOODS.get(CoreFoods.Spectrum.RAW_TRIPLE_MEAT_POT_PIE).getKey())
-                .add(SpectrumItems.BODACIOUS_BERRY_BAR.getKey())
-                .add(SpectrumItems.TRIPLE_MEAT_POT_PIE.getKey())
-                .add(SpectrumItems.TRIPLE_MEAT_POT_STEW.getKey())
-                .add(SpectrumItems.DRAGONBONE_BROTH.getKey())
-                .add(SpectrumItems.BAGNUN.getKey())
-                .add(SpectrumItems.BANYASH.getKey())
-                .add(SpectrumItems.BERLINER.getKey())
-                .add(SpectrumItems.CHAUVE_SOURIS_AU_VIN.getKey())
-                .add(SpectrumItems.CRAWFISH_COCKTAIL.getKey())
-                .add(SpectrumItems.FISHCAKE.getKey())
-                .add(SpectrumItems.HARE_ROAST.getKey())
-                .add(SpectrumItems.MEATLOAF.getKey())
-                .add(SpectrumItems.MEATLOAF_SANDWICH.getKey())
-                .add(SpectrumItems.MELLOW_SHALLOT_SOUP.getKey())
-                .add(SpectrumItems.PEACHES_FLAMBE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_ROLL.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_ROLL.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BRAISED_BEEF.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRUIT_BEIGNET.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_SANDWICH.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_GREEN.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_RED.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_YELLOW.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE_SLICE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.CHOCOLATE_COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.DARK_COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.HONEY_COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.MILK_COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_COFFEE.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_MUSHROOMS.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DUMPLINGS.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DOUGH.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CALAMARI.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CHICKEN.getKey())
-                .add(com.phantomwing.rusticdelight.item.ModItems.SPRING_ROLLS.getKey());
+            .add(getFood(CoreFoods.Spectrum.RAW_SCONE))
+            .add(getFood(CoreFoods.Spectrum.RAW_LUCKY_ROLL))
+            .add(getFood(CoreFoods.Spectrum.RAW_HONEY_PASTRY))
+            .add(getFood(CoreFoods.Spectrum.RAW_JARAMEL_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_ASHEN_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_WEEPING_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_WHISPY_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_PUFF_TART))
+            .add(getFood(CoreFoods.Spectrum.RAW_JARAMEL_TRIFLE))
+            .add(getFood(CoreFoods.Spectrum.RAW_SALTED_JARAMEL_TRIFLE))
+            .add(getFood(CoreFoods.Spectrum.RAW_MONSTER_TRIFLE))
+            .add(getFood(CoreFoods.Spectrum.RAW_DEMON_TRIFLE))
+            .add(getFood(CoreFoods.Spectrum.RAW_MYCEYLON_APPLE_PIE))
+            .add(getFood(CoreFoods.Spectrum.RAW_MYCEYLON_PUMPKIN_PIE))
+            //dynamic foods
+            .add(getFood(CoreFoods.Spectrum.RAW_TRIPLE_MEAT_POT_PIE))
+            .add(SpectrumItems.BODACIOUS_BERRY_BAR.getKey())
+            .add(SpectrumItems.TRIPLE_MEAT_POT_PIE.getKey())
+            .add(SpectrumItems.TRIPLE_MEAT_POT_STEW.getKey())
+            .add(SpectrumItems.DRAGONBONE_BROTH.getKey())
+            .add(SpectrumItems.BAGNUN.getKey())
+            .add(SpectrumItems.BANYASH.getKey())
+            .add(SpectrumItems.BERLINER.getKey())
+            .add(SpectrumItems.CHAUVE_SOURIS_AU_VIN.getKey())
+            .add(SpectrumItems.CRAWFISH_COCKTAIL.getKey())
+            .add(SpectrumItems.FISHCAKE.getKey())
+            .add(SpectrumItems.HARE_ROAST.getKey())
+            .add(SpectrumItems.MEATLOAF.getKey())
+            .add(SpectrumItems.MEATLOAF_SANDWICH.getKey())
+            .add(SpectrumItems.MELLOW_SHALLOT_SOUP.getKey())
+            .add(SpectrumItems.PEACHES_FLAMBE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CALAMARI_ROLL.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_ROLL.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE_BRAISED_BEEF.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRUIT_BEIGNET.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_SANDWICH.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_GREEN.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_RED.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.STUFFED_BELL_PEPPER_YELLOW.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_CHEESECAKE_SLICE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.CHOCOLATE_COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.DARK_COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.HONEY_COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.MILK_COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP_COFFEE.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_MUSHROOMS.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DUMPLINGS.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_DOUGH.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CALAMARI.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.FRIED_CHICKEN.getKey())
+            .add(com.phantomwing.rusticdelight.item.ModItems.SPRING_ROLLS.getKey());
+        //endregion
     }
 
     private void generateMisc()
     {
-        tag(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS).add(CoreItems.ORES.get(CoreOres.ANTHRACITE).getKey());
+        tag(CoreTags.Items.CLOTH)
+            .add(TFCItems.BURLAP_CLOTH.key())
+            .add(TFCItems.SILK_CLOTH.key())
+            .add(TFCItems.WOOL_CLOTH.key());
 
-        tag(Tags.Items.SANDS)
-                .remove(getKey(Blocks.SAND.asItem()))
-                .remove(getKey(Blocks.RED_SAND.asItem()));
+        tag(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS)
+            .add(CoreItems.ORES.get(CoreOres.ANTHRACITE).getKey());
+
+        tag(AllTags.AllItemTags.PULPIFIABLE.tag)
+            .addTag(ItemTags.SAPLINGS)
+            .addTag(TFCTags.Items.COMPOST_GREENS);
+
+        tag(CoreTags.Items.MAP_ATLAS_STICKY_CRAFTING_ITEMS).replace().add(TFCItems.GLUE.key());
+
+        tag(TFCTags.Items.PIT_KILN_LOGS).add(getKey(TFCBlocks.PEAT.get()));
+        tag(TFCTags.Items.BLAST_FURNACE_FUEL).add(SpectrumItems.PURE_COAL.getKey());
+        tag(TFCTags.Items.FLUXSTONE).add(getKey(Items.NAUTILUS_SHELL));
+        tag(TFCTags.Items.FORGE_FUEL)
+            .add(CoreItems.SIMPLE_ITEMS.get(CoreSimpleItems.DRY_OLIVE_POMACE).getKey())
+            .add(SpectrumItems.PURE_COAL.getKey());
+
+        tag(TFCTags.Items.SWEETENERS)
+            .add(com.phantomwing.rusticdelight.item.ModItems.SYRUP.getKey())
+            .add(SpectrumItems.JARAMEL.getKey());
+
+        tag(TFCTags.Items.COMPOST_GREENS_MEDIUM)
+            .add(getKey(MidoriModule.moss_paste))
+            .add(getKey(CauponaData.References.Items.WOLFBERRY_LEAVES.value()));
+
+        for (CoreRocks rockType : CoreRocks.values())
+        {
+            tag(TFCTags.Items.STONES_LOOSE_CATEGORY.get(rockType.category()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.LOOSE).get()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.MOSSY_LOOSE).get()));
+        }
+
+        tag(SpectrumItemTags.SHOOTING_STAR_HARDENER).replace()
+            .addTag(CoreTags.Items.GEMS);
+
+        for (Metal metalType : Metal.values())
+        {
+            if (metalType.allParts())
+            {
+                tag(ItemTags.BEACON_PAYMENT_ITEMS).replace()
+                    .add(TFCItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.INGOT).key());
+            }
+        }
+
+        tag(ItemTags.SOUL_FIRE_BASE_BLOCKS)
+            .add(getKey(Blocks.BLUE_ICE))
+            .add(getKey(SpectrumBlocks.FROSTBITE_CRYSTAL.get()));
+
+        tag(ItemTags.PARROT_FOOD)
+            .addTag(Tags.Items.SEEDS);
+
+        tag(ItemTags.FOX_FOOD)
+            .addTag(CoreTags.Items.FOODS_FRUIT_BERRIES);
+
+        tag(ItemTags.MEAT).replace()
+            .addTag(CoreTags.Items.FOODS_MEATS);
+
+        tag(ItemTags.FISHES).replace()
+            .addTag(CoreTags.Items.FOODS_FISH);
+
+        //region Upright On Belt
+        for (FarmersDelightData.Meals food : FarmersDelightData.Meals.values())
+        {
+            if (food.isUpright())
+            {
+                tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag).add(food.getKey());
+            }
+        }
+
+        for (FarmersDelightData.Foods food : FarmersDelightData.Foods.values())
+        {
+            if (food.isUpright())
+            {
+                tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag).add(food.getKey());
+            }
+        }
+
+        for (RusticDelightData.Meals food : RusticDelightData.Meals.values())
+        {
+            if (food.isUpright())
+            {
+                tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag).add(food.getKey());
+            }
+        }
+
+        tag(AllTags.AllItemTags.UPRIGHT_ON_BELT.tag)
+            .add(getKey(BottledCloudModule.bottled_cloud))
+            .add(getKey(Items.GLASS_BOTTLE))
+            .add(getKey(Items.EXPERIENCE_BOTTLE))
+            .add(SpectrumItems.BOTTLE_OF_FADING.getKey())
+            .add(SpectrumItems.BOTTLE_OF_FAILING.getKey())
+            .add(SpectrumItems.BOTTLE_OF_RUIN.getKey())
+            .add(SpectrumItems.BOTTLE_OF_FORFEITURE.getKey())
+            .add(SpectrumItems.BOTTLE_OF_DECAY_AWAY.getKey())
+            .add(TFCItems.VOLCANIC_GLASS_BOTTLE.key())
+            .add(TFCItems.SILICA_GLASS_BOTTLE.key())
+            .add(TFCItems.HEMATITIC_GLASS_BOTTLE.key())
+            .add(TFCItems.OLIVINE_GLASS_BOTTLE.key())
+            .add(TFCItems.JUG.key())
+            .add(TFCItems.BLUE_STEEL_BUCKET.key())
+            .add(TFCItems.RED_STEEL_BUCKET.key())
+            .add(TFCItems.WOODEN_BUCKET.key())
+            .add(getKey(TFCBlocks.CAKE.asItem()))
+            .add(getFood(FLFood.VANILLA_ICE_CREAM))
+            .add(getFood(FLFood.STRAWBERRY_ICE_CREAM))
+            .add(getFood(FLFood.CHOCOLATE_ICE_CREAM))
+            .add(getFood(FLFood.COOKIE_DOUGH_ICE_CREAM))
+            .add(getFood(FLFood.BANANA_SPLIT))
+            .add(getFood(FLFood.COOKED_PIE))
+            .add(getFood(FLFood.COOKED_PIZZA))
+            .add(FLItems.HONEY_JAR.key())
+            .add(FLItems.COMPOST_JAR.key())
+            .add(FLItems.ROTTEN_COMPOST_JAR.key())
+            .add(FLItems.GUANO_JAR.key())
+            .add(FLItems.WATERING_CAN.key())
+            .add(FLItems.EMPTY_JAR_WITH_STAINLESS_STEEL_LID.key())
+            .add(FLItems.WINE_GLASS.key())
+            .add(FLItems.EMPTY_HEMATITIC_WINE_BOTTLE.key())
+            .add(FLItems.EMPTY_VOLCANIC_WINE_BOTTLE.key())
+            .add(FLItems.EMPTY_OLIVINE_WINE_BOTTLE.key())
+            .add(FLItems.HEMATITIC_WINE_BOTTLE.key())
+            .add(FLItems.VOLCANIC_WINE_BOTTLE.key())
+            .add(FLItems.OLIVINE_WINE_BOTTLE.key());
+        //endregion
     }
 
     private void generateMultiblock()
@@ -1299,6 +1724,233 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     }
 
+    // For the cases where the ONLY modification is entry removal.
+    private void generateTagEntryRemovals()
+    {
+        tag(TFCTags.Items.TOOLS_KNIFE)
+            .remove(getKey(ModItems.NETHERITE_KNIFE.get()))
+            .remove(getKey(ModItems.DIAMOND_KNIFE.get()))
+            .remove(getKey(ModItems.GOLDEN_KNIFE.get()))
+            .remove(getKey(ModItems.IRON_KNIFE.get()))
+            .remove(getKey(ModItems.FLINT_KNIFE.get()));
+
+        tag(Tags.Items.INGOTS)
+            .remove(getKey(Items.GOLD_INGOT))
+            .remove(getKey(Items.IRON_INGOT))
+            .remove(getKey(Items.COPPER_INGOT))
+            .remove(AllItems.BRASS_INGOT.getKey())
+            .remove(AllItems.ZINC_INGOT.getKey())
+            .remove(AllItems.ANDESITE_ALLOY.getKey());
+
+        tag(Tags.Items.STONES)
+            .remove(getKey(APBlocks.MYONITE.get()))
+            .remove(getKey(Blocks.DIORITE))
+            .remove(getKey(Blocks.ANDESITE))
+            .remove(getKey(Blocks.GRANITE))
+            .remove(getKey(Blocks.TUFF))
+            .remove(getKey(SpectrumBlocks.SHALE_CLAY.get()))
+            .remove(getKey(SpectrumBlocks.PYRITE.get()))
+            .remove(Quark.asResource("myalite"))
+            .remove(Quark.asResource("permafrost"));
+
+        tag(Tags.Items.SANDS)
+            .remove(getKey(Blocks.SAND.asItem()))
+            .remove(getKey(Blocks.RED_SAND.asItem()));
+
+        tag(TFCTags.Items.MUD_BRICKS).remove(getKey(Blocks.MUD_BRICKS));
+        tag(TFCTags.Items.MUD).remove(getKey(Blocks.MUD));
+        tag(TFCTags.Items.DIRT).remove(getKey(Blocks.DIRT));
+
+        tag(ItemTags.TRIM_MATERIALS)
+            .remove(getKey(Items.IRON_INGOT))
+            .remove(getKey(Items.GOLD_INGOT))
+            .remove(getKey(Items.COPPER_INGOT))
+            .remove(getKey(Items.LAPIS_LAZULI))
+            .remove(getKey(Items.DIAMOND))
+            .remove(getKey(Items.EMERALD));
+
+        tag(ItemTags.TALL_FLOWERS)
+            .remove(getKey(Blocks.LILAC))
+            .remove(getKey(Blocks.PEONY))
+            .remove(getKey(Blocks.ROSE_BUSH))
+            .remove(getKey(Blocks.SUNFLOWER))
+            .remove(getKey(ModBlocks.WILD_RICE.get()));
+
+        tag(ItemTags.SMALL_FLOWERS)
+            .remove(getKey(ModBlocks.WILD_BEETROOTS.get()))
+            .remove(getKey(ModBlocks.WILD_CABBAGES.get()))
+            .remove(getKey(ModBlocks.WILD_CARROTS.get()))
+            .remove(getKey(ModBlocks.WILD_ONIONS.get()))
+            .remove(getKey(ModBlocks.WILD_POTATOES.get()))
+            .remove(getKey(ModBlocks.WILD_TOMATOES.get()))
+            .remove(getKey(Blocks.ALLIUM))
+            .remove(getKey(Blocks.AZURE_BLUET))
+            .remove(getKey(Blocks.BLUE_ORCHID))
+            .remove(getKey(Blocks.CORNFLOWER))
+            .remove(getKey(Blocks.DANDELION))
+            .remove(getKey(Blocks.WHITE_TULIP))
+            .remove(getKey(Blocks.RED_TULIP))
+            .remove(getKey(Blocks.PINK_TULIP))
+            .remove(getKey(Blocks.ORANGE_TULIP))
+            .remove(getKey(Blocks.POPPY))
+            .remove(getKey(Blocks.LILY_OF_THE_VALLEY))
+            .remove(getKey(Blocks.OXEYE_DAISY))
+            .remove(getKey(com.phantomwing.rusticdelight.block.ModBlocks.WILD_COFFEE.get()))
+            .remove(getKey(com.phantomwing.rusticdelight.block.ModBlocks.WILD_COTTON.get()))
+            .remove(getKey(com.phantomwing.rusticdelight.block.ModBlocks.WILD_BELL_PEPPERS.get()))
+            .remove(getKey(SpectrumBlocks.AMARANTH_BUSHEL.get()));
+
+        tag(ItemTags.SAPLINGS)
+            .remove(getKey(Blocks.OAK_SAPLING))
+            .remove(getKey(Blocks.DARK_OAK_SAPLING))
+            .remove(getKey(Blocks.BIRCH_SAPLING))
+            .remove(getKey(Blocks.ACACIA_SAPLING))
+            .remove(getKey(Blocks.JUNGLE_SAPLING))
+            .remove(getKey(Blocks.SPRUCE_SAPLING))
+            .remove(getKey(Blocks.CHERRY_SAPLING))
+            .remove(getKey(Blocks.MANGROVE_PROPAGULE))
+            .remove(getKey(Blocks.AZALEA))
+            .remove(getKey(Blocks.FLOWERING_AZALEA))
+            .remove(getKey(APBlocks.TWISTED_SAPLING.get()))
+            .remove(getKey(CauponaData.References.Blocks.WALNUT_SAPLING.value()))
+            .remove(getKey(CauponaData.References.Blocks.FIG_SAPLING.value()))
+            .remove(getKey(CauponaData.References.Blocks.WOLFBERRY_SAPLING.value()))
+            .remove(getKey(AncientWoodModule.ancient_sapling));
+
+        for (BlossomTreesModule.BlossomTree blossomTree : BlossomTreesModule.blossomTrees)
+        {
+            tag(ItemTags.SAPLINGS).remove(getKey(blossomTree.sapling));
+        }
+
+        tag(ItemTags.SAND)
+            .remove(getKey(Blocks.SAND))
+            .remove(getKey(Blocks.SUSPICIOUS_SAND))
+            .remove(getKey(Blocks.RED_SAND));
+
+
+        tag(ItemTags.PLANKS)
+            .remove(getKey(Blocks.OAK_PLANKS))
+            .remove(getKey(Blocks.DARK_OAK_PLANKS))
+            .remove(getKey(Blocks.BIRCH_PLANKS))
+            .remove(getKey(Blocks.JUNGLE_PLANKS))
+            .remove(getKey(Blocks.SPRUCE_PLANKS))
+            .remove(getKey(Blocks.ACACIA_PLANKS))
+            .remove(getKey(Blocks.BAMBOO_PLANKS))
+            .remove(getKey(Blocks.WARPED_PLANKS))
+            .remove(getKey(Blocks.CRIMSON_PLANKS))
+            .remove(getKey(Blocks.CHERRY_PLANKS))
+            .remove(getKey(CauponaData.References.Blocks.WALNUT_PLANKS.value()))
+            .remove(getKey(BlossomTreesModule.woodSet.log))
+            .remove(getKey(AzaleaWoodModule.woodSet.log))
+            .remove(getKey(AncientWoodModule.woodSet.log));
+
+        for (Block block : VerticalPlanksModule.blocks)
+        {
+            tag(ItemTags.PLANKS).remove(getKey(block));
+        }
+
+        tag(ItemTags.FLOWERS)
+            .remove(getKey(Blocks.CHERRY_LEAVES))
+            .remove(getKey(Blocks.FLOWERING_AZALEA))
+            .remove(getKey(Blocks.FLOWERING_AZALEA_LEAVES))
+            .remove(getKey(Blocks.MANGROVE_PROPAGULE))
+            .remove(getKey(Blocks.PINK_PETALS));
+
+        tag(ItemTags.DIRT)
+            .remove(getKey(Blocks.DIRT))
+            .remove(getKey(Blocks.GRASS_BLOCK))
+            .remove(getKey(Blocks.COARSE_DIRT))
+            .remove(getKey(Blocks.ROOTED_DIRT))
+            .remove(getKey(Blocks.PODZOL))
+            .remove(getKey(Blocks.MYCELIUM))
+            .remove(getKey(Blocks.MUD))
+            .remove(getKey(Blocks.MUDDY_MANGROVE_ROOTS))
+            .remove(getKey(Blocks.MOSS_BLOCK))
+            .remove(SpectrumBlocks.SLUSH.getId())
+            .remove(SpectrumBlocks.OVERGROWN_SLUSH.getId());
+
+        tag(ItemTags.LOGS)
+            .remove(getKey(Blocks.OAK_LOG))
+            .remove(getKey(Blocks.DARK_OAK_LOG))
+            .remove(getKey(Blocks.BIRCH_LOG))
+            .remove(getKey(Blocks.JUNGLE_LOG))
+            .remove(getKey(Blocks.SPRUCE_LOG))
+            .remove(getKey(Blocks.ACACIA_LOG))
+            .remove(getKey(Blocks.BAMBOO_BLOCK))
+            .remove(getKey(Blocks.WARPED_STEM))
+            .remove(getKey(Blocks.CRIMSON_STEM))
+            .remove(getKey(Blocks.CHERRY_LOG))
+            .remove(getKey(Blocks.STRIPPED_OAK_LOG))
+            .remove(getKey(Blocks.STRIPPED_DARK_OAK_LOG))
+            .remove(getKey(Blocks.STRIPPED_BIRCH_LOG))
+            .remove(getKey(Blocks.STRIPPED_JUNGLE_LOG))
+            .remove(getKey(Blocks.STRIPPED_SPRUCE_LOG))
+            .remove(getKey(Blocks.STRIPPED_ACACIA_LOG))
+            .remove(getKey(Blocks.STRIPPED_BAMBOO_BLOCK))
+            .remove(getKey(Blocks.STRIPPED_WARPED_STEM))
+            .remove(getKey(Blocks.STRIPPED_CRIMSON_STEM))
+            .remove(getKey(Blocks.STRIPPED_CHERRY_LOG))
+            .remove(getKey(Blocks.OAK_WOOD))
+            .remove(getKey(Blocks.DARK_OAK_WOOD))
+            .remove(getKey(Blocks.BIRCH_WOOD))
+            .remove(getKey(Blocks.JUNGLE_WOOD))
+            .remove(getKey(Blocks.SPRUCE_WOOD))
+            .remove(getKey(Blocks.ACACIA_WOOD))
+            .remove(getKey(Blocks.WARPED_HYPHAE))
+            .remove(getKey(Blocks.CRIMSON_HYPHAE))
+            .remove(getKey(Blocks.CHERRY_WOOD))
+            .remove(getKey(Blocks.STRIPPED_OAK_WOOD))
+            .remove(getKey(Blocks.STRIPPED_DARK_OAK_WOOD))
+            .remove(getKey(Blocks.STRIPPED_BIRCH_WOOD))
+            .remove(getKey(Blocks.STRIPPED_JUNGLE_WOOD))
+            .remove(getKey(Blocks.STRIPPED_SPRUCE_WOOD))
+            .remove(getKey(Blocks.STRIPPED_ACACIA_WOOD))
+            .remove(getKey(Blocks.STRIPPED_WARPED_HYPHAE))
+            .remove(getKey(Blocks.STRIPPED_CRIMSON_HYPHAE))
+            .remove(getKey(Blocks.STRIPPED_CHERRY_WOOD))
+            .remove(getKey(BlossomTreesModule.woodSet.log))
+            .remove(getKey(AzaleaWoodModule.woodSet.log))
+            .remove(getKey(AncientWoodModule.woodSet.log))
+            .remove(getKey(BlossomTreesModule.woodSet.strippedLog))
+            .remove(getKey(AzaleaWoodModule.woodSet.strippedLog))
+            .remove(getKey(AncientWoodModule.woodSet.strippedLog))
+            .remove(getKey(BlossomTreesModule.woodSet.wood))
+            .remove(getKey(AzaleaWoodModule.woodSet.wood))
+            .remove(getKey(AncientWoodModule.woodSet.wood))
+            .remove(getKey(BlossomTreesModule.woodSet.strippedWood))
+            .remove(getKey(AzaleaWoodModule.woodSet.strippedWood))
+            .remove(getKey(AncientWoodModule.woodSet.strippedWood))
+            .remove(getKey(CauponaData.References.Blocks.FIG_LOG.value()))
+            .remove(getKey(CauponaData.References.Blocks.WOLFBERRY_LOG.value()))
+            .remove(getKey(CauponaData.References.Blocks.WALNUT_LOG.value()))
+            .remove(getKey(CauponaData.References.Blocks.STRIPPED_WALNUT_LOG.value()))
+            .remove(getKey(CauponaData.References.Blocks.WALNUT_WOOD.value()))
+            .remove(getKey(CauponaData.References.Blocks.STRIPPED_WALNUT_WOOD.value()))
+            .remove(getKey(APBlocks.TWISTED_LOG.get()))
+            .remove(getKey(APBlocks.TWISTED_WOOD.get()))
+            .remove(getKey(APBlocks.STRIPPED_TWISTED_LOG.get()))
+            .remove(getKey(APBlocks.STRIPPED_TWISTED_WOOD.get()));
+
+        tag(CoreTags.Items.FOODS_VEGETABLE)
+            .remove(getKey(ModItems.ONION.get()))
+            .remove(getKey(ModItems.TOMATO.get()))
+            .remove(getKey(ModItems.CABBAGE.get()))
+            .remove(getKey(ModItems.CABBAGE_LEAF.get()))
+            .remove(getKey(ModItems.PUMPKIN_SLICE.get()))
+            .remove(getKey(Items.POTATO))
+            .remove(getKey(Items.CARROT))
+            .remove(getKey(Items.BEETROOT))
+            .remove(getKey(Items.GOLDEN_CARROT))
+            .remove(SpectrumItems.ENCHANTED_GOLDEN_CARROT.getKey())
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.POTATO_SLICES.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_RED.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_GREEN.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_SLICE_YELLOW.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_RED.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_GREEN.asItem()))
+            .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_YELLOW.asItem()));
+    }
+
     //region Methods
     protected void addMultiBlockOre(CoreOres ore, Block block)
     {
@@ -1312,7 +1964,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     protected void addMultiBlockOre(CoreOres ore, List<RegistryRock> rocks)
     {
-
         for (RegistryRock rock : rocks)
         {
             if (rock instanceof CoreRocks)
@@ -1342,7 +1993,6 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
     protected void addMultiBlockOre(TFCOres ore, List<RegistryRock> rocks)
     {
-
         for (RegistryRock rock : rocks)
         {
             if (rock instanceof CoreRocks)
@@ -1379,6 +2029,36 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
                 tag(tag).add(getKey(block));
             }
         }
+    }
+
+    protected ResourceKey<Item> getFood(CoreFoods.Spectrum food)
+    {
+        return CoreItems.SPECTRUM_FOODS.get(food).getKey();
+    }
+
+    protected ResourceKey<Item> getFood(CoreFoods.General food)
+    {
+        return CoreItems.FOODS.get(food).getKey();
+    }
+
+    protected ResourceKey<Item> getFood(Spice spice)
+    {
+        return FLItems.SPICES.get(spice).key();
+    }
+
+    protected ResourceKey<Item> getFood(FLFruit food)
+    {
+        return FLItems.FRUITS.get(food).key();
+    }
+
+    protected ResourceKey<Item> getFood(FLFood food)
+    {
+        return FLItems.FOODS.get(food).key();
+    }
+
+    protected ResourceKey<Item> getFood(Food food)
+    {
+        return TFCItems.FOOD.get(food).key();
     }
 
     protected ResourceKey<Item> getKey(DeferredHolder<Block, ? extends Block> block)

@@ -21,7 +21,7 @@ import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CategoryUtil;
 import net.gourmand.core.registry.category.CoreMetals;
 import net.gourmand.core.registry.category.CoreRocks;
-import net.gourmand.core.registry.category.QuarkData;
+import net.gourmand.core.util.modData.QuarkData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.DyeColor;
@@ -61,28 +61,28 @@ public class CompactingRecipes extends CompactingRecipeGen
             final DeferredHolder<Item, Item> DOUBLE_SHEET = CoreItems.METAL_ITEMS.get(metalType).get(Metal.ItemType.DOUBLE_SHEET);
 
             create(
-                    DOUBLE_INGOT.getId().getPath(), b -> b
-                            .require(INGOT.get())
-                            .require(INGOT.get())
-                            .require(TFCItems.POWDERS.get(Powder.FLUX))
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(DOUBLE_INGOT.get())
+                DOUBLE_INGOT.getId().getPath(), b -> b
+                    .require(INGOT.get())
+                    .require(INGOT.get())
+                    .require(TFCItems.POWDERS.get(Powder.FLUX))
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(DOUBLE_INGOT.get())
             );
 
             create(
-                    DOUBLE_SHEET.getId().getPath(), b -> b
-                            .require(SHEET.get())
-                            .require(SHEET.get())
-                            .require(TFCItems.POWDERS.get(Powder.FLUX))
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(DOUBLE_SHEET.get())
+                DOUBLE_SHEET.getId().getPath(), b -> b
+                    .require(SHEET.get())
+                    .require(SHEET.get())
+                    .require(TFCItems.POWDERS.get(Powder.FLUX))
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(DOUBLE_SHEET.get())
             );
 
             create(
-                    SHEET.getId().getPath(), b -> b
-                            .require(metalType.getFlowingFluid(), 200)
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(SHEET.get())
+                SHEET.getId().getPath(), b -> b
+                    .require(metalType.getFlowingFluid(), 200)
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(SHEET.get())
             );
         }
 
@@ -97,30 +97,30 @@ public class CompactingRecipes extends CompactingRecipeGen
                 final FlowingFluid FLUID = TFCFluids.METALS.get(metalType).getSource();
 
                 create(
-                        DOUBLE_INGOT.getId().getPath(), b -> b
-                                .require(INGOT.get())
-                                .require(INGOT.get())
-                                .require(TFCItems.POWDERS.get(Powder.FLUX))
-                                .requiresHeat(HeatCondition.HEATED)
-                                .output(DOUBLE_INGOT.get())
+                    DOUBLE_INGOT.getId().getPath(), b -> b
+                        .require(INGOT.get())
+                        .require(INGOT.get())
+                        .require(TFCItems.POWDERS.get(Powder.FLUX))
+                        .requiresHeat(HeatCondition.HEATED)
+                        .output(DOUBLE_INGOT.get())
                 );
 
                 create(
-                        DOUBLE_SHEET.getId().getPath(), b -> b
-                                .require(SHEET.get())
-                                .require(SHEET.get())
-                                .require(TFCItems.POWDERS.get(Powder.FLUX))
-                                .requiresHeat(HeatCondition.HEATED)
-                                .output(DOUBLE_SHEET.get())
+                    DOUBLE_SHEET.getId().getPath(), b -> b
+                        .require(SHEET.get())
+                        .require(SHEET.get())
+                        .require(TFCItems.POWDERS.get(Powder.FLUX))
+                        .requiresHeat(HeatCondition.HEATED)
+                        .output(DOUBLE_SHEET.get())
                 );
 
                 if (metalType != Metal.WROUGHT_IRON)
                 {
                     create(
-                            SHEET.getId().getPath(), b -> b
-                                    .require(FLUID, 200)
-                                    .requiresHeat(HeatCondition.HEATED)
-                                    .output(SHEET.get())
+                        SHEET.getId().getPath(), b -> b
+                            .require(FLUID, 200)
+                            .requiresHeat(HeatCondition.HEATED)
+                            .output(SHEET.get())
                     );
                 }
             }
@@ -135,28 +135,28 @@ public class CompactingRecipes extends CompactingRecipeGen
             final FlowingFluid FLUID = FLFluids.METALS.get(metalType).getSource();
 
             create(
-                    DOUBLE_INGOT.getId().getPath(), b -> b
-                            .require(INGOT.get())
-                            .require(INGOT.get())
-                            .require(TFCItems.POWDERS.get(Powder.FLUX))
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(DOUBLE_INGOT.get())
+                DOUBLE_INGOT.getId().getPath(), b -> b
+                    .require(INGOT.get())
+                    .require(INGOT.get())
+                    .require(TFCItems.POWDERS.get(Powder.FLUX))
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(DOUBLE_INGOT.get())
             );
 
             create(
-                    DOUBLE_SHEET.getId().getPath(), b -> b
-                            .require(SHEET.get())
-                            .require(SHEET.get())
-                            .require(TFCItems.POWDERS.get(Powder.FLUX))
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(DOUBLE_SHEET.get())
+                DOUBLE_SHEET.getId().getPath(), b -> b
+                    .require(SHEET.get())
+                    .require(SHEET.get())
+                    .require(TFCItems.POWDERS.get(Powder.FLUX))
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(DOUBLE_SHEET.get())
             );
 
             create(
-                    SHEET.getId().getPath(), b -> b
-                            .require(FLUID, 200)
-                            .requiresHeat(HeatCondition.HEATED)
-                            .output(SHEET.get())
+                SHEET.getId().getPath(), b -> b
+                    .require(FLUID, 200)
+                    .requiresHeat(HeatCondition.HEATED)
+                    .output(SHEET.get())
             );
         }
     }
@@ -166,15 +166,15 @@ public class CompactingRecipes extends CompactingRecipeGen
         for (DyeColor color : DyeColor.values())
         {
             create(
-                    AncientGroundCore.location("molten_glass/" + color.getSerializedName()), b -> b
-                            .require(CoreFluids.COLORED_GLASS.get(color).getSource(), 800)
-                            .output(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get())
+                AncientGroundCore.location("molten_glass/" + color.getSerializedName()), b -> b
+                    .require(CoreFluids.COLORED_GLASS.get(color).getSource(), 800)
+                    .output(CoreBlocks.COLORED_MOLTEN_GLASS.get(color).get())
             );
         }
         create(
-                AncientGroundCore.location("molten_glass/clear"), b -> b
-                        .require(CoreFluids.CLEAR_GLASS.getSource(), 800)
-                        .output(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
+            AncientGroundCore.location("molten_glass/clear"), b -> b
+                .require(CoreFluids.CLEAR_GLASS.getSource(), 800)
+                .output(CoreBlocks.CLEAR_MOLTEN_GLASS.get())
         );
     }
 
@@ -183,20 +183,20 @@ public class CompactingRecipes extends CompactingRecipeGen
         for (DyeColor color : DyeColor.values())
         {
             create(
-                    AncientGroundCore.location("dye/" + color.getSerializedName()), b -> b
-                            .require(TFCFluids.COLORED_FLUIDS.get(color).getSource(), 1000)
-                            .output(CategoryUtil.Color.TO_DYE.get(color))
-                            .requiresHeat(HeatCondition.HEATED)
+                AncientGroundCore.location("dye/" + color.getSerializedName()), b -> b
+                    .require(TFCFluids.COLORED_FLUIDS.get(color).getSource(), 1000)
+                    .output(CategoryUtil.Color.TO_DYE.get(color))
+                    .requiresHeat(HeatCondition.HEATED)
             );
         }
 
         for (SandBlockType color : SandBlockType.values())
         {
             create(
-                    AncientGroundCore.location("sand/" + color.name().toLowerCase(Locale.ROOT)), b -> b
-                            .require(TFCBlocks.SAND.get(color).get())
-                            .require(TFCBlocks.SAND.get(color).get())
-                            .output(TFCBlocks.SANDSTONE.get(color).get(SandstoneBlockType.RAW))
+                AncientGroundCore.location("sand/" + color.name().toLowerCase(Locale.ROOT)), b -> b
+                    .require(TFCBlocks.SAND.get(color).get())
+                    .require(TFCBlocks.SAND.get(color).get())
+                    .output(TFCBlocks.SANDSTONE.get(color).get(SandstoneBlockType.RAW))
             );
         }
 
@@ -216,12 +216,12 @@ public class CompactingRecipes extends CompactingRecipeGen
         createSimpleCompacted("stone/greywacke", TFCBlocks.SANDSTONE.get(SandBlockType.BLACK).get(SandstoneBlockType.RAW).asItem(), CoreRocks.GREYWACKE.getBlock(Rock.BlockType.RAW).get().asItem());
 
         create(
-                AncientGroundCore.location("midori"), b -> b
-                        .require(MidoriModule.moss_paste)
-                        .require(MidoriModule.moss_paste)
-                        .require(MidoriModule.moss_paste)
-                        .require(MidoriModule.moss_paste)
-                        .output(QuarkData.References.Blocks.MIDORI_BLOCK.asItem())
+            AncientGroundCore.location("midori"), b -> b
+                .require(MidoriModule.moss_paste)
+                .require(MidoriModule.moss_paste)
+                .require(MidoriModule.moss_paste)
+                .require(MidoriModule.moss_paste)
+                .output(QuarkData.References.Blocks.MIDORI_BLOCK.asItem())
         );
     }
 

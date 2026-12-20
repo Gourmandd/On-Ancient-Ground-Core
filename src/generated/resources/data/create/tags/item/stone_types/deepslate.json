@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:deepslate",
+    "create:cut_deepslate",
+    "create:polished_cut_deepslate",
+    "create:cut_deepslate_bricks",
+    "create:small_deepslate_bricks",
+    "create:layered_deepslate",
+    "create:deepslate_pillar"
+  ]
+}

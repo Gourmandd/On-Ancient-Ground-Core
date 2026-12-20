@@ -64,6 +64,7 @@ public final class DataEntryPoint
         add(event, new BuiltinBiomeTags(event, lookup));
 
         add(event, new BuiltinSupports(output, lookup));
+        add(event, new BuiltinItemSizes(output, lookup));
         add(event, new BuiltinBlockStates(output, event.getExistingFileHelper()));
         add(event, new BuiltinItemModels(output, event.getExistingFileHelper()));
 

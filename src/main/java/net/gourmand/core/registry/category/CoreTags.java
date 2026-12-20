@@ -2,6 +2,8 @@ package net.gourmand.core.registry.category;
 
 import com.teammoeg.caupona.CPMain;
 import de.dafuqs.spectrum.SpectrumCommon;
+import net.dries007.tfc.TerraFirmaCraft;
+import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.Metal;
 import net.gourmand.core.AncientGroundCore;
@@ -61,6 +63,11 @@ public class CoreTags
 
         public static final TagKey<Block> SNOW_SHOVEL_MINEABLE = tag("snow_shovel_mineable");
         public static final TagKey<Block> GEMSTONE_BLOCKS = tag("gemstone_blocks");
+
+        public static final Map<Wood, TagKey<Block>> TFC_LOGS = Helpers.mapOf(
+            Wood.class,
+            woodType -> tag(TerraFirmaCraft.MOD_ID,woodType.getSerializedName() + "_logs")
+        );
 
         private static TagKey<Block> tag(String name, String key)
         {
@@ -157,6 +164,8 @@ public class CoreTags
 
         //region Ores
         public static final TagKey<Item> DUSTS_SULFUR = tag( "dusts/sulfur");
+        public static final TagKey<Item> RICH_CARBON = tag(AncientGroundCore.MOD_ID, "rich_carbon");
+
         public static final TagKey<Item> GEMS = tag( "gems");
         public static final Map<TFCOres, TagKey<Item>> TFC_ORE_MULTIBLOCK = Helpers.mapOf(
             TFCOres.class,
@@ -216,6 +225,7 @@ public class CoreTags
 
         public static final TagKey<Item> FOODS_COOKIE_DOUGH = tag( "foods/cookie_dough");
         public static final TagKey<Item> FOODS_COOKIES = tag( "foods/cookies");
+        public static final TagKey<Item> FOODS_PANCAKES = tag( "foods/pancakes");
         public static final TagKey<Item> FOODS_CAKE_BASE = tag( "foods/cake_base");
         public static final TagKey<Item> FOODS_BUSHELS = tag( "foods/bushels");
         public static final TagKey<Item> FOODS_BREAD = tag( "foods/bread");
@@ -242,6 +252,8 @@ public class CoreTags
         public static final TagKey<Item> FOODS_RAW_MEAT_BACON = tag( "foods/raw_meat/chicken"); //compatibility
         public static final TagKey<Item> FOODS_RAW_MEAT_MUTTON = tag( "foods/raw_meat/mutton"); //compatibility
         public static final TagKey<Item> FOODS_RAW_MEAT_PORK = tag( "foods/raw_meat/pork");
+        public static final TagKey<Item> RAW_BEEF_COMPATIBILITY = tag( "raw_beef"); //compatibility
+
 
         public static final TagKey<Item> FOODS_COOKED_MEAT = tag( "foods/cooked_meat");
         public static final TagKey<Item> FOODS_COOKED_RABBIT = tag( "foods/cooked_rabbit");
@@ -287,6 +299,14 @@ public class CoreTags
         public static final TagKey<Item> SWEET_SPICES = tag( "sweet_spices");
         public static final TagKey<Item> HEATABLE_FOODS = tag(AncientGroundCore.MOD_ID, "heatable_foods");
         public static final TagKey<Item> BASIC_FOODS = tag(AncientGroundCore.MOD_ID, "basic_foods"); //no nutrient, just an expiration date.
+
+        public static final TagKey<Item> CAUPONA_GARUM_FISH = tag(CPMain.MODID, "garum_fish");
+        public static final TagKey<Item> CAUPONA_VINEGAR_FRUITS = tag(CPMain.MODID, "vinegar_fruits");
+        public static final TagKey<Item> CAUPONA_VINEGAR_FRUITS_SMALL = tag(CPMain.MODID, "vinegar_fruits_small");
+
+        public static final TagKey<Item> SPECTRUM_LEAN_MEATS = tag(SpectrumCommon.MOD_ID, "lean_meats");
+        public static final TagKey<Item> SPECTRUM_COMMON_MEATS = tag(SpectrumCommon.MOD_ID, "common_meats");
+        public static final TagKey<Item> SPECTRUM_WATER_MEATS = tag(SpectrumCommon.MOD_ID, "water_meats");
         //endregion
 
         //region Nature
@@ -301,7 +321,20 @@ public class CoreTags
 
         public static final TagKey<Item> KELP = tag( "kelp");
         public static final TagKey<Item> STRAW = tag( "straw");
+
+        public static final TagKey<Item> SPECTRUM_COLORED_SAPLINGS = tag(SpectrumCommon.MOD_ID, "colored_saplings");
+
         //endregion
+
+        public static final TagKey<Item> HARD_STONE = tag(AncientGroundCore.MOD_ID, "hard_stone");
+        public static final TagKey<Item> HARD_SMOOTH_STONE = tag(AncientGroundCore.MOD_ID, "hard_smooth_stone");
+        public static final TagKey<Item> GEMSTONE_BLOCKS = tag(AncientGroundCore.MOD_ID, "gemstone_blocks");
+        public static final TagKey<Item> COPPER_BLOCKS = tag(AncientGroundCore.MOD_ID, "copper_blocks");
+        public static final TagKey<Item> CLOTH = tag(AncientGroundCore.MOD_ID, "cloth");
+        public static final TagKey<Item> CANNON_PIECES = tag(AncientGroundCore.MOD_ID, "cannon_pieces");
+        public static final TagKey<Item> AUTOCANNON_PIECES = tag(AncientGroundCore.MOD_ID, "auto_cannon_pieces");
+
+        public static final TagKey<Item> MAP_ATLAS_STICKY_CRAFTING_ITEMS = tag("map_atlases", "sticky_crafting_items");
 
         public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_SMALL = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_small");
         public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_medium");

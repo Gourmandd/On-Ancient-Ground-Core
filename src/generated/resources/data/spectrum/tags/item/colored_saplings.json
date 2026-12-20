@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    "modpack:wood/sapling/white",
+    "modpack:wood/sapling/orange",
+    "modpack:wood/sapling/magenta",
+    "modpack:wood/sapling/light_blue",
+    "modpack:wood/sapling/yellow",
+    "modpack:wood/sapling/lime",
+    "modpack:wood/sapling/pink",
+    "modpack:wood/sapling/gray",
+    "modpack:wood/sapling/light_gray",
+    "modpack:wood/sapling/cyan",
+    "modpack:wood/sapling/purple",
+    "modpack:wood/sapling/blue",
+    "modpack:wood/sapling/brown",
+    "modpack:wood/sapling/green",
+    "modpack:wood/sapling/red",
+    "modpack:wood/sapling/black"
+  ]
+}

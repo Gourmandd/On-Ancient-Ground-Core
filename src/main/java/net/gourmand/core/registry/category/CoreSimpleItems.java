@@ -1,6 +1,9 @@
 package net.gourmand.core.registry.category;
 
+import net.gourmand.core.registry.CoreItems;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
@@ -36,5 +39,10 @@ public enum CoreSimpleItems implements StringRepresentable
     public @NotNull String getSerializedName()
     {
         return serializedName;
+    }
+
+    public ResourceKey<Item> getKey()
+    {
+        return CoreItems.SIMPLE_ITEMS.get(this).getKey();
     }
 }

@@ -11,6 +11,7 @@ import net.dries007.tfc.common.blocks.soil.SandBlockType;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
 import net.gourmand.core.registry.CoreBlocks;
+import net.gourmand.core.util.modData.QuarkData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +31,7 @@ import static net.dries007.tfc.common.blocks.rock.Rock.*;
 import static net.gourmand.core.registry.category.CoreCrops.*;
 import static net.gourmand.core.registry.category.CoreRocks.*;
 
+@SuppressWarnings("unused")
 public class CategoryUtil
 {
     //these methods are largely used in the modpack's KJS scripts.

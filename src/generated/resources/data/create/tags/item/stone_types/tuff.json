@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:rock/raw/tuff",
+    "create:cut_tuff",
+    "create:polished_cut_tuff",
+    "create:cut_tuff_bricks",
+    "create:small_tuff_bricks",
+    "create:layered_tuff",
+    "create:tuff_pillar"
+  ]
+}

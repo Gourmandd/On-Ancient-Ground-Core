@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "create:cut_ochrum",
+    "create:polished_cut_ochrum",
+    "create:cut_ochrum_bricks",
+    "create:small_ochrum_bricks",
+    "create:layered_ochrum",
+    "create:ochrum_pillar"
+  ]
+}

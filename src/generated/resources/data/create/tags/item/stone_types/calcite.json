@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:calcite",
+    "create:cut_calcite",
+    "create:polished_cut_calcite",
+    "create:cut_calcite_bricks",
+    "create:small_calcite_bricks",
+    "create:layered_calcite",
+    "create:calcite_pillar"
+  ]
+}

@@ -1,4 +1,4 @@
-package net.gourmand.core.registry.category;
+package net.gourmand.core.util.modData;
 
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.teammoeg.caupona.CPMain;
@@ -8,6 +8,7 @@ import net.dries007.tfc.common.items.Food;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Helpers;
+import net.gourmand.core.registry.category.CoreTags;
 import net.gourmand.core.util.CoreHelpers;
 import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
@@ -194,6 +195,7 @@ public class CauponaData
         {
             public static final Holder.Reference<Item> LATERES = getItemReference("lateres");
 
+            public static final Holder.Reference<Item> WOLFBERRY_LEAVES = getItemReference("fresh_wolfberry_leaves");
             public static final Holder.Reference<Item> WOLFBERRIES = getItemReference("wolfberries");
             public static final Holder.Reference<Item> WALNUT = getItemReference("walnut");
             public static final Holder.Reference<Item> GARUM_SPICE_JAR = getItemReference("garum_spice_jar");
@@ -208,6 +210,22 @@ public class CauponaData
         {
             public static final Map<Soup, Holder.Reference<Fluid>> SOUP = Helpers.mapOf(Soup.class, soup -> getFluidReference(soup.getSerializedName()));
             public static final Holder.Reference<Fluid> BONE_GELATIN = getFluidReference("bone_gelatin");
+        }
+
+        public static class Blocks
+        {
+            public static final Holder.Reference<Block> WALNUT_SAPLING = getBlockReference("walnut_sapling");
+            public static final Holder.Reference<Block> FIG_SAPLING = getBlockReference("fig_sapling");
+            public static final Holder.Reference<Block> WOLFBERRY_SAPLING = getBlockReference("wolfberry_sapling");
+
+            public static final Holder.Reference<Block> FIG_LOG = getBlockReference("fig_log");
+            public static final Holder.Reference<Block> WOLFBERRY_LOG = getBlockReference("wolfberry_log");
+
+            public static final Holder.Reference<Block> WALNUT_PLANKS = getBlockReference("walnut_planks");
+            public static final Holder.Reference<Block> WALNUT_LOG = getBlockReference("walnut_log");
+            public static final Holder.Reference<Block> STRIPPED_WALNUT_LOG = getBlockReference("stripped_walnut_log");
+            public static final Holder.Reference<Block> WALNUT_WOOD = getBlockReference("walnut_wood");
+            public static final Holder.Reference<Block> STRIPPED_WALNUT_WOOD = getBlockReference("stripped_walnut_wood");
         }
 
         private static Holder.Reference<Block> getBlockReference(String path)

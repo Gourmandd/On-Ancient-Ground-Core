@@ -206,7 +206,6 @@ public class CoreBlocks
     //endregion
 
     //region Woods
-
     public static final Map<SpectrumWood, Map<Wood.BlockType, DeferredHolder<Block, Block>>> DEEPER_DOWN_WOODS = Helpers.mapOf(SpectrumWood.class, wood ->
             Helpers.mapOf(Wood.BlockType.class, wood::hasBlockType, type ->
                     register(type.nameFor(wood), SpectrumWood.create(type, wood), type.createBlockItem(wood, new Item.Properties()))

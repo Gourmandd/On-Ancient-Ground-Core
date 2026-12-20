@@ -6,7 +6,7 @@ import de.dafuqs.spectrum.recipe.titration_barrel.FermentationData;
 import de.dafuqs.spectrum.recipe.titration_barrel.TitrationBarrelRecipe;
 import net.dries007.tfc.common.TFCTags;
 import net.gourmand.core.datagen.recipes.Recipes;
-import net.gourmand.core.registry.category.CauponaData;
+import net.gourmand.core.util.modData.CauponaData;
 import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;

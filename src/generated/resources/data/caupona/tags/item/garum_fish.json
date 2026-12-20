@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "tfc:food/bluegill",
+    "tfc:food/crappie",
+    "tfc:food/lake_trout",
+    "tfc:food/largemouth_bass",
+    "tfc:food/rainbow_trout",
+    "tfc:food/salmon",
+    "tfc:food/smallmouth_bass",
+    "tfc:food/pacu",
+    "tfc:food/arctic_char",
+    "tfc:food/red_piranha",
+    "tfc:food/cod"
+  ]
+}
