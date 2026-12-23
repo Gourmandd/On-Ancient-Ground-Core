@@ -271,21 +271,23 @@ public interface CraftingRecipes extends Recipes
         {
             final var blocks = CoreBlocks.DEEPER_DOWN_WOODS.get(woodType);
             final var lumber = CoreItems.LUMBER.get(woodType).get();
-            final var planks = woodType.getPlanks();
-            final var strippedLog = woodType.getStrippedLog();
+            final var planks = woodType.getBlock(Wood.BlockType.PLANKS).get();
+            final var slab = woodType.getBlock(Wood.BlockType.SLAB).get();
+            final var stairs = woodType.getBlock(Wood.BlockType.STAIRS).get();
+            final var strippedLog = woodType.getBlock(Wood.BlockType.STRIPPED_LOG).get();
 
             //region create recipes
             recipe(SPECTRUM_EXTRA, false)
                     .input('P', planks)
                     .input('L', lumber)
                     .pattern("PLP", "PLP")
-                    .shaped(woodType.getPlankFence(), 8);
+                    .shaped(woodType.getBlock(Wood.BlockType.FENCE).get(), 8);
 
             recipe(SPECTRUM_EXTRA, false)
                     .input('P', planks)
                     .input('L', lumber)
                     .pattern("LPL", "LPL")
-                    .shaped(woodType.getPlankFenceGate(), 2);
+                    .shaped(woodType.getBlock(Wood.BlockType.FENCE_GATE).get(), 2);
 
             recipe().input('L', lumber).input('S', Tags.Items.RODS_WOODEN).pattern("LLL", "LSL", "L L").shaped(blocks.get(Wood.BlockType.LOOM).get());
 
@@ -303,13 +305,13 @@ public interface CraftingRecipes extends Recipes
 
             recipe("from_stairs")
                     .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
-                    .input(woodType.getPlankStairs())
+                    .input(stairs)
                     .damageInputs()
                     .shapeless(lumber, 3);
 
             recipe("from_slabs")
                     .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
-                    .input(woodType.getPlankSlab())
+                    .input(slab)
                     .damageInputs()
                     .shapeless(lumber, 2);
 
@@ -318,12 +320,12 @@ public interface CraftingRecipes extends Recipes
             recipe(SPECTRUM_EXTRA, false)
                     .input('L', lumber)
                     .pattern("LL")
-                    .shaped(woodType.getPressurePlate());
+                    .shaped(woodType.getBlock(Wood.BlockType.PRESSURE_PLATE).get());
 
             recipe()
                     .input('F', Tags.Items.FEATHERS)
                     .input('D', Tags.Items.DYES_BLACK)
-                    .input('S', woodType.getPlankSlab())
+                    .input('S', slab)
                     .input('W', planks)
                     .pattern("F D", "SSS", "W W")
                     .shaped(blocks.get(Wood.BlockType.SCRIBING_TABLE).get());
@@ -332,7 +334,7 @@ public interface CraftingRecipes extends Recipes
                     .input('S', Tags.Items.TOOLS_SHEAR)
                     .input('L', Tags.Items.LEATHERS)
                     .input('P', planks)
-                    .input('G', woodType.getLog())
+                    .input('G', woodType.getBlock(Wood.BlockType.LOG).get())
                     .pattern(" LS", "PPP", "G G")
                     .shaped(blocks.get(Wood.BlockType.SEWING_TABLE).get());
 
@@ -346,12 +348,12 @@ public interface CraftingRecipes extends Recipes
             recipe(SPECTRUM_EXTRA, false)
                     .input('#', planks)
                     .pattern("###")
-                    .shaped(woodType.getPlankSlab(), 6);
+                    .shaped(slab, 6);
 
             recipe(SPECTRUM_EXTRA, false)
                     .input('#', planks)
                     .pattern("#  ", "## ", "###")
-                    .shaped(woodType.getPlankStairs(), 8);
+                    .shaped(stairs, 8);
 
             recipe()
                     .input('L', lumber)
@@ -390,12 +392,12 @@ public interface CraftingRecipes extends Recipes
                 recipe(SPECTRUM_EXTRA, false)
                         .input('L', lumber)
                         .pattern("LL", "LL", "LL")
-                        .shaped(woodType.getDoor());
+                        .shaped(woodType.getBlock(Wood.BlockType.DOOR).get());
 
                 recipe(SPECTRUM_EXTRA, false)
                         .input('L', lumber)
                         .pattern("LLL", "LLL")
-                        .shaped(woodType.getTrapdoor(), 2);
+                        .shaped(woodType.getBlock(Wood.BlockType.TRAPDOOR).get(), 2);
             }
             //endregion
 
@@ -476,6 +478,33 @@ public interface CraftingRecipes extends Recipes
         //endregion
 
         //region Misc
+        for (Wood woodType : Wood.values())
+        {
+            recipe("from_supports")
+                .input(woodType.getBlock(Wood.BlockType.HORIZONTAL_SUPPORT).get())
+                .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                .damageInputs()
+                .shapeless(TFCItems.LUMBER.get(woodType), 2);
+        }
+
+        for (AFCWood woodType : AFCWood.values())
+        {
+            recipe("from_supports")
+                .input(woodType.getBlock(Wood.BlockType.HORIZONTAL_SUPPORT).get())
+                .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                .damageInputs()
+                .shapeless(AFCItems.LUMBER.get(woodType), 2);
+        }
+
+        for (SpectrumWood woodType : SpectrumWood.values())
+        {
+            recipe("from_supports")
+                .input(woodType.getBlock(Wood.BlockType.HORIZONTAL_SUPPORT).get())
+                .inputIsPrimary(TFCTags.Items.TOOLS_SAW)
+                .damageInputs()
+                .shapeless(CoreItems.LUMBER.get(woodType).get(), 2);
+        }
+
         recipe()
                 .input(Ingredient.of(Blocks.BAMBOO_BLOCK))
                 .inputIsPrimary(TFCTags.Items.TOOLS_SAW)

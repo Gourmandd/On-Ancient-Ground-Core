@@ -51,71 +51,71 @@ public interface PotRecipes extends Recipes
     private void generateMisc()
     {
         pot(
-                "bone_gelatin",
-                List.of(Ingredient.of(Items.BONE), Ingredient.of(Items.BONE), Ingredient.of(Items.BONE)),
-                SizedFluidIngredient.of(Fluids.WATER, 1000),
-                new FluidStack(CauponaData.References.Fluids.BONE_GELATIN, 1000)
+            "bone_gelatin",
+            List.of(Ingredient.of(Items.BONE), Ingredient.of(Items.BONE), Ingredient.of(Items.BONE)),
+            SizedFluidIngredient.of(Fluids.WATER, 1000),
+            new FluidStack(CauponaData.References.Fluids.BONE_GELATIN, 1000)
         );
 
         pot(
-                "builders_tea",
-                List.of(Ingredient.of(CoreTags.Items.SWEET_SPICES), Ingredient.of(TFCTags.Items.SWEETENERS), Ingredient.of(TFCTags.Items.SWEETENERS)),
-                SizedFluidIngredient.of(CauponaData.References.Fluids.SOUP.get(CauponaData.Soup.SCALDED_MILK).value(), 1000),
-                new FluidStack(AllFluids.TEA, 1000)
+            "builders_tea",
+            List.of(Ingredient.of(CoreTags.Items.SWEET_SPICES), Ingredient.of(TFCTags.Items.SWEETENERS), Ingredient.of(TFCTags.Items.SWEETENERS)),
+            SizedFluidIngredient.of(CauponaData.References.Fluids.SCALDED_MILK.value(), 1000),
+            new FluidStack(AllFluids.TEA, 1000)
         );
     }
 
     private void createAspic(CauponaData.Aspic aspics)
     {
         add(
-                "aspic/solidifying/" + aspics.getSerializedName(),
-                new SimplePotRecipe(
-                        new PotRecipe(
-                                Collections.nCopies(1, Ingredient.of(TFCItems.POWDERS.get(Powder.SALT))),
-                                SizedFluidIngredient.of(aspics.getAspicFluid().value(), 1000),
-                                STANDARD_DURATION,
-                                STANDARD_TEMP
-                        ),
-                        FluidStack.EMPTY,
-                        List.of(ItemStackProvider.of(aspics.getAspicItem().value())),
-                        true
-                )
+            "aspic/solidifying/" + aspics.getSerializedName(),
+            new SimplePotRecipe(
+                new PotRecipe(
+                    Collections.nCopies(1, Ingredient.of(TFCItems.POWDERS.get(Powder.SALT))),
+                    SizedFluidIngredient.of(aspics.getAspicFluid().value(), 1000),
+                    STANDARD_DURATION,
+                    STANDARD_TEMP
+                ),
+                FluidStack.EMPTY,
+                List.of(ItemStackProvider.of(aspics.getAspicItem().value())),
+                true
+            )
         );
     }
 
     private void meltAspic(CauponaData.Aspic aspics)
     {
         add(
-                "aspic/melting/" + aspics.getSerializedName(),
-                new SimplePotRecipe(
-                        new PotRecipe(
-                                Collections.nCopies(1, AndIngredient.of(Ingredient.of(aspics.getAspicItem().value()), NotRottenIngredient.INSTANCE)),
-                                SizedFluidIngredient.of(Fluids.WATER, 1000),
-                                STANDARD_DURATION,
-                                STANDARD_TEMP
-                        ),
-                        new FluidStack(aspics.getAspicFluid().value(), 1000),
-                        List.of(),
-                        true
-                )
+            "aspic/melting/" + aspics.getSerializedName(),
+            new SimplePotRecipe(
+                new PotRecipe(
+                    Collections.nCopies(1, AndIngredient.of(Ingredient.of(aspics.getAspicItem().value()), NotRottenIngredient.INSTANCE)),
+                    SizedFluidIngredient.of(Fluids.WATER, 1000),
+                    STANDARD_DURATION,
+                    STANDARD_TEMP
+                ),
+                new FluidStack(aspics.getAspicFluid().value(), 1000),
+                List.of(),
+                true
+            )
         );
     }
 
     private void createSoup(CauponaData.Soup soup)
     {
         add(
-                "soup/" + soup.getSerializedName(),
-                new SimplePotRecipe(
-                        new PotRecipe(
-                                soup.getIngredients(),
-                                soup.getBase(),
-                                STANDARD_DURATION,
-                                STANDARD_TEMP
-                        ),
-                        new FluidStack(soup.getFluid().value(), 1000),
-                        List.of(),
-                        true
-                )
+            "soup/" + soup.getSerializedName(),
+            new SimplePotRecipe(
+                new PotRecipe(
+                    soup.getIngredients(),
+                    soup.getBase(),
+                    STANDARD_DURATION,
+                    STANDARD_TEMP
+                ),
+                new FluidStack(soup.getFluid().value(), 1000),
+                List.of(),
+                true
+            )
         );
     }
 
@@ -132,18 +132,18 @@ public interface PotRecipes extends Recipes
     private void pot(String name, List<Ingredient> ingredients, SizedFluidIngredient fluidIngredient, int duration, int temperature, FluidStack outputFluid, List<ItemStackProvider> outputItem)
     {
         add(
-                name,
-                new SimplePotRecipe(
-                        new PotRecipe(
-                                ingredients,
-                                fluidIngredient,
-                                duration,
-                                temperature
-                        ),
-                        outputFluid,
-                        outputItem,
-                        true
-                )
+            name,
+            new SimplePotRecipe(
+                new PotRecipe(
+                    ingredients,
+                    fluidIngredient,
+                    duration,
+                    temperature
+                ),
+                outputFluid,
+                outputItem,
+                true
+            )
         );
     }
 }

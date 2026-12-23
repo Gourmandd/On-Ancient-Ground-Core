@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:rock/bricks/chert",
+    "tfc:rock/bricks/chert_slab",
+    "tfc:rock/bricks/chert_stairs",
+    "tfc:rock/bricks/chert_wall",
+    "tfc:rock/mossy_bricks/chert",
+    "tfc:rock/mossy_bricks/chert_slab",
+    "tfc:rock/mossy_bricks/chert_stairs",
+    "tfc:rock/mossy_bricks/chert_wall",
+    "tfc:rock/cracked_bricks/chert",
+    "tfc:rock/cracked_bricks/chert_slab",
+    "tfc:rock/cracked_bricks/chert_stairs",
+    "tfc:rock/cracked_bricks/chert_wall",
+    "tfc:rock/smooth/chert",
+    "tfc:rock/smooth/chert_slab",
+    "tfc:rock/smooth/chert_stairs",
+    "tfc:rock/smooth/chert_wall",
+    "tfc:rock/chiseled/chert"
+  ]
+}

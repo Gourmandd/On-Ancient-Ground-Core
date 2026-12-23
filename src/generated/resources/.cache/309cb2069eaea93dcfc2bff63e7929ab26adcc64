@@ -1,4 +1,14 @@
-// 1.21.1	2026-12-18T15:35:14.516165632	Data Manager (item_heat)
+// 1.21.1	2026-12-22T10:33:20.136439503	Data Manager (item_heat)
+2eb0c7d9fd88ed69c303c5029ff07acc49f0fb47 data/modpack/tfc/item_heat/bladed_axles.json
+1faf4ac32bea2374087ba08b28f5049bc2d155b2 data/modpack/tfc/item_heat/hanging_signs/bismuth_bronze.json
+dbe3938cb17c28d1a5fc1fc73cfccb763a763885 data/modpack/tfc/item_heat/hanging_signs/black_bronze.json
+afe9847bb6f85344d4c52beb03c85d9e1b125a24 data/modpack/tfc/item_heat/hanging_signs/black_steel.json
+86f054e00601664456781cd08303a2ecc64e58a5 data/modpack/tfc/item_heat/hanging_signs/blue_steel.json
+afc3ec6235f5d98a8edefb4d6e6db8298c3f9ef3 data/modpack/tfc/item_heat/hanging_signs/bronze.json
+2e048691bb3bb3b7a038e821e86e8c1552752ae5 data/modpack/tfc/item_heat/hanging_signs/copper.json
+20cf939c1bc11946a20cb38733543994425c457e data/modpack/tfc/item_heat/hanging_signs/red_steel.json
+7dc8e8274352bce82962c6257c125ed55271cb8c data/modpack/tfc/item_heat/hanging_signs/steel.json
+34ebf03292bac275d782f9c37d9c87cabc5dd493 data/modpack/tfc/item_heat/hanging_signs/wrought_iron.json
 2f3bb25a348d99b70bfb5c05e81605a6ac281146 data/modpack/tfc/item_heat/heatable_foods.json
 af166b80de3d348a4ec8763c93de7e49bd2d09ee data/modpack/tfc/item_heat/internal/unfired_clay_item_large.json
 2d14afcef8dc6232d145d3a66a1da1bfcb847b71 data/modpack/tfc/item_heat/internal/unfired_clay_item_medium.json
@@ -61,6 +71,7 @@ b77ae87a8b98476e40c93dc2de9cff5074591952 data/modpack/tfc/item_heat/metal/sheet/
 342ea83994ecde412c94cda346e1ed9bd1a38491 data/modpack/tfc/item_heat/metal/sheet/hardened_steel.json
 b649f4b07d50e51b4beb165e403d28fd443caf33 data/modpack/tfc/item_heat/metal/sheet/lead.json
 3ce1f902f759bd510695bd7155813bbfec25d604 data/modpack/tfc/item_heat/metal/sheet/nethersteel.json
+7ee6f08e4797c92f750590e78bd5135432218168 data/modpack/tfc/item_heat/metal_ore_powders.json
 9d73b881abb3f034974fffdce99d0a36e1480f2e data/modpack/tfc/item_heat/molten_glass.json
 35f5412b7ddd754802bc90ea22316371157912a9 data/modpack/tfc/item_heat/ore/meteoric_iron.json
 00f6b4d37e104497c1d547b120cbfdcecceb92e6 data/modpack/tfc/item_heat/ore/normal_galena.json

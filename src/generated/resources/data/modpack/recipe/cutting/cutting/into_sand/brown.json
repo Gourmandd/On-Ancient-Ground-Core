@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "modpack:cutting/into_sand/brown"
+    }
+  ],
+  "result": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "tfc:sand/brown"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.sand.break"
+  },
+  "tool": {
+    "tag": "minecraft:pickaxes"
+  }
+}

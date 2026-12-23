@@ -11,6 +11,7 @@ import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.ICalendar;
 import net.dries007.tfc.util.registry.RegistryWood;
 import net.gourmand.core.registry.CoreBlockEntities;
+import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.blockentities.CoreLoomBlockEntity;
 import net.gourmand.core.registry.blockentities.CoreSluiceBlockEntity;
 import net.gourmand.core.registry.blocks.CoreLoomBlock;
@@ -91,7 +92,6 @@ public enum SpectrumWood implements RegistryWood
 
     public static Supplier<Block> create(Wood.BlockType type, SpectrumWood wood)
     {
-
         switch (type)
         {
             case TOOL_RACK ->
@@ -136,7 +136,7 @@ public enum SpectrumWood implements RegistryWood
     }
 
     @Override
-    public MapColor woodColor()
+    public @NotNull MapColor woodColor()
     {
         return woodColor;
     }
@@ -146,7 +146,7 @@ public enum SpectrumWood implements RegistryWood
     public SpectrumWoodType getSpectrumWoodType() {return spectrumWoodType;}
 
     @Override
-    public MapColor barkColor()
+    public @NotNull MapColor barkColor()
     {
         return barkColor;
     }
@@ -162,7 +162,7 @@ public enum SpectrumWood implements RegistryWood
     }
 
     @Override
-    public TreeGrower tree()
+    public @NotNull TreeGrower tree()
     {
         return tree;
     }
@@ -180,19 +180,56 @@ public enum SpectrumWood implements RegistryWood
     }
 
     @Override
-    public Supplier<Block> getBlock(Wood.BlockType blockType)
+    public @NotNull Supplier<Block> getBlock(Wood.@NotNull BlockType blockType)
     {
-        return null;
+        if (this.hasBlockType(blockType))
+        {
+            return CoreBlocks.DEEPER_DOWN_WOODS.get(this).get(blockType);
+        }
+
+        switch (blockType)
+        {
+            case PLANKS, BUTTON, PRESSURE_PLATE, TRAPDOOR, DOOR, FENCE_GATE, FENCE, STAIRS, SLAB ->
+            {
+                return () -> getSpectrumWoodBlockSuffix(blockType.name().toLowerCase(Locale.ROOT));
+            }
+            case LOG ->
+            {
+                if (spectrumWoodType == SpectrumWoodType.NOXWOOD)
+                {
+                    return () -> getSpectrumWoodBlock("stem", "noxwood", "noxcap");
+                }
+                else
+                {
+                    return () -> getSpectrumWoodBlockSuffix("log");
+                }
+            }
+            case STRIPPED_LOG ->
+            {
+                if (spectrumWoodType == SpectrumWoodType.NOXWOOD)
+                {
+                    return () -> getSpectrumWoodBlock("stripped_" + this.getSerializedName().replace("noxwood", "noxcap") + "_stem");
+                }
+                else
+                {
+                    return () -> getSpectrumWoodBlock("stripped_" + this.getSerializedName() + "_log");
+                }
+            }
+            default ->
+            {
+                return () -> Blocks.BARRIER; //easy to spot in recipe errors, tag errors display as barriers as well.
+            }
+        }
     }
 
     @Override
-    public BlockSetType getBlockSet()
+    public @NotNull BlockSetType getBlockSet()
     {
         return blockSet;
     }
 
     @Override
-    public WoodType getVanillaWoodType()
+    public @NotNull WoodType getVanillaWoodType()
     {
         return woodType;
     }
@@ -210,7 +247,7 @@ public enum SpectrumWood implements RegistryWood
     }
 
     @Override
-    public String getSerializedName()
+    public @NotNull String getSerializedName()
     {
         return serializedName;
     }
@@ -220,80 +257,17 @@ public enum SpectrumWood implements RegistryWood
         return planksTextures;
     }
 
-    public Block getPlanks()
+    private Block getSpectrumWoodBlockSuffix(String suffix)
     {
-        return getSpectrumWoodBlock("planks");
+        return getSpectrumWoodBlock(this.getSerializedName() + "_" + suffix);
     }
 
-    public Block getPlankSlab()
+    private Block getSpectrumWoodBlock(String path)
     {
-        return getSpectrumWoodBlock("slab");
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, path));
     }
 
-    public Block getPlankStairs()
-    {
-        return getSpectrumWoodBlock("stairs");
-    }
-
-    public Block getPlankFence()
-    {
-        return getSpectrumWoodBlock("fence");
-    }
-
-    public Block getPlankFenceGate()
-    {
-        return getSpectrumWoodBlock("fence_gate");
-    }
-
-    public Block getDoor()
-    {
-        return getSpectrumWoodBlock("door");
-    }
-
-    public Block getPressurePlate()
-    {
-        return getSpectrumWoodBlock("pressure_plate");
-    }
-
-    public Block getButton()
-    {
-        return getSpectrumWoodBlock("button");
-    }
-
-    public Block getTrapdoor()
-    {
-        return getSpectrumWoodBlock("trapdoor");
-    }
-
-    public Block getLog()
-    {
-        if (spectrumWoodType == SpectrumWoodType.NOXWOOD)
-        {
-            return getSpectrumWoodBlock("stem", "noxwood", "noxcap");
-        }
-        else
-        {
-            return getSpectrumWoodBlock("log");
-        }
-    }
-
-    public Block getStrippedLog()
-    {
-        if (spectrumWoodType == SpectrumWoodType.NOXWOOD)
-        {
-            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "stripped_" + this.getSerializedName().replace("noxwood", "noxcap") + "_stem"));
-        }
-        else
-        {
-            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, "stripped_" + this.getSerializedName() + "_log"));
-        }
-    }
-
-    private Block getSpectrumWoodBlock(String suffix)
-    {
-        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, this.getSerializedName() + "_" + suffix));
-    }
-
+    @SuppressWarnings("SameParameterValue")
     private Block getSpectrumWoodBlock(String suffix, String replace, String replaceWith)
     {
         return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(SpectrumCommon.MOD_ID, this.getSerializedName().replace(replace, replaceWith) + "_" + suffix));

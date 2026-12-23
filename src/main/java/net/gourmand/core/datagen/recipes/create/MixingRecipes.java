@@ -6,6 +6,7 @@ import com.eerussianguy.firmalife.common.items.FLFood;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.items.Spice;
 import com.eerussianguy.firmalife.common.util.ExtraFluid;
+import com.google.common.collect.ImmutableMap;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.MixingRecipeGen;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
@@ -15,6 +16,7 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
+import net.dries007.tfc.common.blocks.soil.SoilBlockType;
 import net.dries007.tfc.common.fluids.SimpleFluid;
 import net.dries007.tfc.common.fluids.TFCFluids;
 import net.dries007.tfc.common.items.Food;
@@ -22,19 +24,41 @@ import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreFluids;
+import net.gourmand.core.registry.category.CategoryUtil;
 import net.gourmand.core.registry.category.CoreSimpleFluids;
 import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class MixingRecipes extends MixingRecipeGen
 {
+    private static final Map<Food, Food> FLOUR_TO_DOUGH = ImmutableMap.<Food, Food>builder()
+        .put(Food.BARLEY_FLOUR, Food.BARLEY_DOUGH)
+        .put(Food.MAIZE_FLOUR, Food.MAIZE_DOUGH)
+        .put(Food.WHEAT_FLOUR, Food.WHEAT_DOUGH)
+        .put(Food.RYE_FLOUR, Food.RYE_DOUGH)
+        .put(Food.RICE_FLOUR, Food.RICE_DOUGH)
+        .put(Food.OAT_FLOUR, Food.OAT_DOUGH)
+        .build();
+
+    private static final Map<Food, FLFood> FLOUR_TO_FL_DOUGH = ImmutableMap.<Food, FLFood>builder()
+        .put(Food.BARLEY_FLOUR, FLFood.BARLEY_DOUGH)
+        .put(Food.MAIZE_FLOUR, FLFood.MAIZE_DOUGH)
+        .put(Food.WHEAT_FLOUR, FLFood.WHEAT_DOUGH)
+        .put(Food.RYE_FLOUR, FLFood.RYE_DOUGH)
+        .put(Food.RICE_FLOUR, FLFood.RICE_DOUGH)
+        .put(Food.OAT_FLOUR, FLFood.OAT_DOUGH)
+        .build();
+
     public MixingRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
         super(output, registries, AncientGroundCore.MOD_ID);
@@ -191,9 +215,48 @@ public class MixingRecipes extends MixingRecipeGen
                 .output(Items.SUGAR)
                 .requiresHeat(HeatCondition.HEATED)
         );
+
+        for (DyeColor dyeColor : DyeColor.values())
+        {
+            create("dye/" + dyeColor.getSerializedName(), b -> b
+                .require(Fluids.WATER, 1000)
+                .require(CategoryUtil.Color.TO_DYE.get(dyeColor))
+                .output(TFCFluids.COLORED_FLUIDS.get(dyeColor).getSource(), 1000)
+                .requiresHeat(HeatCondition.HEATED)
+            );
+        }
+
+        for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
+        {
+            create("mud/" + soilType.name().toLowerCase(Locale.ROOT), b -> b
+                .require(Fluids.WATER, 1000)
+                .require(soilType.getBlock(SoilBlockType.DIRT).get())
+                .output(soilType.getBlock(SoilBlockType.MUD).get())
+            );
+        }
+
+        for (Food foodType : FLOUR_TO_DOUGH.keySet())
+        {
+            create("dough/flatbread/" + foodType.getSerializedName().replace("_flour", ""), b -> b
+                .require(Fluids.WATER, 100)
+                .require(TFCItems.FOOD.get(foodType))
+                .output(TFCItems.FOOD.get(FLOUR_TO_DOUGH.get(foodType)))
+            );
+        }
         //endregion
 
         //region FirmaLife
+
+        for (Food foodType : FLOUR_TO_FL_DOUGH.keySet())
+        {
+            create("dough/bread/" + foodType.getSerializedName().replace("_flour", ""), b -> b
+                .require(FLFluids.EXTRA_FLUIDS.get(ExtraFluid.YEAST_STARTER).getSource(), 1000)
+                .require(TFCTags.Items.SWEETENERS)
+                .require(TFCItems.FOOD.get(foodType))
+                .output(FLItems.FOODS.get(FLOUR_TO_FL_DOUGH.get(foodType)), 4)
+            );
+        }
+
         create("tomato_sauce_from_cube", b -> b
                 .require(FLItems.FOODS.get(FLFood.TOMATO_SAUCE_MIX))
                 .require(Fluids.WATER, 100)

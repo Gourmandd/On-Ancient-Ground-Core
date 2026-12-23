@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.datagen.providers.tfcData.BuiltinItemHeats;
 import net.gourmand.core.datagen.recipes.CraftingRecipes;
+import net.gourmand.core.datagen.recipes.farmersDelight.CookingPotRecipes;
+import net.gourmand.core.datagen.recipes.farmersDelight.CuttingBoardRecipes;
 import net.gourmand.core.datagen.recipes.firmalife.MixingBowlRecipes;
 import net.gourmand.core.datagen.recipes.firmalife.OvenRecipes;
 import net.gourmand.core.datagen.recipes.spectrum.*;
@@ -32,7 +34,7 @@ public class BuiltinRecipes extends RecipeProvider implements
     QuernRecipes, PotRecipes, MixingBowlRecipes,
     OvenRecipes, LoomRecipes, CinderhearthRecipes,
     LiquidCrystalConvertingRecipes, MidnightSolutionConvertingRecipes, SpiritInstillerRecipes,
-    TitrationBarrelRecipes
+    TitrationBarrelRecipes, CookingPotRecipes, CuttingBoardRecipes
 {
 
     final Set<ResourceLocation> removedRecipes = new HashSet<>();
@@ -42,19 +44,20 @@ public class BuiltinRecipes extends RecipeProvider implements
     // This here, is a dirty hack that allows us to generate a recipe without a 'type' field, which is perfectly legal! As long as
     // we can ensure that the recipe will NEVER pass the condition - aka, if it is using a false condition. This is the most effective
     // way to remove recipes, that generates the least amount of log spam, but NeoForge's condition serializer won't let us not write
-    // a real, actual recipe.
-    final Codec<Unit> emptyRecipeCodec = Codec.STRING
-            .fieldOf("type").codec().listOf()
-            .fieldOf("neoforge:conditions").xmap(l -> Unit.INSTANCE, r -> List.of("neoforge:false")).codec();
-    private final CompletableFuture<?> before;
-    RecipeOutput output;
+    // a real, actual recipe
+    // .
+    private final CompletableFuture<?> BEFORE;
+    final Codec<Unit> EMPTY_RECIPE_CODEC = Codec.STRING
+        .fieldOf("type").codec().listOf()
+        .fieldOf("neoforge:conditions").xmap(l -> Unit.INSTANCE, r -> List.of("neoforge:false")).codec();
 
+    RecipeOutput output;
     HolderLookup.Provider lookup;
 
     public BuiltinRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, CompletableFuture<?> before, BuiltinItemHeats itemHeat)
     {
         super(output, lookup);
-        this.before = CompletableFuture.allOf(before, itemHeat.output());
+        this.BEFORE = CompletableFuture.allOf(before, itemHeat.output());
     }
 
     @Override
@@ -63,6 +66,9 @@ public class BuiltinRecipes extends RecipeProvider implements
         this.output = recipeOutput;
 
         craftingRecipes();
+
+        cookingPotRecipes();
+        cuttingBoardRecipes();
 
         potRecipes();
         anvilRecipes();
@@ -96,12 +102,12 @@ public class BuiltinRecipes extends RecipeProvider implements
     public @NotNull CompletableFuture<?> run(@NotNull CachedOutput output, HolderLookup.@NotNull Provider lookup)
     {
         this.lookup = lookup;
-        return before.thenCompose(v -> CompletableFuture.allOf(
-                super.run(output, lookup),
-                CompletableFuture.allOf(removedRecipes
-                        .stream()
-                        .map(id -> DataProvider.saveStable(output, lookup, emptyRecipeCodec, Unit.INSTANCE, recipePathProvider.json(id)))
-                        .toArray(CompletableFuture[]::new))
+        return BEFORE.thenCompose(v -> CompletableFuture.allOf(
+            super.run(output, lookup),
+            CompletableFuture.allOf(removedRecipes
+                .stream()
+                .map(id -> DataProvider.saveStable(output, lookup, EMPTY_RECIPE_CODEC, Unit.INSTANCE, recipePathProvider.json(id)))
+                .toArray(CompletableFuture[]::new))
         ));
     }
 

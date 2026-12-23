@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T10:44:54.188288004	modpack's processing recipes: mixing
+// 1.21.1	2026-12-21T20:48:29.971145631	modpack's processing recipes: mixing
 77d660ea745ff3e1d757899ef2dc024a725fafa6 data/modpack/recipe/mixing/asurine.json
 17d850dc8c1fc415b5041d59643672f0073e8034 data/modpack/recipe/mixing/butter.json
 dc4cdff107a65be8d73c433fe999f3a526ec016d data/modpack/recipe/mixing/chocolate_chip_cookie_dough.json
@@ -8,6 +8,34 @@ a4831573bef2f65673d7135e1185250e4214731f data/modpack/recipe/mixing/cookie_dough
 2347a42814464c092c02dd29d36a6eed5df6ccb1 data/modpack/recipe/mixing/crimsite.json
 93ca8da1e4719073e1e8e5edb18b7e7ede20506f data/modpack/recipe/mixing/cured_maize.json
 f6aabc5c96cbb63fe9b459ad83b3104dc649b720 data/modpack/recipe/mixing/dark_chocolate_blend.json
+b6b5839f6378ffb4ddc2cb492fde20d509d3b4ba data/modpack/recipe/mixing/dough/bread/barley.json
+2ba078eaa415b72d71b5214d7e16018c313d320d data/modpack/recipe/mixing/dough/bread/maize.json
+30e6a4d384334d017796617c630247604d1e65e9 data/modpack/recipe/mixing/dough/bread/oat.json
+c887ca5da18fa4601c54067f7e5277c5f7e6c1b4 data/modpack/recipe/mixing/dough/bread/rice.json
+7a990f97b18a2d990524f55039efcccecb898f65 data/modpack/recipe/mixing/dough/bread/rye.json
+ea966f7828f797455cfba5c33018053b78d53f50 data/modpack/recipe/mixing/dough/bread/wheat.json
+fdfd02634fed030668999f3303345fbe4624ea98 data/modpack/recipe/mixing/dough/flatbread/barley.json
+41da6a7da8cd0ec6a7c3f58444f746eb09fc27b7 data/modpack/recipe/mixing/dough/flatbread/maize.json
+411c5e7e8a85ca7719ce7f6a336a3e65872c0227 data/modpack/recipe/mixing/dough/flatbread/oat.json
+e1a5729aa91347706964e2095c188973eecc1de7 data/modpack/recipe/mixing/dough/flatbread/rice.json
+09e93523f288bea7f501b0803dbf5bceeefcc665 data/modpack/recipe/mixing/dough/flatbread/rye.json
+737e1ac1b7efbaedc04fed5f92b2fb592545c3be data/modpack/recipe/mixing/dough/flatbread/wheat.json
+1ff6f2f2d8978bcb048d3741ee81bce02383f737 data/modpack/recipe/mixing/dye/black.json
+6522e539648fb78eeee941e7f20bca553ab11569 data/modpack/recipe/mixing/dye/blue.json
+d33cf557862a4d2949bcea8b260c9ff018cb608a data/modpack/recipe/mixing/dye/brown.json
+6ac20827b17cb52e228428de5e8b0427ed0d15a6 data/modpack/recipe/mixing/dye/cyan.json
+6cee7a8a70dc13cbadaf67053f4764f2f8d7dddd data/modpack/recipe/mixing/dye/gray.json
+529a2b3819935aea0653e421093e263fa69e116c data/modpack/recipe/mixing/dye/green.json
+b46b982474270a830f4a77d8e5c1df59e75d6709 data/modpack/recipe/mixing/dye/light_blue.json
+1e019b6b0d7a37b04875bbec79f8f148130a93ea data/modpack/recipe/mixing/dye/light_gray.json
+a278afb31077afc731246ae8496799b880e5f55b data/modpack/recipe/mixing/dye/lime.json
+c4e22e2d5f8f24f2096e7aa82e8e4816e9c749d8 data/modpack/recipe/mixing/dye/magenta.json
+43fec3eca7a0a53a22bc2a322a85c11d2f5f48aa data/modpack/recipe/mixing/dye/orange.json
+4219e78ac8b281bce8c1a7d9de6a41d51935ddef data/modpack/recipe/mixing/dye/pink.json
+ece24ecbce1c9d1ff483cae7f6714daa338e6cc1 data/modpack/recipe/mixing/dye/purple.json
+73ee9d7c21fbd196b03b066072582b4663c8d505 data/modpack/recipe/mixing/dye/red.json
+c15101a51690abf33ec815551a2ad815cfe2b448 data/modpack/recipe/mixing/dye/white.json
+9f72325932388766ca9bf9804aa1e61b7633c850 data/modpack/recipe/mixing/dye/yellow.json
 1013bb6fd60aa4fcad43fdc02c57a8a361a09334 data/modpack/recipe/mixing/egg.json
 1c4df58ff34b74f4dde07099aff220802894fbd8 data/modpack/recipe/mixing/filtered_shale_clay_slurry.json
 6fbe8f3eca90934d2a43a8894d03aec4ce58db2b data/modpack/recipe/mixing/glue.json
@@ -20,6 +48,14 @@ b53865e7d1101ae940eca9348e089d6afbcdb73a data/modpack/recipe/mixing/limewater_li
 e7505b29e3d94f3d2aed01fe0d3ba2975933a3a5 data/modpack/recipe/mixing/lye.json
 f3a0857da83020753c061b82dd15adc808061c4d data/modpack/recipe/mixing/milk_chocolate_blend.json
 51df13e91af5825750aa1f5aae1f8945d0305c5a data/modpack/recipe/mixing/mortar.json
+ea3872137b2c4e796be8de4805cbd95458c2daf7 data/modpack/recipe/mixing/mud/alfisol.json
+03a609cf2916b964000966fb26d472495602e1c4 data/modpack/recipe/mixing/mud/andisol.json
+e7330dacb226afb9f18d5129913dbcf86ae524d6 data/modpack/recipe/mixing/mud/aridisol.json
+fea7a6778dd9d17fdeaa8421cc885ee3cfbf4cab data/modpack/recipe/mixing/mud/entisol.json
+493ed43bdca88e89f8159a6df03226d0e1e28173 data/modpack/recipe/mixing/mud/fluvisol.json
+537f08b5129ed86b742c355d8eb6d18f5132f7e7 data/modpack/recipe/mixing/mud/mollisol.json
+d8ec0950f3c4e0eacc388430d3b87aa7a7a5fea5 data/modpack/recipe/mixing/mud/oxisol.json
+7f365f3f65b15a69a769643f134d4cf5d9c707dc data/modpack/recipe/mixing/mud/podzol.json
 fca1a38a509505f0c020f10dc308bbf0f2e748b5 data/modpack/recipe/mixing/olive_oil_water.json
 0abee826ac727d127a03539ade934afa79414dd7 data/modpack/recipe/mixing/pie_dough.json
 875d4feeedd71f3898429059ebb87b1e8d6e4d9a data/modpack/recipe/mixing/pizza_dough.json

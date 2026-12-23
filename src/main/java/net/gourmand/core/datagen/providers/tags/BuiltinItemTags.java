@@ -13,6 +13,8 @@ import com.simibubi.create.AllTags;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
 import com.simibubi.create.content.decoration.palettes.PaletteBlockPattern;
 import com.teammoeg.caupona.CPTags;
+import com.therighthon.afc.common.blocks.AFCBlocks;
+import com.therighthon.afc.common.blocks.AFCWood;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.vomiter.survivorsdelight.data.tags.SDTags;
 import de.dafuqs.spectrum.SpectrumCommon;
@@ -20,13 +22,17 @@ import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import de.dafuqs.spectrum.registries.SpectrumItemTags;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blocks.DecorationBlockHolder;
 import net.dries007.tfc.common.blocks.GroundcoverBlockType;
+import net.dries007.tfc.common.blocks.SandstoneBlockType;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.crop.Crop;
 import net.dries007.tfc.common.blocks.plant.Plant;
 import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.rock.RockCategory;
+import net.dries007.tfc.common.blocks.soil.SandBlockType;
+import net.dries007.tfc.common.blocks.soil.SoilBlockType;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.items.Food;
 import net.dries007.tfc.common.items.Powder;
@@ -104,6 +110,7 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         generateMisc();
         generateMultiblock();
         generateTagEntryRemovals();
+        generateCuttingTags();
     }
 
     private void generateMetal()
@@ -1605,6 +1612,45 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
         tag(ItemTags.FISHES).replace()
             .addTag(CoreTags.Items.FOODS_FISH);
 
+        for (Wood woodType : Wood.values())
+        {
+            tag(CoreTags.Items.BLADED_AXLES)
+                .add(getKey(TFCBlocks.WOODS.get(woodType).get(Wood.BlockType.BLADED_AXLE).get()));
+        }
+
+        for (AFCWood woodType : AFCWood.values())
+        {
+            tag(CoreTags.Items.BLADED_AXLES)
+                .add(getKey(AFCBlocks.WOODS.get(woodType).get(Wood.BlockType.BLADED_AXLE).get()));
+        }
+
+        for (Metal metalType : Metal.values())
+        {
+            if (metalType.allParts())
+            {
+                for (Wood woodType : Wood.values())
+                {
+                    tag(CoreTags.Items.HANGING_SIGNS.get(metalType))
+                        .add(getKey(TFCBlocks.WALL_HANGING_SIGNS.get(woodType).get(metalType).get()));
+                }
+
+                for (AFCWood woodType : AFCWood.values())
+                {
+                    tag(CoreTags.Items.HANGING_SIGNS.get(metalType))
+                        .add(getKey(AFCBlocks.WALL_HANGING_SIGNS.get(woodType).get(metalType).get()));
+                }
+            }
+        }
+
+        for (Ore oreType : Ore.values())
+        {
+            if (oreType.hasPowder() && oreType.isGraded())
+            {
+                tag(CoreTags.Items.METAL_ORE_POWDERS)
+                    .add(TFCItems.ORE_POWDERS.get(oreType).key());
+            }
+        }
+
         //region Upright On Belt
         for (FarmersDelightData.Meals food : FarmersDelightData.Meals.values())
         {
@@ -1949,6 +1995,94 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
             .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_RED.asItem()))
             .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_GREEN.asItem()))
             .remove(getKey(com.phantomwing.rusticdelight.item.ModItems.BELL_PEPPER_YELLOW.asItem()));
+    }
+
+    private void generateCuttingTags()
+    {
+        for (DyeColor dyeColor : DyeColor.values())
+        {
+            DecorationBlockHolder bricks = TFCBlocks.ALABASTER_BRICK_DECORATIONS.get(dyeColor);
+            DecorationBlockHolder polished = TFCBlocks.ALABASTER_POLISHED_DECORATIONS.get(dyeColor);
+
+            tag(CoreTags.Items.CUTTING_INTO_ALABASTER_BRICK)
+                .add(getKey(TFCBlocks.ALABASTER_BRICKS.get(dyeColor).get()))
+                .add(getKey(bricks.slab().get()))
+                .add(getKey(bricks.stair().get()))
+                .add(getKey(bricks.wall().get()))
+                .add(getKey(TFCBlocks.POLISHED_ALABASTER.get(dyeColor).get()))
+                .add(getKey(polished.slab().get()))
+                .add(getKey(polished.stair().get()))
+                .add(getKey(polished.wall().get()));
+
+            tag(CoreTags.Items.CUTTING_INTO_GYPSUM)
+                .add(getKey(TFCBlocks.RAW_ALABASTER.get(dyeColor).get()));
+        }
+
+        tag(CoreTags.Items.CUTTING_INTO_ALABASTER_BRICK)
+            .add(getKey(TFCBlocks.PLAIN_ALABASTER_BRICKS.get()))
+            .add(getKey(TFCBlocks.PLAIN_POLISHED_ALABASTER.get()));
+
+        tag(CoreTags.Items.CUTTING_INTO_GYPSUM)
+            .add(getKey(TFCBlocks.PLAIN_ALABASTER.get()));
+
+        for (Rock rockType : Rock.values())
+        {
+            DecorationBlockHolder standard = TFCBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.BRICKS);
+            DecorationBlockHolder mossy = TFCBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.MOSSY_BRICKS);
+            DecorationBlockHolder cracked = TFCBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.CRACKED_BRICKS);
+            DecorationBlockHolder smooth = TFCBlocks.ROCK_DECORATIONS.get(rockType).get(Rock.BlockType.SMOOTH);
+
+            tag(CoreTags.Items.CUTTING_INTO_ROCK_BRICK_TFC.get(rockType))
+                .add(getKey(rockType.getBlock(Rock.BlockType.BRICKS).get()))
+                .add(getKey(standard.slab().get()))
+                .add(getKey(standard.stair().get()))
+                .add(getKey(standard.wall().get()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.MOSSY_BRICKS).get()))
+                .add(getKey(mossy.slab().get()))
+                .add(getKey(mossy.stair().get()))
+                .add(getKey(mossy.wall().get()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.CRACKED_BRICKS).get()))
+                .add(getKey(cracked.slab().get()))
+                .add(getKey(cracked.stair().get()))
+                .add(getKey(cracked.wall().get()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.SMOOTH).get()))
+                .add(getKey(smooth.slab().get()))
+                .add(getKey(smooth.stair().get()))
+                .add(getKey(smooth.wall().get()))
+                .add(getKey(rockType.getBlock(Rock.BlockType.CHISELED).get()));
+        }
+
+        for (SoilBlockType.Variant soilType : SoilBlockType.Variant.values())
+        {
+            DecorationBlockHolder variants = TFCBlocks.MUD_BRICK_DECORATIONS.get(soilType);
+
+            tag(CoreTags.Items.CUTTING_INTO_MUD_BRICK.get(soilType))
+                .add(getKey(TFCBlocks.SOIL.get(SoilBlockType.MUD_BRICKS).get(soilType).get()))
+                .add(getKey(variants.slab().get()))
+                .add(getKey(variants.stair().get()))
+                .add(getKey(variants.wall().get()));
+        }
+
+        for (SandBlockType sandType : SandBlockType.values())
+        {
+            DecorationBlockHolder cut = TFCBlocks.SANDSTONE_DECORATIONS.get(sandType).get(SandstoneBlockType.CUT);
+            DecorationBlockHolder smooth = TFCBlocks.SANDSTONE_DECORATIONS.get(sandType).get(SandstoneBlockType.SMOOTH);
+            DecorationBlockHolder raw = TFCBlocks.SANDSTONE_DECORATIONS.get(sandType).get(SandstoneBlockType.RAW);
+
+            tag(CoreTags.Items.CUTTING_INTO_SAND.get(sandType))
+                .add(getKey(TFCBlocks.SANDSTONE.get(sandType).get(SandstoneBlockType.CUT).get()))
+                .add(getKey(cut.slab().get()))
+                .add(getKey(cut.stair().get()))
+                .add(getKey(cut.wall().get()))
+                .add(getKey(TFCBlocks.SANDSTONE.get(sandType).get(SandstoneBlockType.SMOOTH).get()))
+                .add(getKey(smooth.slab().get()))
+                .add(getKey(smooth.stair().get()))
+                .add(getKey(smooth.wall().get()))
+                .add(getKey(TFCBlocks.SANDSTONE.get(sandType).get(SandstoneBlockType.RAW).get()))
+                .add(getKey(raw.slab().get()))
+                .add(getKey(raw.stair().get()))
+                .add(getKey(raw.wall().get()));
+        }
     }
 
     //region Methods

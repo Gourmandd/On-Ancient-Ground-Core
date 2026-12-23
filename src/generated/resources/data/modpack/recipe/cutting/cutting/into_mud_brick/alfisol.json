@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "modpack:cutting/into_mud_brick/alfisol"
+    }
+  ],
+  "result": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "tfc:mud_brick/alfisol"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.mud_bricks.break"
+  },
+  "tool": {
+    "tag": "minecraft:pickaxes"
+  }
+}

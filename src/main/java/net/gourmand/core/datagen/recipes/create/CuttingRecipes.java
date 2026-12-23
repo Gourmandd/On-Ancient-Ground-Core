@@ -53,7 +53,7 @@ public class CuttingRecipes extends CuttingRecipeGen
         {
             create(CoreItems.LUMBER.get(woodType).getId().getPath(), b -> b
                     .duration(CUTTING_TIME)
-                    .require(woodType.getPlanks())
+                    .require(woodType.getBlock(Wood.BlockType.PLANKS).get())
                     .output(CoreItems.LUMBER.get(woodType).get(), 4)
             );
         }

@@ -9,10 +9,12 @@ import net.gourmand.core.datagen.providers.tfcData.BuiltInKnappingTypes;
 import net.gourmand.core.datagen.recipes.Recipes;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CoreClay;
+import net.gourmand.core.util.modData.CauponaData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.rtc.hammertime.common.items.ModItems;
 
 import java.util.Map;
 import java.util.Optional;
@@ -59,6 +61,9 @@ public interface KnappingRecipes extends Recipes
             clayKnapping(clayType, CoreClay.ItemType.SWORD_BLADE, "  XXX", "   XX", "X   X", "XX  X", "XXXX ");
             clayKnapping(clayType, CoreClay.ItemType.SCYTHE_BLADE, "XXXXX", "X    ", "    X", "  XXX", "XXXXX");
             clayKnapping(clayType, MAP.get(CoreClay.ItemType.BELL).get(), "XXXXX", "XX XX", "X   X", "X   X", "X   X");
+
+            clayKnapping(clayType, "/" + clayType.getSerializedName(), ModItems.EXCAVATOR_HEAD_MOLD.get(), 1, false, "XXXXX", "X   X", "X   X", "X   X", "X   X");
+            clayKnapping(clayType, "/" + clayType.getSerializedName(), ModItems.SLEDGEHAMMER_HEAD_MOLD.get(), 1, false, "  XXX", "    X", "X   X", "X    ", "XXX  ");
         }
 
         fireClayKnapping(CoreItems.UNFIRED_FIRE_MOLDS.get(Metal.ItemType.AXE_HEAD).get(), "X XXX", "    X", "     ", "    X", "X XXX");
@@ -74,6 +79,9 @@ public interface KnappingRecipes extends Recipes
         fireClayKnapping(CoreItems.UNFIRED_FIRE_MOLDS.get(Metal.ItemType.SHOVEL_HEAD).get(), "X   X", "X   X", "X   X", "X   X", "XX XX");
         fireClayKnapping(CoreItems.UNFIRED_FIRE_MOLDS.get(Metal.ItemType.SWORD_BLADE).get(), "  XXX", "   XX", "X   X", "XX  X", "XXXX ");
         fireClayKnapping(CoreItems.UNFIRED_FIRE_MOLDS.get(Metal.ItemType.SCYTHE_BLADE).get(), "XXXXX", "X    ", "    X", "  XXX", "XXXXX");
+
+        clayKnapping(CauponaData.References.Items.CLAY_CISTERN.value(), "XX XX", "X   X", "X   X", "X   X", " XXX ");
+        clayKnapping(CauponaData.References.Items.CLAY_PORTABLE_BRAZIER.value(), "X   X", " XXX ", "X   X", "X   X", " XXX ");
     }
 
     private void clayKnapping(CoreClay clayType, CoreClay.ItemType output, String... pattern)
@@ -98,14 +106,28 @@ public interface KnappingRecipes extends Recipes
 
     private void clayKnapping(CoreClay clayType, String suffix, ItemLike output, int count, boolean defaultOn, String... pattern)
     {
-        add(nameOf(output) + (suffix.isEmpty() ? "" : "_" + suffix),
+        if (suffix.startsWith("/"))
+        {
+            add(nameOf(output) + suffix,
                 new KnappingRecipe(
-                        KnappingType.MANAGER.getCheckedReference(Helpers.identifier(clayType.getSerializedName())),
-                        KnappingPattern.from(defaultOn, pattern),
-                        Optional.empty(),
-                        new ItemStack(output, count)
+                    KnappingType.MANAGER.getCheckedReference(Helpers.identifier(clayType.getSerializedName())),
+                    KnappingPattern.from(defaultOn, pattern),
+                    Optional.empty(),
+                    new ItemStack(output, count)
                 )
-        );
+            );
+        }
+        else
+        {
+            add(nameOf(output) + (suffix.isEmpty() ? "" : "_" + suffix),
+                new KnappingRecipe(
+                    KnappingType.MANAGER.getCheckedReference(Helpers.identifier(clayType.getSerializedName())),
+                    KnappingPattern.from(defaultOn, pattern),
+                    Optional.empty(),
+                    new ItemStack(output, count)
+                )
+            );
+        }
     }
     private void fireClayKnapping(ItemLike output, String... pattern)
     {
@@ -114,6 +136,16 @@ public interface KnappingRecipes extends Recipes
                 KnappingPattern.from(true, pattern),
                 Optional.empty(),
                 new ItemStack(output, 1)
+        ));
+    }
+
+    private void clayKnapping(ItemLike output, String... pattern)
+    {
+        add(nameOf(output), new KnappingRecipe(
+            KnappingType.MANAGER.getCheckedReference(BuiltInKnappingTypes.CLAY),
+            KnappingPattern.from(true, pattern),
+            Optional.empty(),
+            new ItemStack(output, 1)
         ));
     }
 }

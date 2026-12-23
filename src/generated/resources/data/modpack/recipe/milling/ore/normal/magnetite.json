@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "tfc:ore/normal_magnetite"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "chance": 0.25,
+      "id": "create:crushed_raw_iron"
+    }
+  ]
+}

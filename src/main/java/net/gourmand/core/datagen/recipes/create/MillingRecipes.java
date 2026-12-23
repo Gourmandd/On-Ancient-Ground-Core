@@ -1,6 +1,10 @@
 package net.gourmand.core.datagen.recipes.create;
 
 import architectspalette.core.registry.APItems;
+import com.eerussianguy.firmalife.common.blocks.FLBlocks;
+import com.eerussianguy.firmalife.common.items.FLItems;
+import com.google.common.collect.ImmutableMap;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.MillingRecipeGen;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.SandstoneBlockType;
@@ -12,6 +16,7 @@ import net.dries007.tfc.common.items.Food;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.gourmand.core.AncientGroundCore;
+import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
 import net.gourmand.core.registry.category.CategoryUtil;
 import net.gourmand.core.registry.category.CoreOres;
@@ -25,11 +30,37 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 @SuppressWarnings("SameParameterValue")
 public class MillingRecipes extends MillingRecipeGen
 {
+
+    public static final Map<Ore, Item> METAL_ORE_TO_CRUSHED_ORE = ImmutableMap.<Ore, Item>builder()
+        .put(Ore.BISMUTHINITE, AllItems.CRUSHED_URANIUM.asItem())
+        .put(Ore.CASSITERITE, AllItems.CRUSHED_URANIUM.asItem())
+        .put(Ore.GARNIERITE, AllItems.CRUSHED_URANIUM.asItem())
+        .put(Ore.HEMATITE, AllItems.CRUSHED_IRON.asItem())
+        .put(Ore.LIMONITE, AllItems.CRUSHED_IRON.asItem())
+        .put(Ore.MAGNETITE, AllItems.CRUSHED_IRON.asItem())
+        .put(Ore.NATIVE_COPPER, AllItems.CRUSHED_COPPER.asItem())
+        .put(Ore.TETRAHEDRITE, AllItems.CRUSHED_COPPER.asItem())
+        .put(Ore.MALACHITE, AllItems.CRUSHED_COPPER.asItem())
+        .put(Ore.NATIVE_GOLD, AllItems.CRUSHED_GOLD.asItem())
+        .put(Ore.NATIVE_SILVER, AllItems.CRUSHED_SILVER.asItem())
+        .put(Ore.SPHALERITE, AllItems.CRUSHED_ZINC.asItem())
+        //chromite -> crushed_bauxite.
+        //galena -> crushed_lead.
+        .build();
+
+    public static final float SMALL_ORE_CHANCE = 0.1f;
+    public static final Map<Ore.Grade, Float> GRADE_TO_CHANCE = ImmutableMap.<Ore.Grade, Float>builder()
+        .put(Ore.Grade.POOR, 0.15f)
+        .put(Ore.Grade.NORMAL, 0.25f)
+        .put(Ore.Grade.RICH, 0.35f)
+        .build();
+
 
     public static int NORMAL_TIME = 200;
     public static int LONG_TIME = 400;
@@ -65,6 +96,51 @@ public class MillingRecipes extends MillingRecipeGen
                 );
             }
         }
+
+        for (Ore oreType : METAL_ORE_TO_CRUSHED_ORE.keySet())
+        {
+            for (Ore.Grade grade : Ore.Grade.values())
+            {
+                create("ore/" + grade.name().toLowerCase(Locale.ROOT) + "/" + oreType.name().toLowerCase(Locale.ROOT), b -> b
+                    .require(TFCItems.GRADED_ORES.get(oreType).get(grade))
+                    .duration(LONG_TIME)
+                    .output(GRADE_TO_CHANCE.get(grade), METAL_ORE_TO_CRUSHED_ORE.get(oreType))
+                );
+            }
+
+            create("ore/small/" + oreType.name().toLowerCase(Locale.ROOT), b -> b
+                .require(TFCBlocks.SMALL_ORES.get(oreType))
+                .duration(LONG_TIME)
+                .output(SMALL_ORE_CHANCE, METAL_ORE_TO_CRUSHED_ORE.get(oreType))
+            );
+        }
+
+        for (Ore.Grade grade : Ore.Grade.values())
+        {
+            create("ore/" + grade.name().toLowerCase(Locale.ROOT) + "/chromite", b -> b
+                .require(FLItems.CHROMIUM_ORES.get(grade))
+                .duration(LONG_TIME)
+                .output(GRADE_TO_CHANCE.get(grade), AllItems.CRUSHED_BAUXITE)
+            );
+
+            create("ore/" + grade.name().toLowerCase(Locale.ROOT) + "/galena", b -> b
+                .require(CoreItems.GRADED_ORES.get(CoreOres.GALENA).get(CoreOres.getGrade(grade)).get())
+                .duration(LONG_TIME)
+                .output(GRADE_TO_CHANCE.get(grade), AllItems.CRUSHED_LEAD)
+            );
+        }
+
+        create("ore/small/chromite", b -> b
+            .require(FLBlocks.SMALL_CHROMITE)
+            .duration(LONG_TIME)
+            .output(SMALL_ORE_CHANCE, AllItems.CRUSHED_BAUXITE)
+        );
+
+        create("ore/small/galena", b -> b
+            .require(CoreBlocks.SMALL_ORES.get(CoreOres.GALENA).get())
+            .duration(LONG_TIME)
+            .output(SMALL_ORE_CHANCE, AllItems.CRUSHED_LEAD)
+        );
     }
 
     private void generateMisc()

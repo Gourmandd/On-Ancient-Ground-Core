@@ -7,7 +7,6 @@ import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.items.Food;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
-import net.dries007.tfc.util.Helpers;
 import net.gourmand.core.registry.category.CoreTags;
 import net.gourmand.core.util.CoreHelpers;
 import net.minecraft.core.Holder;
@@ -26,7 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.function.Supplier;
 
 import static net.gourmand.core.util.CoreHelpers.notRotten;
 
@@ -113,6 +112,7 @@ public class CauponaData
         private final String serializedName;
         private final List<Ingredient> ingredients;
         private final SoupBase base;
+        private final Holder.Reference<Fluid> holder;
 
         Soup(SoupBase base, List<Ingredient> ingredients)
         {
@@ -121,7 +121,7 @@ public class CauponaData
 
         Soup(SoupBase base, List<Ingredient> ingredients, boolean isSpiced)
         {
-            // List itself is seemingly immutable.
+            // List is immutable.
             ArrayList<Ingredient> inputs = new ArrayList<>(ingredients);
             if (isSpiced)
             {
@@ -131,6 +131,7 @@ public class CauponaData
             this.serializedName = name().toLowerCase(Locale.ROOT);
             this.base = base;
             this.ingredients = inputs;
+            this.holder = CoreHelpers.getFluidReference(CPMain.MODID, serializedName);
         }
 
         public SizedFluidIngredient getBase()
@@ -140,7 +141,7 @@ public class CauponaData
 
         public Holder.Reference<Fluid> getFluid()
         {
-            return References.Fluids.SOUP.get(this);
+            return holder;
         }
 
         public List<Ingredient> getIngredients()
@@ -153,47 +154,73 @@ public class CauponaData
         {
             return serializedName;
         }
+    }
 
-        private static class Ingredients
+    public enum Meals implements StringRepresentable, MealType
+    {
+        SEARED_POULTRY(List.of(Ingredients.FOWL, Ingredients.FOWL, Ingredients.CABBAGE, Ingredients.ONION, Ingredients.SALT)),
+        SEARED_FILLET(List.of(Ingredients.FISH, Ingredients.FISH, Ingredients.CABBAGE, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_VEGETABLES(List.of(Ingredients.VEGETABLES, Ingredients.VEGETABLES, Ingredients.VEGETABLES, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_SEAFOOD(List.of(Ingredients.FISH, Ingredients.FISH, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_ROOTS(List.of(Ingredients.ROOT_VEGETABLES, Ingredients.ROOT_VEGETABLES, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_MUSHROOMS(List.of(Ingredients.EDIBLE_MUSHROOMS, Ingredients.EDIBLE_MUSHROOMS, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_MEAT(List.of(Ingredients.RED_MEAT, Ingredients.RED_MEAT, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_GREENS(List.of(Ingredients.CABBAGE, Ingredients.CABBAGE, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        SAUTEED_BEEF(List.of(Ingredients.BEEF, Ingredients.BEEF, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT)),
+        HUEVOS_PERICOS(List.of(Ingredients.EGG, Ingredients.EGG, Ingredients.TOMATO, Ingredients.ONION, Ingredients.SALT));
+
+        private final String serializedName;
+        private final List<Ingredient> ingredients;
+        private final Holder.Reference<Item> holder;
+        private static final int COOKING_TIME = 200;
+        private static final float COOKING_EXPERIENCE = 2.0f;
+
+        Meals(List<Ingredient> ingredients)
         {
-            public static Ingredient BREAD = notRotten(Ingredient.of(Tags.Items.FOODS_BREAD));
-            public static Ingredient VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_FULL_VEGETABLES));
-            public static Ingredient ROOT_VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_ROOT_VEGETABLES));
-            public static Ingredient CRUSTACEANS = notRotten(Ingredient.of(CPTags.Items.CRUSTACEANS));
-            public static Ingredient BEET = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.BEET)));
-            public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.FOODS_RICE));
-            public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_RED_MEAT));
-            public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS));
-            public static Ingredient EGG = notRotten(Ingredient.of(Items.EGG));
-            public static Ingredient SWEETENERS = notRotten(Ingredient.of(TFCTags.Items.SWEETENERS));
-            public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FOODS_FISH));
-            public static Ingredient FOWL = notRotten(Ingredient.of(CoreTags.Items.FOODS_FOWL));
-            public static Ingredient BEEF = notRotten(Ingredient.of(CoreTags.Items.FOODS_BEEF));
-            public static Ingredient FLOUR = notRotten(Ingredient.of(CoreTags.Items.FOODS_FLOUR));
-            public static Ingredient FRUIT = notRotten(Ingredient.of(Tags.Items.FOODS_FRUIT));
-            public static Ingredient PUMPKIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_PUMPKIN));
-            public static Ingredient GRAIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_GRAIN));
-            public static Ingredient WALNUT = notRotten(Ingredient.of(References.Items.WALNUT.value()));
-            public static Ingredient WOLFBERRIES = notRotten(Ingredient.of(References.Items.WOLFBERRIES.value()));
-            public static Ingredient ICE_SHAVINGS = Ingredient.of(FLItems.ICE_SHAVINGS);
-            public static Ingredient SEAWEED = Ingredient.of(CoreTags.Items.FOODS_SEAWEED);
-            public static Ingredient SAVOURY_SPICES = notRotten(Ingredient.of(CoreTags.Items.SAVOURY_SPICES));
-            public static Ingredient SALT = Ingredient.of(TFCItems.POWDERS.get(Powder.SALT));
-            public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_MEATS));
+            this.serializedName = name().toLowerCase(Locale.ROOT);
+            this.ingredients = ingredients;
+            this.holder = CoreHelpers.getItemReference(CPMain.MODID, serializedName);
+        }
+
+        public Holder.Reference<Item> getResultItem()
+        {
+            return holder;
+        }
+
+        public Supplier<Item> getContainer()
+        {
+            return () -> Items.BOWL;
+        }
+
+        public int getCookingTime()
+        {
+            return COOKING_TIME;
+        }
+
+        public float getCookingExperience()
+        {
+            return COOKING_EXPERIENCE;
+        }
+
+        public List<Ingredient> getIngredients()
+        {
+            return ingredients;
+        }
+
+        @Override
+        public @NotNull String getSerializedName()
+        {
+            return serializedName;
         }
     }
 
     public static class References
     {
-        // technically, the "SOUP" map also has these, but we want a reference to these as the SoupBase enum is needed to construct to Soup enum.
-        // its also not in the Fluids subclass as to not load it, whilst the enum's is not fully constructed
-        public static final Holder.Reference<Fluid> SCALDED_MILK = getFluidReference("scalded_milk");
-        public static final Holder.Reference<Fluid> STOCK = getFluidReference("stock");
-        public static final Holder.Reference<Fluid> NAIL_SOUP = getFluidReference("nail_soup");
-
         public static class Items
         {
             public static final Holder.Reference<Item> LATERES = getItemReference("lateres");
+            public static final Holder.Reference<Item> CLAY_CISTERN = getItemReference("clay_cistern");
+            public static final Holder.Reference<Item> CLAY_PORTABLE_BRAZIER = getItemReference("clay_portable_brazier");
 
             public static final Holder.Reference<Item> WOLFBERRY_LEAVES = getItemReference("fresh_wolfberry_leaves");
             public static final Holder.Reference<Item> WOLFBERRIES = getItemReference("wolfberries");
@@ -208,7 +235,12 @@ public class CauponaData
 
         public static class Fluids
         {
-            public static final Map<Soup, Holder.Reference<Fluid>> SOUP = Helpers.mapOf(Soup.class, soup -> getFluidReference(soup.getSerializedName()));
+            // The Soup enum also has these three.
+            // but we want a reference to these to construct the SoupBase enum needed to then construct to Soup enum.
+            public static final Holder.Reference<Fluid> SCALDED_MILK = getFluidReference("scalded_milk");
+            public static final Holder.Reference<Fluid> STOCK = getFluidReference("stock");
+            public static final Holder.Reference<Fluid> NAIL_SOUP = getFluidReference("nail_soup");
+
             public static final Holder.Reference<Fluid> BONE_GELATIN = getFluidReference("bone_gelatin");
         }
 
@@ -246,9 +278,9 @@ public class CauponaData
 
     private enum SoupBase
     {
-        SCALDED_MILK(FluidIngredient.of(References.SCALDED_MILK.value())),
-        STOCK(FluidIngredient.of(References.STOCK.value())),
-        NAIL_SOUP(FluidIngredient.of(References.NAIL_SOUP.value())),
+        SCALDED_MILK(FluidIngredient.of(References.Fluids.SCALDED_MILK.value())),
+        STOCK(FluidIngredient.of(References.Fluids.STOCK.value())),
+        NAIL_SOUP(FluidIngredient.of(References.Fluids.NAIL_SOUP.value())),
         WATER(FluidIngredient.of(Fluids.WATER)),
         MILK(FluidIngredient.tag(Tags.Fluids.MILK));
 
@@ -263,5 +295,49 @@ public class CauponaData
         {
             return base;
         }
+    }
+
+    public interface MealType extends StringRepresentable
+    {
+        Holder.Reference<Item> getResultItem();
+
+        Supplier<Item> getContainer();
+
+        int getCookingTime();
+
+        float getCookingExperience();
+
+        List<Ingredient> getIngredients();
+    }
+
+    private static class Ingredients
+    {
+        public static Ingredient BREAD = notRotten(Ingredient.of(Tags.Items.FOODS_BREAD));
+        public static Ingredient VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_FULL_VEGETABLES));
+        public static Ingredient ROOT_VEGETABLES = notRotten(Ingredient.of(CoreTags.Items.FOODS_ROOT_VEGETABLES));
+        public static Ingredient CRUSTACEANS = notRotten(Ingredient.of(CPTags.Items.CRUSTACEANS));
+        public static Ingredient BEET = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.BEET)));
+        public static Ingredient CABBAGE = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.CABBAGE)));
+        public static Ingredient ONION = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.ONION)));
+        public static Ingredient TOMATO = notRotten(Ingredient.of(TFCItems.FOOD.get(Food.TOMATO)));
+        public static Ingredient RICE = notRotten(Ingredient.of(CoreTags.Items.FOODS_RICE));
+        public static Ingredient RED_MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_RED_MEAT));
+        public static Ingredient EDIBLE_MUSHROOMS = notRotten(Ingredient.of(CoreTags.Items.FOODS_EDIBLE_MUSHROOMS));
+        public static Ingredient EGG = notRotten(Ingredient.of(Items.EGG));
+        public static Ingredient SWEETENERS = notRotten(Ingredient.of(TFCTags.Items.SWEETENERS));
+        public static Ingredient FISH = notRotten(Ingredient.of(CoreTags.Items.FOODS_FISH));
+        public static Ingredient FOWL = notRotten(Ingredient.of(CoreTags.Items.FOODS_FOWL));
+        public static Ingredient BEEF = notRotten(Ingredient.of(CoreTags.Items.FOODS_BEEF));
+        public static Ingredient FLOUR = notRotten(Ingredient.of(CoreTags.Items.FOODS_FLOUR));
+        public static Ingredient FRUIT = notRotten(Ingredient.of(Tags.Items.FOODS_FRUIT));
+        public static Ingredient PUMPKIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_PUMPKIN));
+        public static Ingredient GRAIN = notRotten(Ingredient.of(CoreTags.Items.FOODS_GRAIN));
+        public static Ingredient WALNUT = notRotten(Ingredient.of(References.Items.WALNUT.value()));
+        public static Ingredient WOLFBERRIES = notRotten(Ingredient.of(References.Items.WOLFBERRIES.value()));
+        public static Ingredient ICE_SHAVINGS = Ingredient.of(FLItems.ICE_SHAVINGS);
+        public static Ingredient SEAWEED = Ingredient.of(CoreTags.Items.FOODS_SEAWEED);
+        public static Ingredient SAVOURY_SPICES = notRotten(Ingredient.of(CoreTags.Items.SAVOURY_SPICES));
+        public static Ingredient SALT = Ingredient.of(TFCItems.POWDERS.get(Powder.SALT));
+        public static Ingredient MEAT = notRotten(Ingredient.of(CoreTags.Items.FOODS_MEATS));
     }
 }

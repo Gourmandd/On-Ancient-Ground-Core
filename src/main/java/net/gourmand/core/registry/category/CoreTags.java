@@ -3,6 +3,9 @@ package net.gourmand.core.registry.category;
 import com.teammoeg.caupona.CPMain;
 import de.dafuqs.spectrum.SpectrumCommon;
 import net.dries007.tfc.TerraFirmaCraft;
+import net.dries007.tfc.common.blocks.rock.Rock;
+import net.dries007.tfc.common.blocks.soil.SandBlockType;
+import net.dries007.tfc.common.blocks.soil.SoilBlockType;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.Metal;
@@ -326,24 +329,59 @@ public class CoreTags
 
         //endregion
 
+        //region Recipe
+        public static final Map<Rock, TagKey<Item>> CUTTING_INTO_ROCK_BRICK_TFC = Helpers.mapOf(
+            Rock.class,
+            rockType -> tag(AncientGroundCore.MOD_ID,"cutting/into_rock_brick/" + rockType.getSerializedName())
+        );
+
+        /*
+        public static final Map<CoreRocks, TagKey<Item>> CUTTING_INTO_ROCK_BRICK_CORE = Helpers.mapOf(
+            CoreRocks.class,
+            rockType -> tag("cutting/into_rock_brick/" + rockType)
+        );
+         */
+
+        public static final Map<SoilBlockType.Variant, TagKey<Item>> CUTTING_INTO_MUD_BRICK = Helpers.mapOf(
+            SoilBlockType.Variant.class,
+            soilType -> tag(AncientGroundCore.MOD_ID,"cutting/into_mud_brick/" + soilType.name().toLowerCase(Locale.ROOT))
+        );
+
+        public static final Map<SandBlockType, TagKey<Item>> CUTTING_INTO_SAND = Helpers.mapOf(
+            SandBlockType.class,
+            sandType -> tag(AncientGroundCore.MOD_ID,"cutting/into_sand/" + sandType.name().toLowerCase(Locale.ROOT))
+        );
+
+        public static final Map<Metal, TagKey<Item>> HANGING_SIGNS = Helpers.mapOf(
+            Metal.class,
+            Metal::allParts,
+            metalType -> tag(AncientGroundCore.MOD_ID,"hanging_signs/" + metalType.getSerializedName())
+        );
+
+        public static final TagKey<Item> CUTTING_INTO_ALABASTER_BRICK = tag(AncientGroundCore.MOD_ID, "cutting/into_alabaster_brick");
+        public static final TagKey<Item> CUTTING_INTO_GYPSUM = tag(AncientGroundCore.MOD_ID, "cutting/into_gypsum");
+
+        public static final TagKey<Item> BLADED_AXLES = tag(AncientGroundCore.MOD_ID, "bladed_axles");
+        public static final TagKey<Item> METAL_ORE_POWDERS = tag(AncientGroundCore.MOD_ID, "metal_ore_powders");
         public static final TagKey<Item> HARD_STONE = tag(AncientGroundCore.MOD_ID, "hard_stone");
         public static final TagKey<Item> HARD_SMOOTH_STONE = tag(AncientGroundCore.MOD_ID, "hard_smooth_stone");
-        public static final TagKey<Item> GEMSTONE_BLOCKS = tag(AncientGroundCore.MOD_ID, "gemstone_blocks");
         public static final TagKey<Item> COPPER_BLOCKS = tag(AncientGroundCore.MOD_ID, "copper_blocks");
         public static final TagKey<Item> CLOTH = tag(AncientGroundCore.MOD_ID, "cloth");
-        public static final TagKey<Item> CANNON_PIECES = tag(AncientGroundCore.MOD_ID, "cannon_pieces");
-        public static final TagKey<Item> AUTOCANNON_PIECES = tag(AncientGroundCore.MOD_ID, "auto_cannon_pieces");
-
         public static final TagKey<Item> MAP_ATLAS_STICKY_CRAFTING_ITEMS = tag("map_atlases", "sticky_crafting_items");
-
-        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_SMALL = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_small");
-        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_medium");
-        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_LARGE = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_large");
 
         public static final Map<DyeColor, TagKey<Item>> MAKES_DYE = Helpers.mapOf(
             DyeColor.class,
             dyeColor -> tag("dyes/makes_" + dyeColor)
         );
+        //endregion
+
+        public static final TagKey<Item> GEMSTONE_BLOCKS = tag(AncientGroundCore.MOD_ID, "gemstone_blocks");
+        public static final TagKey<Item> CANNON_PIECES = tag(AncientGroundCore.MOD_ID, "cannon_pieces");
+        public static final TagKey<Item> AUTOCANNON_PIECES = tag(AncientGroundCore.MOD_ID, "auto_cannon_pieces");
+
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_SMALL = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_small");
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_MEDIUM = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_medium");
+        public static final TagKey<Item> INTERNAL_UNFIRED_CLAY_ITEM_LARGE = tag(AncientGroundCore.MOD_ID, "internal/unfired_clay_item_large");
 
         private static TagKey<Item> tag(String name)
         {

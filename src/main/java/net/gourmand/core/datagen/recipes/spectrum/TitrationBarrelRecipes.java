@@ -30,7 +30,7 @@ public interface TitrationBarrelRecipes extends Recipes
                 IngredientStack.ofTag(TFCTags.Items.SWEETENERS, 4),
                 IngredientStack.ofTag(CoreTags.Items.SWEET_SPICES, 4)
             ),
-            FluidIngredient.of(CauponaData.References.SCALDED_MILK.value()),
+            FluidIngredient.of(CauponaData.References.Fluids.SCALDED_MILK.value()),
             new ItemStack(AllItems.BUILDERS_TEA.asItem(), 12),
             Items.GLASS_BOTTLE,
             1

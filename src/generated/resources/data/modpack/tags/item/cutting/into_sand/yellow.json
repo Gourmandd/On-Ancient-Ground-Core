@@ -1,0 +1,16 @@
+{
+  "values": [
+    "tfc:cut_sandstone/yellow",
+    "tfc:cut_sandstone/yellow_slab",
+    "tfc:cut_sandstone/yellow_stairs",
+    "tfc:cut_sandstone/yellow_wall",
+    "tfc:smooth_sandstone/yellow",
+    "tfc:smooth_sandstone/yellow_slab",
+    "tfc:smooth_sandstone/yellow_stairs",
+    "tfc:smooth_sandstone/yellow_wall",
+    "tfc:raw_sandstone/yellow",
+    "tfc:raw_sandstone/yellow_slab",
+    "tfc:raw_sandstone/yellow_stairs",
+    "tfc:raw_sandstone/yellow_wall"
+  ]
+}

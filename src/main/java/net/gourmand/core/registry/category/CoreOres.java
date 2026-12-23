@@ -74,10 +74,6 @@ public enum CoreOres implements RegistryOre
             {
                 return Ore.Grade.POOR;
             }
-            case NORMAL ->
-            {
-                return Ore.Grade.NORMAL;
-            }
             case RICH ->
             {
                 return Ore.Grade.RICH;
@@ -85,6 +81,25 @@ public enum CoreOres implements RegistryOre
             default ->
             {
                 return Ore.Grade.NORMAL;
+            }
+        }
+    }
+
+    public static Grade getGrade(Ore.Grade grade)
+    {
+        switch (grade)
+        {
+            case POOR ->
+            {
+                return Grade.POOR;
+            }
+            case RICH ->
+            {
+                return Grade.RICH;
+            }
+            default ->
+            {
+                return Grade.NORMAL;
             }
         }
     }

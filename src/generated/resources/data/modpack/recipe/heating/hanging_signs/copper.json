@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "modpack:hanging_signs/copper"
+  },
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/copper"
+  },
+  "temperature": 1080.0
+}

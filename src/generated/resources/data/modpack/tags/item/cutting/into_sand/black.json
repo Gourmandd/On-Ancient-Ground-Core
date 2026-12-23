@@ -1,0 +1,16 @@
+{
+  "values": [
+    "tfc:cut_sandstone/black",
+    "tfc:cut_sandstone/black_slab",
+    "tfc:cut_sandstone/black_stairs",
+    "tfc:cut_sandstone/black_wall",
+    "tfc:smooth_sandstone/black",
+    "tfc:smooth_sandstone/black_slab",
+    "tfc:smooth_sandstone/black_stairs",
+    "tfc:smooth_sandstone/black_wall",
+    "tfc:raw_sandstone/black",
+    "tfc:raw_sandstone/black_slab",
+    "tfc:raw_sandstone/black_stairs",
+    "tfc:raw_sandstone/black_wall"
+  ]
+}

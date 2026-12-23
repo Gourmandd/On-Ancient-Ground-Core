@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "tfc:ore/rich_magnetite"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 7,
+      "id": "tfc:powder/magnetite"
+    }
+  ]
+}

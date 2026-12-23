@@ -2,7 +2,9 @@ package net.gourmand.core.datagen.recipes.create;
 
 import com.simibubi.create.api.data.recipe.CrushingRecipeGen;
 import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.blocks.rock.Rock;
+import net.dries007.tfc.common.items.TFCItems;
 import net.gourmand.core.AncientGroundCore;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.category.CategoryUtil;
@@ -16,7 +18,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.violetmoon.quark.content.building.module.FramedGlassModule;
 
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+
+import static net.gourmand.core.datagen.recipes.create.MillingRecipes.*;
 
 public class CrushingRecipes extends CrushingRecipeGen
 {
@@ -31,6 +36,7 @@ public class CrushingRecipes extends CrushingRecipeGen
     {
         generateRock();
         generateGlass();
+        generateOre();
     }
 
     private void generateRock()
@@ -153,6 +159,89 @@ public class CrushingRecipes extends CrushingRecipeGen
                 .require(CoreBlocks.CLEAR_LEAD_GLASS_PANE.get())
                 .output(0.06f, CategoryUtil.Glass.COLOR_TO_GLASS_BATCH.get(DyeColor.WHITE))
         );
+        //endregion
+    }
+
+    private void generateOre()
+    {
+        //region Crushed ore to powder
+        final int POWDER_AMOUNT = 30; // 20 * 1.5 = 30 -> 1.5x metal amount from ore.
+
+        for (Ore oreType : METAL_ORE_TO_CRUSHED_ORE.keySet())
+        {
+            create("ore/crushed/" + oreType.name().toLowerCase(Locale.ROOT) + "_to_powder", b -> b
+                .require(METAL_ORE_TO_CRUSHED_ORE.get(oreType))
+                .duration(LONG_TIME)
+                .output(TFCItems.ORE_POWDERS.get(oreType), POWDER_AMOUNT)
+            );
+        }
+
+        //implement when there are ore powders for these ores.
+        /*
+        create("ore/small/chromite", b -> b
+            .require(AllItems.CRUSHED_BAUXITE)
+            .duration(LONG_TIME)
+            .output(AllItems.CRUSHED_BAUXITE, POWDER_AMOUNT)
+        );
+
+        create("ore/small/galena", b -> b
+            .require(AllItems.CRUSHED_LEAD)
+            .duration(LONG_TIME)
+            .output(AllItems.CRUSHED_LEAD, POWDER_AMOUNT)
+        );
+         */
+        //endregion
+
+        //region Ore to powder
+        for (Ore oreType : METAL_ORE_TO_CRUSHED_ORE.keySet())
+        {
+            for (Ore.Grade grade : Ore.Grade.values())
+            {
+                create("ore/raw/" + grade.name().toLowerCase(Locale.ROOT) + "/" + oreType.name().toLowerCase(Locale.ROOT) + "_to_powder", b -> b
+                    .require(TFCItems.GRADED_ORES.get(oreType).get(grade))
+                    .duration(LONG_TIME)
+                    //a walkthrough of what we are doing here 0.35f * 100 = 35.0f, 35/5 = 7, the amount of powder it makes in the quern.
+                    .output(TFCItems.ORE_POWDERS.get(oreType), (int) (GRADE_TO_CHANCE.get(grade) * 100f) / 5)
+                );
+            }
+
+            create("ore/raw/small/" + oreType.name().toLowerCase(Locale.ROOT), b -> b
+                .require(TFCBlocks.SMALL_ORES.get(oreType))
+                .duration(LONG_TIME)
+                .output(TFCItems.ORE_POWDERS.get(oreType), (int) (SMALL_ORE_CHANCE * 100f) / 5)
+            );
+        }
+
+        //implement when there are ore powders for these ores.
+        /*
+        for (Ore.Grade grade : Ore.Grade.values())
+        {
+            create("ore/" + grade.name().toLowerCase(Locale.ROOT) + "/chromite", b -> b
+                .require(FLItems.CHROMIUM_ORES.get(grade))
+                .duration(LONG_TIME)
+                .output(GRADE_TO_CHANCE.get(grade), AllItems.CRUSHED_BAUXITE)
+            );
+
+            create("ore/" + grade.name().toLowerCase(Locale.ROOT) + "/galena", b -> b
+                .require(CoreItems.GRADED_ORES.get(CoreOres.GALENA).get(CoreOres.getGrade(grade)).get())
+                .duration(LONG_TIME)
+                .output(GRADE_TO_CHANCE.get(grade), AllItems.CRUSHED_LEAD)
+            );
+        }
+
+        create("ore/small/chromite", b -> b
+            .require(FLBlocks.SMALL_CHROMITE)
+            .duration(LONG_TIME)
+            .output(SMALL_ORE_CHANCE, AllItems.CRUSHED_BAUXITE)
+        );
+
+        create("ore/small/galena", b -> b
+            .require(CoreBlocks.SMALL_ORES.get(CoreOres.GALENA).get())
+            .duration(LONG_TIME)
+            .output(SMALL_ORE_CHANCE, AllItems.CRUSHED_LEAD)
+        );
+
+         */
         //endregion
     }
 }

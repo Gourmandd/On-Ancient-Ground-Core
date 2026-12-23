@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "modpack:hanging_signs/red_steel"
+  },
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/red_steel"
+  },
+  "temperature": 1540.0
+}

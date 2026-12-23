@@ -7,7 +7,10 @@ import net.gourmand.core.datagen.Accessors;
 import net.gourmand.core.datagen.providers.DataManagerProvider;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreItems;
-import net.gourmand.core.registry.category.*;
+import net.gourmand.core.registry.category.CategoryUtil;
+import net.gourmand.core.registry.category.CoreMetals;
+import net.gourmand.core.registry.category.CoreOres;
+import net.gourmand.core.registry.category.CoreTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -49,6 +52,17 @@ public class BuiltinItemHeats extends DataManagerProvider<HeatDefinition> implem
             add(CoreBlocks.METALS.get(metalType).get(Metal.BlockType.BLOCK_SLAB).get(), CategoryUtil.HeatCapacities.INGOT);
             add(CoreBlocks.METALS.get(metalType).get(Metal.BlockType.BLOCK_STAIRS).get(), CategoryUtil.HeatCapacities.INGOT);
         }
+
+        for (Metal metalType : Metal.values())
+        {
+            if (metalType.allParts())
+            {
+                add(Ingredient.of(CoreTags.Items.HANGING_SIGNS.get(metalType)), 1);
+            }
+        }
+
+        add(Ingredient.of(CoreTags.Items.BLADED_AXLES), 2.857f);
+        add(Ingredient.of(CoreTags.Items.METAL_ORE_POWDERS), 0.1f);
 
         /*
         Stream.of(CoreMetals.BlockType.values()).forEach(type -> {

@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:rock/bricks/gneiss",
+    "tfc:rock/bricks/gneiss_slab",
+    "tfc:rock/bricks/gneiss_stairs",
+    "tfc:rock/bricks/gneiss_wall",
+    "tfc:rock/mossy_bricks/gneiss",
+    "tfc:rock/mossy_bricks/gneiss_slab",
+    "tfc:rock/mossy_bricks/gneiss_stairs",
+    "tfc:rock/mossy_bricks/gneiss_wall",
+    "tfc:rock/cracked_bricks/gneiss",
+    "tfc:rock/cracked_bricks/gneiss_slab",
+    "tfc:rock/cracked_bricks/gneiss_stairs",
+    "tfc:rock/cracked_bricks/gneiss_wall",
+    "tfc:rock/smooth/gneiss",
+    "tfc:rock/smooth/gneiss_slab",
+    "tfc:rock/smooth/gneiss_stairs",
+    "tfc:rock/smooth/gneiss_wall",
+    "tfc:rock/chiseled/gneiss"
+  ]
+}

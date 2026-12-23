@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "tfc:foods/sweeteners"
+    },
+    {
+      "item": "tfc:food/rye_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "firmalife:yeast_starter"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "firmalife:food/rye_dough"
+    }
+  ]
+}

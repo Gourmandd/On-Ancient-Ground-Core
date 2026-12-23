@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "tfc:ore/poor_native_gold"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 3,
+      "id": "tfc:powder/native_gold"
+    }
+  ]
+}

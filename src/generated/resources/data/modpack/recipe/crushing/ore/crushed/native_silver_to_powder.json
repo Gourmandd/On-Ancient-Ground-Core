@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_silver"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 30,
+      "id": "tfc:powder/native_silver"
+    }
+  ]
+}

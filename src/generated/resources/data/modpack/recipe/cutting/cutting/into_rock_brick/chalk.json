@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "modpack:cutting/into_rock_brick/chalk"
+    }
+  ],
+  "result": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "tfc:brick/chalk"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.stone.break"
+  },
+  "tool": {
+    "tag": "minecraft:pickaxes"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "heat_capacity": 0.1,
+  "ingredient": {
+    "tag": "modpack:metal_ore_powders"
+  }
+}

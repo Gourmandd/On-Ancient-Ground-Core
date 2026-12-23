@@ -1,6 +1,7 @@
 package net.gourmand.core.datagen.recipes.tfc;
 
 import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
@@ -9,10 +10,7 @@ import net.gourmand.core.datagen.recipes.Recipes;
 import net.gourmand.core.registry.CoreBlocks;
 import net.gourmand.core.registry.CoreFluids;
 import net.gourmand.core.registry.CoreItems;
-import net.gourmand.core.registry.category.CategoryUtil;
-import net.gourmand.core.registry.category.CoreClay;
-import net.gourmand.core.registry.category.CoreMetals;
-import net.gourmand.core.registry.category.CoreOres;
+import net.gourmand.core.registry.category.*;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -135,6 +133,36 @@ public interface HeatingRecipes extends Recipes
         {
             if (oreType.isGraded()) addOres(oreType, oreType.metal());
         }
+
+        for (Metal metalType : Metal.values())
+        {
+            if (metalType.allParts())
+            {
+                add(
+                    Ingredient.of(CoreTags.Items.HANGING_SIGNS.get(metalType)),
+                    new FluidStack(fluidFor(metalType), 4),
+                    temperatureOf(metalType)
+                );
+            }
+        }
+
+        for (Ore oreType : Ore.values())
+        {
+            if (oreType.hasPowder() && oreType.isGraded())
+            {
+                add(
+                    Ingredient.of(TFCItems.ORE_POWDERS.get(oreType)),
+                    new FluidStack(fluidFor(oreType.metal()), 5),
+                    temperatureOf(oreType.metal())
+                );
+            }
+        }
+
+        add(
+            Ingredient.of(CoreTags.Items.BLADED_AXLES),
+            new FluidStack(fluidFor(Metal.STEEL), 100),
+            temperatureOf(Metal.STEEL)
+        );
 
         /*
         Stream.of(CoreMetals.BlockType.values()).forEach(type -> {

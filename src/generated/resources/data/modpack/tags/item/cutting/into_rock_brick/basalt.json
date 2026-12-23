@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:rock/bricks/basalt",
+    "tfc:rock/bricks/basalt_slab",
+    "tfc:rock/bricks/basalt_stairs",
+    "tfc:rock/bricks/basalt_wall",
+    "tfc:rock/mossy_bricks/basalt",
+    "tfc:rock/mossy_bricks/basalt_slab",
+    "tfc:rock/mossy_bricks/basalt_stairs",
+    "tfc:rock/mossy_bricks/basalt_wall",
+    "tfc:rock/cracked_bricks/basalt",
+    "tfc:rock/cracked_bricks/basalt_slab",
+    "tfc:rock/cracked_bricks/basalt_stairs",
+    "tfc:rock/cracked_bricks/basalt_wall",
+    "tfc:rock/smooth/basalt",
+    "tfc:rock/smooth/basalt_slab",
+    "tfc:rock/smooth/basalt_stairs",
+    "tfc:rock/smooth/basalt_wall",
+    "tfc:rock/chiseled/basalt"
+  ]
+}

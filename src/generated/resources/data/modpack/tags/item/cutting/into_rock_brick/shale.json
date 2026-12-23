@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:rock/bricks/shale",
+    "tfc:rock/bricks/shale_slab",
+    "tfc:rock/bricks/shale_stairs",
+    "tfc:rock/bricks/shale_wall",
+    "tfc:rock/mossy_bricks/shale",
+    "tfc:rock/mossy_bricks/shale_slab",
+    "tfc:rock/mossy_bricks/shale_stairs",
+    "tfc:rock/mossy_bricks/shale_wall",
+    "tfc:rock/cracked_bricks/shale",
+    "tfc:rock/cracked_bricks/shale_slab",
+    "tfc:rock/cracked_bricks/shale_stairs",
+    "tfc:rock/cracked_bricks/shale_wall",
+    "tfc:rock/smooth/shale",
+    "tfc:rock/smooth/shale_slab",
+    "tfc:rock/smooth/shale_stairs",
+    "tfc:rock/smooth/shale_wall",
+    "tfc:rock/chiseled/shale"
+  ]
+}
