@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-23T10:21:54.003878282	modpack's processing recipes: crushing
+// 1.21.1	2026-12-23T10:34:03.565933973	modpack's processing recipes: crushing
 0808d086f9990e3e497ac42f0f53b76c97385d3f data/modpack/recipe/crushing/framed_glass/black.json
 37fed3b6299423a1df99fe034189f03510104cb1 data/modpack/recipe/crushing/framed_glass/blue.json
 5d611c4a9412c54be0fe22b859356846b94aa4ac data/modpack/recipe/crushing/framed_glass/brown.json
@@ -149,18 +149,18 @@ a3f4a821579cccec8d79f4b89f6789d54e4be75f data/modpack/recipe/crushing/ore/raw/ri
 098dc317be5d768c52f1f9f1b6f6c7e87baa0f5e data/modpack/recipe/crushing/ore/raw/rich/native_silver_to_powder.json
 c46d75b320d79fcff69ca6547500c786abf9ebac data/modpack/recipe/crushing/ore/raw/rich/sphalerite_to_powder.json
 281e7d0ffa6ef06a717d62b4c7a004a5e7935c70 data/modpack/recipe/crushing/ore/raw/rich/tetrahedrite_to_powder.json
-2cad31fc71a83e0fb9a8f733f4d998e0674d4a39 data/modpack/recipe/crushing/ore/small/bismuthinite.json
-22cdc7ab72114176e8e095b131ada688aa3f5bac data/modpack/recipe/crushing/ore/small/cassiterite.json
-f787d00846dde6b6906db4cdbb94349fd43addfc data/modpack/recipe/crushing/ore/small/garnierite.json
-4b2adab5ad376d61e23933a10032c3595b2ae00b data/modpack/recipe/crushing/ore/small/hematite.json
-29549873a9e7821f4f54a450b6a407d355f1936e data/modpack/recipe/crushing/ore/small/limonite.json
-9013e238ed990341f76c9d390c02c853fd747ae2 data/modpack/recipe/crushing/ore/small/magnetite.json
-3e861523ae329329e5ad8311737f9dc335eeed29 data/modpack/recipe/crushing/ore/small/malachite.json
-083577eb0c9cd9f6ddb25441818e5c3bdcdaa7f7 data/modpack/recipe/crushing/ore/small/native_copper.json
-a4c6a96966607e7b1564960e7d9e1663bba05bcd data/modpack/recipe/crushing/ore/small/native_gold.json
-1fa9e6cf240bbc32171e67facb10378c747af9c4 data/modpack/recipe/crushing/ore/small/native_silver.json
-0cab94e3735562d939cad104148c94575a6a6f3a data/modpack/recipe/crushing/ore/small/sphalerite.json
-5c11ec15ae71267e12c46714a40a34ff8034ed94 data/modpack/recipe/crushing/ore/small/tetrahedrite.json
+2cad31fc71a83e0fb9a8f733f4d998e0674d4a39 data/modpack/recipe/crushing/ore/raw/small/bismuthinite.json
+22cdc7ab72114176e8e095b131ada688aa3f5bac data/modpack/recipe/crushing/ore/raw/small/cassiterite.json
+f787d00846dde6b6906db4cdbb94349fd43addfc data/modpack/recipe/crushing/ore/raw/small/garnierite.json
+4b2adab5ad376d61e23933a10032c3595b2ae00b data/modpack/recipe/crushing/ore/raw/small/hematite.json
+29549873a9e7821f4f54a450b6a407d355f1936e data/modpack/recipe/crushing/ore/raw/small/limonite.json
+9013e238ed990341f76c9d390c02c853fd747ae2 data/modpack/recipe/crushing/ore/raw/small/magnetite.json
+3e861523ae329329e5ad8311737f9dc335eeed29 data/modpack/recipe/crushing/ore/raw/small/malachite.json
+083577eb0c9cd9f6ddb25441818e5c3bdcdaa7f7 data/modpack/recipe/crushing/ore/raw/small/native_copper.json
+a4c6a96966607e7b1564960e7d9e1663bba05bcd data/modpack/recipe/crushing/ore/raw/small/native_gold.json
+1fa9e6cf240bbc32171e67facb10378c747af9c4 data/modpack/recipe/crushing/ore/raw/small/native_silver.json
+0cab94e3735562d939cad104148c94575a6a6f3a data/modpack/recipe/crushing/ore/raw/small/sphalerite.json
+5c11ec15ae71267e12c46714a40a34ff8034ed94 data/modpack/recipe/crushing/ore/raw/small/tetrahedrite.json
 315451014e8d5439ecdd211364d240a42f057d86 data/modpack/recipe/crushing/rock/cobble/andesite.json
 2bf545727601d80b408c6d0617fcca78c3a00c1f data/modpack/recipe/crushing/rock/cobble/argillite.json
 6cc950568f19e9c05972c3143be4323313ba3eb3 data/modpack/recipe/crushing/rock/cobble/arkose.json
