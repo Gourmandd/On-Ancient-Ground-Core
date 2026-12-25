@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_ingot/brass"
+  },
+  "result": {
+    "count": 8,
+    "id": "create:crafter_slot_cover"
+  },
+  "rules": [
+    "upset_any",
+    "hit_second_last",
+    "hit_last"
+  ]
+}

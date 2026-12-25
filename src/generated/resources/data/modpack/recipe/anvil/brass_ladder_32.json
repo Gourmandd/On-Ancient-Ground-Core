@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_ingot/brass"
+  },
+  "result": {
+    "count": 32,
+    "id": "create:brass_ladder"
+  },
+  "rules": [
+    "hit_any",
+    "punch_second_last",
+    "draw_last"
+  ]
+}

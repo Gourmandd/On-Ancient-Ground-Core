@@ -234,9 +234,8 @@ public class CompactingRecipes extends CompactingRecipeGen
     private void createSimpleCompacted(String name, Item input, Item output, boolean heated)
     {
         create(AncientGroundCore.location(name), b -> b
-                .require(input)
-                .output(output)
-
+            .require(input)
+            .output(output)
         );
     }
 }

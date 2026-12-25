@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/gold"
+  },
+  "result": {
+    "count": 8,
+    "id": "shutter:gold_shutter"
+  },
+  "rules": [
+    "draw_last",
+    "hit_second_last",
+    "hit_third_last"
+  ],
+  "tier": 1
+}

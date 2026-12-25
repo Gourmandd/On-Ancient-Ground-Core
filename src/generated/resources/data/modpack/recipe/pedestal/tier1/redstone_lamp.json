@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "disable_yield_upgrades": true,
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "G": {
+      "tag": "c:glass_panes/cheap"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "GRG",
+    "RBR",
+    "GRG"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/shimmerstone_lights",
+  "result": {
+    "count": 2,
+    "id": "minecraft:redstone_lamp"
+  },
+  "skip_recipe_remainders": true,
+  "time": 80
+}

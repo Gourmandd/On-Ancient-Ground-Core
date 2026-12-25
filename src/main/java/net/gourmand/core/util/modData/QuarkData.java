@@ -3,6 +3,7 @@ package net.gourmand.core.util.modData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import org.violetmoon.quark.base.Quark;
+import org.violetmoon.quark.content.building.module.IndustrialPaletteModule;
 import org.violetmoon.quark.content.building.module.MidoriModule;
 import org.violetmoon.quark.content.building.module.MoreStoneVariantsModule;
 import org.violetmoon.quark.content.world.module.NewStoneTypesModule;
@@ -26,6 +27,8 @@ public class QuarkData {
             public static final ResourceLocation LIMESTONE_LOCATION = Quark.asResource("limestone");
             public static final ResourceLocation JASPER_LOCATION = Quark.asResource("jasper");
             public static final ResourceLocation SHALE_LOCATION = Quark.asResource("shale");
+
+            public static final Block IRON_LADDER = IndustrialPaletteModule.blocks.get(3);
         }
     }
 }

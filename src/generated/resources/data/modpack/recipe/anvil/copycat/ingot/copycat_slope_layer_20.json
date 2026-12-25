@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/ingot/zinc"
+  },
+  "result": {
+    "count": 20,
+    "id": "copycats:copycat_slope_layer"
+  },
+  "rules": [
+    "upset_last",
+    "bend_second_last",
+    "bend_third_last"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4,
+    "spectrum:cyan": 4,
+    "spectrum:yellow": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "item": "spectrum:midnight_chip"
+    },
+    "E": {
+      "item": "tfc:gem/emerald"
+    },
+    "G": {
+      "item": "tfc:metal/ingot/rose_gold"
+    },
+    "N": {
+      "item": "spectrum:bottle_of_failing"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "VGV",
+    "ENE",
+    "GCG"
+  ],
+  "required_advancement": "spectrum:midgame/collect_midnight_chip",
+  "result": {
+    "count": 1,
+    "id": "minecraft:totem_of_undying"
+  },
+  "skip_recipe_remainders": true,
+  "tier": "advanced",
+  "time": 1200
+}

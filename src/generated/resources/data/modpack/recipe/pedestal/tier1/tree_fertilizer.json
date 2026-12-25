@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "F": {
+      "tag": "minecraft:flowers"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "VBV",
+    "BFB",
+    "VBV"
+  ],
+  "required_advancement": "spectrum:collect_vegetal",
+  "result": {
+    "count": 6,
+    "id": "create:tree_fertilizer"
+  },
+  "skip_recipe_remainders": true,
+  "time": 120
+}

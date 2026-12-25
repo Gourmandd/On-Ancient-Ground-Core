@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/ingot/wrought_iron"
+  },
+  "result": {
+    "count": 16,
+    "id": "quark:iron_ladder"
+  },
+  "rules": [
+    "hit_any",
+    "punch_second_last",
+    "draw_last"
+  ],
+  "tier": 3
+}

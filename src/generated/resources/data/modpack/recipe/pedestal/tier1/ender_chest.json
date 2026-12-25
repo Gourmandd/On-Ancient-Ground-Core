@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 0.5,
+  "key": {
+    "E": {
+      "item": "spectrum:radiating_ender"
+    },
+    "G": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GEG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/ender_glass",
+  "result": {
+    "count": 1,
+    "id": "minecraft:ender_chest"
+  },
+  "skip_recipe_remainders": true,
+  "time": 80
+}

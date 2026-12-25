@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/gold"
+  },
+  "result": {
+    "count": 16,
+    "id": "quark:gold_bars"
+  },
+  "rules": [
+    "upset_last",
+    "punch_second_last",
+    "punch_third_last"
+  ]
+}

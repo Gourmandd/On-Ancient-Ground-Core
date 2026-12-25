@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 6
+  },
+  "disable_yield_upgrades": true,
+  "experience": 0.5,
+  "key": {
+    "B": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "S": {
+      "item": "modpack:metal/double_sheet/lead"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SBS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/shimmerstone_lights",
+  "result": {
+    "count": 8,
+    "id": "modpack:metal/bulb/lead"
+  },
+  "skip_recipe_remainders": true,
+  "time": 80
+}

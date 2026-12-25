@@ -25,6 +25,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 
+import java.util.List;
+
 public interface Accessors
 {
     default Ingredient notRotten(ItemLike input)
@@ -94,9 +96,8 @@ public interface Accessors
 
     default String nameOf(Ingredient ingredient)
     {
-        if (ingredient.getCustomIngredient() instanceof CompoundIngredient(
-                java.util.List<Ingredient> children
-        )) return nameOf(children.get(0));
+        if (ingredient.getCustomIngredient() instanceof CompoundIngredient(List<Ingredient> children))
+            return nameOf(children.getFirst());
         final Ingredient.Value value = ingredient.getValues()[0];
         if (value instanceof Ingredient.TagValue(TagKey<Item> tag)) return tag.location().getPath();
         if (value instanceof Ingredient.ItemValue(ItemStack item)) return nameOf(item.getItem());
@@ -146,8 +147,7 @@ public interface Accessors
         {
             case CUT_BLOCK, EXPOSED_CUT_BLOCK, WEATHERED_CUT_BLOCK, OXIDIZED_CUT_BLOCK -> 100;
             case CUT_BLOCK_SLAB, EXPOSED_CUT_BLOCK_SLAB, WEATHERED_CUT_BLOCK_SLAB, OXIDIZED_CUT_BLOCK_SLAB -> 50;
-            case CUT_BLOCK_STAIRS, EXPOSED_CUT_BLOCK_STAIRS, WEATHERED_CUT_BLOCK_STAIRS, OXIDIZED_CUT_BLOCK_STAIRS ->
-                    75;
+            case CUT_BLOCK_STAIRS, EXPOSED_CUT_BLOCK_STAIRS, WEATHERED_CUT_BLOCK_STAIRS, OXIDIZED_CUT_BLOCK_STAIRS -> 75;
         };
     }
 

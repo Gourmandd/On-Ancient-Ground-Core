@@ -246,6 +246,8 @@ public class CauponaData
 
         public static class Blocks
         {
+            public static final Holder.Reference<Block> WOLF_STATUE = getBlockReference("wolf_statue");
+
             public static final Holder.Reference<Block> WALNUT_SAPLING = getBlockReference("walnut_sapling");
             public static final Holder.Reference<Block> FIG_SAPLING = getBlockReference("fig_sapling");
             public static final Holder.Reference<Block> WOLFBERRY_SAPLING = getBlockReference("wolfberry_sapling");

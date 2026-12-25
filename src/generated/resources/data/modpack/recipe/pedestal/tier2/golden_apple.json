@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "disable_yield_upgrades": true,
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "tag": "c:foods/fruit/apples"
+    },
+    "G": {
+      "item": "tfc:metal/ingot/gold"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GAG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:build_basic_pedestal_structure",
+  "result": {
+    "count": 1,
+    "id": "minecraft:golden_apple"
+  },
+  "skip_recipe_remainders": true,
+  "tier": "simple",
+  "time": 240
+}

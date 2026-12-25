@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/brass"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:brass_hand"
+  },
+  "rules": [
+    "bend_last",
+    "hit_second_last",
+    "punch_third_last"
+  ],
+  "tier": 2
+}

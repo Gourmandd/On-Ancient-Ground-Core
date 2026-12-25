@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 5.0,
+  "key": {
+    "G": {
+      "item": "tfc:metal/ingot/rose_gold"
+    },
+    "M": {
+      "item": "tfc:seeds/garlic"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "VGV",
+    "GMG",
+    "VGV"
+  ],
+  "required_advancement": "spectrum:collect_vegetal",
+  "result": {
+    "count": 1,
+    "id": "modpack:seeds/wart"
+  },
+  "skip_recipe_remainders": true
+}

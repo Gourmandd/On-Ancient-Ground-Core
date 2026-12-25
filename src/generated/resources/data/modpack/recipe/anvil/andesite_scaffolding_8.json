@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/ingot/steel"
+  },
+  "result": {
+    "count": 8,
+    "id": "create:andesite_scaffolding"
+  },
+  "rules": [
+    "bend_any",
+    "bend_second_last",
+    "upset_last"
+  ],
+  "tier": 4
+}

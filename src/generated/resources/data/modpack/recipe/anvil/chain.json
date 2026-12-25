@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/rod/steel"
+  },
+  "result": {
+    "count": 16,
+    "id": "minecraft:chain"
+  },
+  "rules": [
+    "hit_any",
+    "hit_any",
+    "punch_any"
+  ],
+  "tier": 4
+}

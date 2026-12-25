@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:copper_trapdoor"
+  },
+  "rules": [
+    "upset_last",
+    "bend_third_last",
+    "bend_second_last"
+  ],
+  "tier": 1
+}

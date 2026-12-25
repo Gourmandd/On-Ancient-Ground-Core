@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_ingot/brass"
+  },
+  "result": {
+    "count": 2,
+    "id": "create:desk_bell"
+  },
+  "rules": [
+    "bend_any",
+    "punch_second_last",
+    "hit_last"
+  ]
+}

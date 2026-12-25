@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/rod/zinc"
+  },
+  "result": {
+    "count": 10,
+    "id": "copycats:copycat_slab"
+  },
+  "rules": [
+    "upset_last",
+    "bend_second_last",
+    "bend_third_last"
+  ]
+}

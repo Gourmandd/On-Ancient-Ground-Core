@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "architects_palette:entwine_rod"
+  },
+  "result": {
+    "count": 4,
+    "id": "architects_palette:entwine_bars"
+  },
+  "rules": [
+    "upset_last",
+    "punch_second_last",
+    "punch_third_last"
+  ],
+  "tier": 3
+}

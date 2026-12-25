@@ -1,0 +1,15 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_ingot/cast_iron"
+  },
+  "result": {
+    "count": 8,
+    "id": "createaddition:spool"
+  },
+  "rules": [
+    "hit_last",
+    "shrink_second_last",
+    "draw_any"
+  ]
+}

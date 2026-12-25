@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/steel"
+  },
+  "result": {
+    "count": 4,
+    "id": "create:andesite_tunnel"
+  },
+  "rules": [
+    "bend_last",
+    "punch_second_last",
+    "upset_third_last"
+  ],
+  "tier": 4
+}

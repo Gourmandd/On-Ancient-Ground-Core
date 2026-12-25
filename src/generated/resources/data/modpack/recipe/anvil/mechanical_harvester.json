@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_sheet/steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:mechanical_harvester"
+  },
+  "rules": [
+    "bend_last",
+    "upset_any",
+    "upset_third_last"
+  ],
+  "tier": 4
+}

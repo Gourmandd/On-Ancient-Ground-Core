@@ -34,7 +34,8 @@ public class BuiltinRecipes extends RecipeProvider implements
     QuernRecipes, PotRecipes, MixingBowlRecipes,
     OvenRecipes, LoomRecipes, CinderhearthRecipes,
     LiquidCrystalConvertingRecipes, MidnightSolutionConvertingRecipes, SpiritInstillerRecipes,
-    TitrationBarrelRecipes, CookingPotRecipes, CuttingBoardRecipes
+    TitrationBarrelRecipes, CookingPotRecipes, CuttingBoardRecipes,
+    PedestalRecipes
 {
 
     final Set<ResourceLocation> removedRecipes = new HashSet<>();
@@ -85,6 +86,7 @@ public class BuiltinRecipes extends RecipeProvider implements
         ovenRecipes();
         mixingBowlRecipes();
 
+        pedestalRecipes();
         cinderhearthRecipes();
         spiritInstillerRecipes();
         titrationBarrelRecipes();

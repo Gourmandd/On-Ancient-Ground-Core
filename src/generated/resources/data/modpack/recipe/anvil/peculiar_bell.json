@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "create:brass_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:peculiar_bell"
+  },
+  "rules": [
+    "bend_any",
+    "punch_any",
+    "hit_last"
+  ],
+  "tier": 2
+}

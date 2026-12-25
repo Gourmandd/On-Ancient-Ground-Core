@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 6,
+    "spectrum:yellow": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "tfc:brick/basalt"
+    },
+    "P": {
+      "item": "spectrum:paltaeria_gem"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "BSB",
+    "SPS",
+    "BSB"
+  ],
+  "required_advancement": "spectrum:hidden/collect_paltaeria_gem",
+  "result": {
+    "count": 32,
+    "id": "architects_palette:sunstone"
+  },
+  "skip_recipe_remainders": true,
+  "tier": "complex",
+  "time": 400
+}

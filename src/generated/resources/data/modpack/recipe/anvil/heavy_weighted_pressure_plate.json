@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "ingredient": {
+    "item": "tfc:metal/double_ingot/wrought_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "rules": [
+    "bend_last",
+    "bend_second_last",
+    "hit_third_last"
+  ],
+  "tier": 3
+}

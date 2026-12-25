@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:yellow": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "C": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "CAC",
+    "ACA",
+    "CAC"
+  ],
+  "required_advancement": "spectrum:midgame/collect_azurite",
+  "result": {
+    "count": 1,
+    "id": "minecraft:sponge"
+  },
+  "skip_recipe_remainders": true,
+  "tier": "advanced",
+  "time": 480
+}
